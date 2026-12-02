@@ -1,7 +1,9 @@
 import { homeFaqs, homeFeaturedServices, homeHero, homeProcess, valueProps } from "@/data/home";
 import { locationPath, type Location } from "@/data/locations";
-import { cityHubs, findCityHub } from "@/data/geo";
+import { cityHubs, findCityHub, type CityHub } from "@/data/geo";
 import { deckCover, projects, servicePhotos, type Photo } from "@/data/projects";
+import { projectGuides } from "@/data/geo-guide-defaults";
+import { ru } from "./strings.ru";
 import { reviews } from "@/data/reviews";
 import { getGeoRoutes, type ServiceLocation, type ServiceLocationArea } from "@/data/service-locations";
 import { services, type Service } from "@/data/services";
@@ -9,7 +11,7 @@ import { isConfirmed, site } from "@/data/site";
 
 const image = ({ src, alt }: Photo) => ({ src, alt });
 const gallery = (slug: string) => (servicePhotos[slug] ?? []).filter(photo => !photo.isPlaceholder).map(({ title, src, alt }) => ({ title, src, alt }));
-const metadata = (metaTitle: string, metaDescription: string) => ({ metaTitle, metaDescription });
+const metadata = (metaTitle: string, metaDescription: string) => ({ metaTitle, metaDescription, shareImage: { src: "", alt: "" } });
 const cta = (title: string, description: string) => ({ title, description });
 
 export const homeDefaults = {
@@ -55,7 +57,7 @@ export const contactDefaults = {
 export const financingDefaults = {
   ...metadata("Financing Information | KrasPro LLC", "Learn what to ask about financing for a home remodeling project in Maryland."),
   title: "Financing Your Exterior Project",
-  introduction: "Financing may help spread the cost of a larger project over time. Ask about availability and review all terms before deciding.",
+  introduction: "Financing may let you pay for a larger project over time. Ask about availability and review all terms before deciding.",
   disclosure: "Financing availability is subject to credit approval.",
   processTitle: "What to Expect",
   process: [
@@ -121,6 +123,7 @@ export function serviceDefaults(service: Service) {
   return {
     ...copy,
     heroImage: image(heroImage),
+    shareImage: { src: "", alt: "" },
     introTitle: introTitle ?? "",
     subServices: subServices ?? [],
     benefitsTitle: benefitsTitle ?? "Benefits",
@@ -175,6 +178,9 @@ export function geoServiceDefaults(entry: ServiceLocation, location: ServiceLoca
   if (entry.serviceSlug === "christmas-light-installation") {
     heroImage.alt = `Warm white roofline and porch lights, a Christmas Light Installation example for ${location.name}, MD`;
   }
+  const local = entry.localGuide;
+  const guide = local ?? projectGuides[service.slug];
+  if (local?.image) Object.assign(heroImage, image(local.image));
   return {
     ...metadata(entry.metaTitle ?? `${entry.title} | KrasPro LLC`, entry.metaDescription ?? entry.introduction),
     title: entry.title,
@@ -183,30 +189,30 @@ export function geoServiceDefaults(entry: ServiceLocation, location: ServiceLoca
     paragraphs: entry.paragraphs,
     checklist: entry.checklist,
     heroImage,
-    gallery: isBathroom ? photos.map(photo => ({ ...photo, alt: `${photo.alt}. Bathroom Remodeling reference for ${location.name}, MD.` })) : photos,
+    gallery: local ? [] : isBathroom ? photos.map(photo => ({ ...photo, alt: `${photo.alt}. Bathroom Remodeling reference for ${location.name}, MD.` })) : photos,
     faqTitle: `${service.navLabel} questions in ${location.name}`,
     faqs: entry.guide ? entry.faqs : [...entry.faqs, {
       question: `How do I ask about ${service.navLabel.toLowerCase()} in ${location.name}?`,
       answer: "Use the form below with your ZIP code and project details. Your town and service are already selected. Photos are optional and help explain the existing conditions.",
     }],
     cta: entry.cta ?? cta(`Plan your ${service.navLabel.toLowerCase()} project`, `Tell us what you want to change at your ${location.name} property. Start with your ZIP code and the existing conditions.`),
+    ...(local && { localHomes: local.homes, localNotes: local.notes.map(note => ({ ...note, sourceUrl: note.sourceUrl ?? "" })) }),
     ...(entry.guide && {
-      pricingNote: entry.guide.pricingNote,
       examples: entry.guide.examples,
-      sampleReviews: entry.guide.sampleReviews,
+      ...(guide && { processTitle: guide.processTitle, process: guide.steps.map(step => ({ ...step })) }),
     }),
   };
 }
 
 export const standardPages = [
-  ["/", "Главная", homeDefaults],
-  ["/about", "О компании", aboutDefaults],
-  ["/contact", "Контакты и заявка", contactDefaults],
-  ["/financing", "Финансирование", financingDefaults],
-  ["/reviews", "Отзывы", reviewsDefaults],
-  ["/privacy", "Политика конфиденциальности", privacyDefaults],
-  ["/services", "Каталог услуг", servicesDefaults],
-  ["/service-areas", "Районы обслуживания", areasDefaults],
+  ["/", ru.standard[0], homeDefaults],
+  ["/about", ru.standard[1], aboutDefaults],
+  ["/contact", ru.standard[2], contactDefaults],
+  ["/financing", ru.standard[3], financingDefaults],
+  ["/reviews", ru.standard[4], reviewsDefaults],
+  ["/privacy", ru.standard[5], privacyDefaults],
+  ["/services", ru.standard[6], servicesDefaults],
+  ["/service-areas", ru.standard[7], areasDefaults],
 ] as const;
 
 export const servicePages = services.map(service => ({
@@ -215,16 +221,33 @@ export const servicePages = services.map(service => ({
 
 const geo = getGeoRoutes();
 
-export function cityHubCta(name: string) {
-  return { cta: cta(`Tell us about your ${name} home`, "Share the changes you want to make and what prompted the project.") };
+export function cityHubDefaults(city: CityHub) {
+  const title = `Home Remodeling in ${city.name}, MD`;
+  return {
+    ...metadata(`${title} | KrasPro LLC`, city.metaDescription),
+    title,
+    introduction: city.lead.text,
+    housingText: city.housingProfile.text,
+    permitText: city.countyPermitAuthority.text,
+    historicText: city.historicNote?.text ?? "",
+    addressText: city.addressAmbiguityNote?.text ?? "",
+    neighborhoods: city.neighborhoods,
+    hubIssues: city.localIssues.map(({ title, text }, index) => ({ title, text, reviewId: String(index) })),
+    faqTitle: `${city.name} remodeling questions`,
+    hubFaqs: city.faq.map(({ q, a }, index) => ({ question: q, answer: a, reviewId: String(index) })),
+    cta: cta(`Tell us about your ${city.name} home`, "Share the changes you want to make and what prompted the project."),
+  };
+}
+
+export function pageDocumentId(path: string) {
+  return (findCityHub(path) ? "hub:" : "page:") + path;
 }
 
 export const cityPages = [
-  ...geo.flatMap(route => route.kind === "location"
+  ...geo.flatMap(route => route.kind === "location" && !findCityHub(route.path)
     ? [{ path: route.path, title: route.location.name, defaults: cityDefaults(route.location) }]
     : []),
-  ...cityHubs.filter(city => !geo.some(route => route.kind === "location" && findCityHub(route.path) === city))
-    .map(city => ({ path: locationPath(city), title: city.name, defaults: cityHubCta(city.name) })),
+  ...cityHubs.map(city => ({ path: locationPath(city), title: city.name, defaults: cityHubDefaults(city) })),
 ];
 export const geoServicePages = geo.flatMap(route => {
   if (route.kind !== "service") return [];

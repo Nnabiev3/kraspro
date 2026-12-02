@@ -8,9 +8,9 @@ const base = process.argv[2] || "http://127.0.0.1:3000";
 async function load(path) {
   const response = await fetch(new URL(path, base));
   assert.equal(response.status, 200, path);
-  assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", /\bnoindex\b/i, path);
   return response.text();
 }
+const hasNoindex = html => /<meta\b(?=[^>]*\bname="(?:robots|googlebot|bingbot)")(?=[^>]*\bcontent="[^"]*\bnoindex\b)[^>]*>/i.test(html);
 const towns = ["reisterstown", "owings-mills", "pikesville"];
 const additionalTowns = [
   "baltimore", "bel-air", "bethesda", "catonsville", "college-park", "columbia",
@@ -37,7 +37,7 @@ const pages = new Map();
 for (const path of ["/service-areas", ...routes, ...services.map(service => `/services/${service}`)]) {
   const html = await load(path);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `One H1: ${path}`);
-  assert.doesNotMatch(html, /<meta\b(?=[^>]*\bname="(?:robots|googlebot|bingbot)")(?=[^>]*\bcontent="[^"]*\bnoindex\b)[^>]*>/i, `No noindex directive: ${path}`);
+  assert.doesNotMatch(html, /Illustrative Sample Reviews/, `No fictional review section: ${path}`);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, `Unique element IDs: ${path}`);
   for (const [, href] of html.matchAll(/href="(\/[^"?#]+)[^"]*"/g)) {
@@ -49,7 +49,7 @@ for (const path of ["/service-areas", ...routes, ...services.map(service => `/se
 }
 for (const path of routes) {
   const html = pages.get(path);
-  assert.match(html, /id="quote-city"/, `City field: ${path}`);
+  assert.match(html, /name="city"/, `City field: ${path}`);
   assert(html.includes(`name="sourcePage" value="${path}"`), `Source page: ${path}`);
   assert(html.includes('href="#request-quote"'), `Local CTA: ${path}`);
 }
@@ -81,7 +81,7 @@ for (const [service, localRoutes] of publishedRoutesByService) {
 }
 const sitemap = await load("/sitemap.xml");
 for (const path of routes) {
-  assert.equal(sitemap.includes(path + "</loc>"), publishedRoutes.has(path), `Sitemap publication status: ${path}`);
+  assert.equal(sitemap.includes(path + "</loc>"), publishedRoutes.has(path) && !hasNoindex(pages.get(path)), `Sitemap publication status: ${path}`);
 }
 for (const service of services) {
   assert.equal((await fetch(new URL(`/${service}-unknown-town-md`, base))).status, 404);
@@ -91,22 +91,6 @@ const linkCache = new Map(pages);
 const rows = [];
 const stripMarkup = html => html.replace(/<[^>]*>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const projectGuides = [
-  {
-    slug: "basement-remodeling",
-    label: "Basement Remodeling",
-    heroAlt: city => `Finished lower-level design inspiration for Basement Remodeling in ${city}, MD`,
-  },
-  {
-    slug: "kitchen-remodeling",
-    label: "Kitchen Remodeling",
-    heroAlt: city => `Illustrative Kitchen Remodeling design for ${city}, MD, with shaker cabinets and an island`,
-  },
-  {
-    slug: "bathroom-remodeling",
-    label: "Bathroom Remodeling",
-    imagePath: "/images/projects/kraspro/shower-tiling.jpg",
-    heroAlt: city => `Shower tile installation detail for Bathroom Remodeling in ${city}, MD`,
-  },
   {
     slug: "christmas-light-installation",
     label: "Christmas Light Installation",
@@ -177,7 +161,6 @@ for (const { slug, label, heroAlt, imagePath = `/images/services/${slug}.jpg` } 
     assert(hrefs.has(overview) && hrefs.has("#request-quote"), `Service and quote links: ${path}`);
     assert(html.includes('href="tel:'), `Call link: ${path}`);
     assert(html.includes(`alt="${heroAlt(city)}"`), `Localized hero alt: ${path}`);
-    assert.equal((main.match(/>Illustrative sample<\/figcaption>/g) ?? []).length, 2, `Labeled reviews: ${path}`);
     assert.equal((main.match(/<article\b/g) ?? []).length, 2, `Illustrative cases: ${path}`);
 
     const allHrefs = new Set([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href));

@@ -38,7 +38,6 @@ export const kitchenCities = [
         "towson",
         "essex"
       ],
-      pricingNote: "Compare a cabinet refresh with a new galley layout. Handling long countertop pieces and fitting cabinets to uneven masonry can change labor even when the room is small.",
       examples: [
         {
           title: "A little more landing space",
@@ -95,7 +94,6 @@ export const kitchenCities = [
         "parkton",
         "towson"
       ],
-      pricingNote: "A cabinet and counter replacement can keep the breakfast area intact. Expanding an island or carrying new flooring into the adjoining room adds material and makes the installation boundary important.",
       examples: [
         {
           title: "A breakfast station at kid height",
@@ -142,7 +140,7 @@ export const kitchenCities = [
       },
       {
         question: "Can tall cabinets run through the old soffit?",
-        answer: "We first identify what is above them. Its contents determine whether to plan around the soffit or price changes to the room."
+        answer: "We first identify what is above them. Its contents determine whether to plan around the soffit or consider changes to the room."
       }
     ],
     guide: {
@@ -152,7 +150,6 @@ export const kitchenCities = [
         "college-park",
         "laurel"
       ],
-      pricingNote: "Tall panels, custom fillers and concealed appliances belong in a cabinet quote as separate items. For units with managed deliveries, ask what handling and protection the scope includes.",
       examples: [
         {
           title: "An uncluttered apartment wall",
@@ -209,7 +206,6 @@ export const kitchenCities = [
         "columbia",
         "pikesville"
       ],
-      pricingNote: "Keeping original features can reduce demolition while increasing the time to fit edges. Compare the cabinet and finish allowance with any separately listed trim repairs or flooring transition.",
       examples: [
         {
           title: "Storage beside a deep sill",
@@ -233,7 +229,7 @@ export const kitchenCities = [
 
   {
     name: "College Park",
-    metaDescription: "Kitchen Remodeling in College Park, MD. KrasPro designs easy-care shared kitchens, with practical pantry storage and clearly priced cabinet and appliance work.",
+    metaDescription: "Kitchen Remodeling in College Park, MD. KrasPro designs easy-care shared kitchens, with practical pantry storage, cabinetry and appliance layouts.",
     introduction: "A kitchen shared by several adults needs places to put things as much as it needs a stove. In College Park, where owner-occupied homes and rentals sit around the university community, we ask who uses the kitchen and what happens when more than one person cooks or shops on the same day.",
     focusTitle: "Why College Park kitchens benefit from a durable shared layout",
     paragraphs: [
@@ -266,7 +262,6 @@ export const kitchenCities = [
         "bethesda",
         "columbia"
       ],
-      pricingNote: "Durable stock cabinet lines may give a clearer parts and replacement path. Include the cost of patching exposed flooring if a different depth or appliance width changes the footprint.",
       examples: [
         {
           title: "Pantry shelves divided by household",
@@ -323,7 +318,6 @@ export const kitchenCities = [
         "catonsville",
         "hanover"
       ],
-      pricingNote: "Price a retained peninsula and a redesigned island as separate layouts. New floor patching and supply routes can matter as much as the additional cabinets.",
       examples: [
         {
           title: "Snacks at the edge of the room",
@@ -380,7 +374,6 @@ export const kitchenCities = [
         "towson",
         "catonsville"
       ],
-      pricingNote: "Small rooms can still have uneven cabinet walls and flooring repairs at an entry. Ask to see those preparations listed alongside counters and hardware in a written estimate.",
       examples: [
         {
           title: "A shelf for bags just inside the door",
@@ -437,7 +430,6 @@ export const kitchenCities = [
         "finksburg",
         "mt-airy"
       ],
-      pricingNote: "Countertop handling and extra finish work can affect a tight kitchen. Compare those items with cabinet construction and whether the quote includes patching visible walls.",
       examples: [
         {
           title: "A counter in manageable sections",
@@ -494,7 +486,6 @@ export const kitchenCities = [
         "towson",
         "glen-burnie"
       ],
-      pricingNote: "Ask for the condition of the entry floor and cabinet panels to be listed separately from decorative finishes. Keeping sound cabinet boxes can leave more room in the budget for those repairs.",
       examples: [
         {
           title: "A durable base beside the back step",
@@ -541,7 +532,7 @@ export const kitchenCities = [
       },
       {
         question: "Where should a stand mixer live?",
-        answer: "Decide how often it is used and measure its height. A dedicated counter or lift can be priced alongside the regular shelf option."
+        answer: "Decide how often it is used and measure its height. Compare a dedicated counter or lift with a regular shelf."
       }
     ],
     guide: {
@@ -551,7 +542,6 @@ export const kitchenCities = [
         "owings-mills",
         "mt-airy"
       ],
-      pricingNote: "Compare a tall pantry bank with a separate pantry fit-out. Storage hardware and the amount of cabinet frontage each option needs can change the quote.",
       examples: [
         {
           title: "Unpack by the refrigerator",
@@ -608,7 +598,6 @@ export const kitchenCities = [
         "finksburg",
         "rockville"
       ],
-      pricingNote: "Fitting cabinets beside retained millwork and adapting a floor edge can add time. Confirm what portions of the old finish the price covers before selecting the cabinet package.",
       examples: [
         {
           title: "A window-side ledge below counter height",
@@ -633,7 +622,7 @@ export const kitchenCities = [
   {
     name: "Glen Burnie",
     metaDescription: "Kitchen Remodeling in Glen Burnie, MD. KrasPro improves cleanup routes and storage near the laundry, with options to keep fixtures and renew the floor.",
-    introduction: "A kitchen next to the laundry does double duty in many Glen Burnie houses. In a mid-century rancher or an updated detached home, laundry baskets, dish loading and a trip to the yard can all pass through the same opening. We look at that overlap before pricing a new cabinet run.",
+    introduction: "A kitchen next to the laundry does double duty in many Glen Burnie houses. In a mid-century rancher or an updated detached home, laundry baskets, dish loading and a trip to the yard can all pass through the same opening. We look at that overlap before planning a new cabinet run.",
     focusTitle: "Why KrasPro plans the cleanup route in Glen Burnie",
     paragraphs: [
       "We ask which appliances can stay in place and measure what happens when they are all used. A dishwasher door and a laundry-room door that both open across the same path can shape the entire layout. The drawings should show the actual door movements and how much floor remains clear.",
@@ -665,7 +654,6 @@ export const kitchenCities = [
         "dundalk",
         "essex"
       ],
-      pricingNote: "Keeping the sink and laundry connections reduces one set of changes. Compare the cost of an in-place remodel with any separate work for a pocket door or a continuous floor.",
       examples: [
         {
           title: "A basket landing clear of the sink",
@@ -722,7 +710,6 @@ export const kitchenCities = [
         "columbia",
         "laurel"
       ],
-      pricingNote: "A staged delivery or a countertop in more than one piece can change pricing upstairs. Compare the included handling and installation steps before choosing the cabinet line or slab size.",
       examples: [
         {
           title: "A smaller island that still seats two",
@@ -779,7 +766,6 @@ export const kitchenCities = [
         "college-park",
         "silver-spring"
       ],
-      pricingNote: "A layout in the same footprint can have a simpler scope than relocating appliances. Ask for hauling, room protection and the temporary limits on kitchen use to be addressed in the quote.",
       examples: [
         {
           title: "An entry wall with a drop zone",
@@ -836,7 +822,6 @@ export const kitchenCities = [
         "phoenix",
         "owings-mills"
       ],
-      pricingNote: "Price a cabinet-only update and a proposed opening separately. Opening a wall can involve structural evaluation, trade work and finishing in the adjacent room.",
       examples: [
         {
           title: "A wider connection with a retained cabinet wall",
@@ -860,7 +845,7 @@ export const kitchenCities = [
 
   {
     name: "Mt. Airy",
-    metaDescription: "Kitchen Remodeling in Mt. Airy, MD. KrasPro reviews equipment, pantry space and utility routes, with separate pricing for cabinets and trade work.",
+    metaDescription: "Kitchen Remodeling in Mt. Airy, MD. KrasPro reviews appliance requirements, pantry space and utility routes before defining the cabinet layout and trade work.",
     introduction: "An appliance drawing describes a box, and the room has to accommodate everything attached to that box. In a Mt. Airy kitchen, the preferred range wall or new sink position may be on the other side of the room from existing connections. We look at those routes alongside the pantry and cabinet plan.",
     focusTitle: "Why KrasPro plans the Mt. Airy kitchen by its connections",
     paragraphs: [
@@ -893,7 +878,6 @@ export const kitchenCities = [
         "finksburg",
         "ellicott-city"
       ],
-      pricingNote: "Compare a like-for-like equipment change with a layout that needs new connections. Ask for appliance allowances and any additional trade work to appear separately.",
       examples: [
         {
           title: "A range wall with a better landing counter",
@@ -917,7 +901,7 @@ export const kitchenCities = [
 
   {
     name: "Owings Mills",
-    metaDescription: "Kitchen Remodeling in Owings Mills, MD. KrasPro checks island seating, pantry access and traffic, then prices cabinet and utility work separately.",
+    metaDescription: "Kitchen Remodeling in Owings Mills, MD. KrasPro checks island seating, pantry access and everyday traffic before planning cabinet and utility work.",
     introduction: "A kitchen island looks spacious before the stools arrive and the dishwasher opens. In an Owings Mills townhouse or single-family home, we measure what is left of the aisle in those everyday conditions. The aim is to make preparation, homework and cleanup fit at the same time.",
     focusTitle: "Why KrasPro sizes an Owings Mills island around how you use it",
     paragraphs: [
@@ -950,7 +934,6 @@ export const kitchenCities = [
         "finksburg",
         "lutherville-timonium"
       ],
-      pricingNote: "Cabinet depth, seating support and appliance connections can change an island budget. Compare a prep-only layout with the same island equipped with a sink or microwave.",
       examples: [
         {
           title: "A shorter island with a pantry route",
@@ -963,7 +946,7 @@ export const kitchenCities = [
       ],
       sampleReviews: [
         "We tested the pantry route with the stools pulled out.",
-        "The island price showed which connections were included."
+        "The written scope showed which connections the island needed."
       ]
     },
     cta: {
@@ -1007,7 +990,6 @@ export const kitchenCities = [
         "lutherville-timonium",
         "bel-air"
       ],
-      pricingNote: "Include any extra delivery handling and the size of the pantry build in your comparison. Keeping the plumbing in place can free up room for storage upgrades.",
       examples: [
         {
           title: "Bulk storage that stays visible",
@@ -1064,7 +1046,6 @@ export const kitchenCities = [
         "lutherville-timonium",
         "bel-air"
       ],
-      pricingNote: "A layout that moves one bank of storage can improve access without changing the range connections. Include work at the yard threshold if cleanup or damaged finishes are part of the reason for remodeling.",
       examples: [
         {
           title: "A dedicated baking surface",
@@ -1093,7 +1074,7 @@ export const kitchenCities = [
     focusTitle: "Why KrasPro starts with household routines in Pikesville",
     paragraphs: [
       "List the pots, dishes and small equipment you use regularly, especially if you want more than one cleanup or prep station. That helps us map storage and check how drawers and appliance doors interact. A wall elevation can show useful separation where a floor plan makes everything look close together.",
-      "When planning utilities, we review the room available around each proposed appliance and compare a modest cabinet change with changes involving extra trade work. The goal is a written scope where the preparation routine is visible and the items that drive the cost are easy to identify."
+      "When planning utilities, we review the room available around each proposed appliance and compare a modest cabinet change with changes involving extra trade work. The goal is a written scope that shows how the prep area will work and identifies changes to utilities."
     ],
     checklist: [
       "Appliances and dishes for each prep area",
@@ -1121,7 +1102,6 @@ export const kitchenCities = [
         "reisterstown",
         "towson"
       ],
-      pricingNote: "Pricing can change with additional sinks, extra appliances or tall cabinet storage. Break each option into its cabinet, countertop and utility portions before committing to the layout.",
       examples: [
         {
           title: "Parallel prep counters with distinct drawers",
@@ -1178,7 +1158,6 @@ export const kitchenCities = [
         "pikesville",
         "lutherville-timonium"
       ],
-      pricingNote: "Keeping a sound finish can reduce replacement. Include the time for careful removal, repair or fitting in the scope so it can be compared with a full replacement.",
       examples: [
         {
           title: "An older wood door framed by simpler cabinets",
@@ -1235,7 +1214,6 @@ export const kitchenCities = [
         "college-park",
         "frederick"
       ],
-      pricingNote: "List panels and unusually sized fillers separately when comparing estimates. Include access protection and delivery requirements if the work affects shared areas.",
       examples: [
         {
           title: "A fridge that opens beside a short return",
@@ -1259,7 +1237,7 @@ export const kitchenCities = [
 
   {
     name: "Severn",
-    metaDescription: "Kitchen Remodeling in Severn, MD. KrasPro plans garage-side storage and meal prep, with clear cabinet allowances and pricing for flooring transitions.",
+    metaDescription: "Kitchen Remodeling in Severn, MD. KrasPro plans garage-side storage and meal prep, including cabinet layouts and transitions between floor surfaces.",
     introduction: "The door between a garage and the kitchen often sets the rhythm for the whole room. In a Severn house with an attached garage, someone carrying groceries can need the same patch of floor as someone setting the table. We map that moment before moving an island or a pantry.",
     focusTitle: "Why KrasPro maps the Severn kitchen from garage to table",
     paragraphs: [
@@ -1292,7 +1270,6 @@ export const kitchenCities = [
         "laurel",
         "columbia"
       ],
-      pricingNote: "Cabinet and counter choices drive the initial budget. An enlarged footprint can bring floor repairs or longer finish transitions into the scope, even when you keep the appliances.",
       examples: [
         {
           title: "A drop counter beside the garage door",
@@ -1349,7 +1326,6 @@ export const kitchenCities = [
         "college-park",
         "laurel"
       ],
-      pricingNote: "Custom compact storage can cost more per cabinet than standard depths. Compare it with keeping the existing footprint and put any delivery or ventilation work on its own line.",
       examples: [
         {
           title: "A coffee cabinet with room for breakfast",
@@ -1406,7 +1382,6 @@ export const kitchenCities = [
         "lutherville-timonium",
         "bel-air"
       ],
-      pricingNote: "A serving run with no plumbing can cost less to install than an island with utilities. Check the cabinet interiors, countertop area and any changes to lighting in each option.",
       examples: [
         {
           title: "A side counter for coffee and serving",
@@ -1463,7 +1438,6 @@ export const kitchenCities = [
         "baltimore",
         "phoenix"
       ],
-      pricingNote: "A lighting and cabinet update has a different cost profile from altering the doorway. Ask for the adjacent room's finish repairs to be identified in the estimate if an opening is proposed.",
       examples: [
         {
           title: "A brighter counter that keeps the doorway",
@@ -1501,7 +1475,7 @@ export const kitchenCities = [
     ],
     faqs: [
       {
-        question: "How do I price what might be under a cabinet?",
+        question: "How do we handle surprises under a cabinet?",
         answer: "Ask the proposal to identify available information and a process for any newly visible repairs. Photos of gaps or earlier work can help narrow the questions before demolition."
       },
       {
@@ -1520,7 +1494,6 @@ export const kitchenCities = [
         "frederick",
         "reisterstown"
       ],
-      pricingNote: "A finish allowance is easier to compare when preparation is separate. Look for cabinet fitting, floor patching and any repair allowances tied to the surfaces that will be opened.",
       examples: [
         {
           title: "A full-height pantry beyond a low window",

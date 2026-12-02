@@ -261,7 +261,7 @@ export const restorationCities: RestorationCity[] = [
   {
     name: "Rockville",
     metaDescription: "Prepare a historic wood window repair scope in Rockville, MD. Record original profiles, current condition and the work proposed for each sash.",
-    introduction: "For a Rockville home near West Montgomery Avenue, a window-by-window record can help explain what you plan to keep, where damage is visible and which repair options you want priced.",
+    introduction: "For a Rockville home near West Montgomery Avenue, a window-by-window record can help explain what you plan to keep, where damage is visible and which repair options you want to discuss.",
     focusTitle: "Document historic windows before settling on a scope",
     paragraphs: [
       "Label each opening on the front and side elevations and take the same exterior and interior views for each. Include the sash profile, glass pattern and any mark showing where deterioration begins.",
@@ -304,7 +304,7 @@ export const restorationCities: RestorationCity[] = [
       "Record which windows still operate normally and which have loose wood or glazing. The pattern helps define where a finish scope may be sufficient and where carpentry or glazing should be assessed first.",
     ],
     checklist: ["Finish wear by elevation", "Paint breakdown around glass and joints", "Loose stops and glazing"],
-    faqs: [{ question: "Can some windows be refinished while others are restored?", answer: "Yes. A survey by opening can separate finish work from glazing, joinery or operating repairs and help price each category." }],
+    faqs: [{ question: "Can some windows be refinished while others are restored?", answer: "Yes. A survey by opening can separate finish work from glazing, joinery or operating repairs and document each category in the scope." }],
   },
   {
     name: "Towson",

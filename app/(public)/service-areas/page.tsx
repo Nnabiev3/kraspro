@@ -56,6 +56,9 @@ export default async function ServiceAreasPage() {
                 ? <Link href={locationPath(city)} className="text-2xl font-semibold text-navy underline-offset-4 hover:text-teal hover:underline">{city.name}</Link>
                 : <span className="text-2xl font-semibold text-navy">{city.name}</span>}
               <p className="mt-2 text-sm text-gray-600">{isHubIndexable(city) ? "Home remodeling in Maryland" : "Ask about your address"}</p>
+              {entries.filter(entry => entry.locationSlug === city.slug && entry.localGuide).map(entry => (
+                <Link key={entry.serviceSlug} href={serviceLocationPath(entry)} className="mt-2 block text-sm font-semibold text-teal underline underline-offset-4">{entry.service.navLabel}</Link>
+              ))}
             </li>
           ))}</ul>
         </div>)}

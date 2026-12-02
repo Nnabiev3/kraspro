@@ -5,9 +5,9 @@ import LocationServicePageLayout from "@/components/service/LocationServicePageL
 import { cityHubs, findCityHub, isHubIndexable } from "@/data/geo";
 import { locationPath } from "@/data/locations";
 import { getGeoRoutes } from "@/data/service-locations";
-import { cityDefaults, geoServiceDefaults } from "@/lib/cms/pages";
+import { cityDefaults, cityHubDefaults, geoServiceDefaults } from "@/lib/cms/pages";
 import { editedMetadata, readPage, readService } from "@/lib/cms/public";
-import { pageMetadata, siteBaseUrl } from "@/lib/seo";
+import { siteBaseUrl } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -19,13 +19,13 @@ function resolve(slug: string) {
   return getGeoRoutes().find(item => item.path === `/${slug}`);
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: { slug: string } }) {
   const city = findCityHub(`/${params.slug}`);
   if (city) {
     const index = isHubIndexable(city);
     if (!index && process.env.SITE_ENV === "production") notFound();
     return {
-      ...pageMetadata(`Home Remodeling in ${city.name}, MD | KrasPro LLC`, city.metaDescription, locationPath(city)),
+      ...await editedMetadata(locationPath(city), cityHubDefaults(city)),
       robots: {
         index: index && !siteBaseUrl()?.hostname.endsWith(".workers.dev"),
         follow: index,
@@ -34,7 +34,11 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   }
   const route = resolve(params.slug);
   if (!route) return {};
-  return editedMetadata(route.path, route.kind === "location" ? cityDefaults(route.location) : geoServiceDefaults(route.entry, route.location, route.service));
+  const metadata = await editedMetadata(route.path, route.kind === "location" ? cityDefaults(route.location) : geoServiceDefaults(route.entry, route.location, route.service));
+  if (route.kind === "service" && route.entry.localGuide?.indexable === false) {
+    return { ...metadata, robots: { index: false, follow: true } };
+  }
+  return metadata;
 }
 
 export default async function GeoPage({ params }: { params: { slug: string } }) {

@@ -17,12 +17,11 @@ export const christmasLightLocations: ServiceLocation[] = [
     checklist: ["Photos showing rowhouse cornices", "Access near porches", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can you stay within my half of a shared stoop?", answer: "Show the dividing line and identify the rail you control. We can plan the display around that limit." },
-      { question: "Can the cornice be priced separately?", answer: "Yes. Include a full facade photo so we can discuss access and quote it as an option." },
+      { question: "Can the cornice be a separate part of the display?", answer: "Yes. Include a full facade photo so we can discuss access and quote it as an option." },
       { question: "What if a sidewalk is busy all day?", answer: "Mention peak traffic and parking constraints. We review whether the installation can be staged without blocking the route." },
     ],
     guide: {
       nearby: ["dundalk","catonsville","towson"],
-      pricingNote: "A porch-only layout keeps the scope compact. Upper cornices, constrained ladder access and gear delivery on a busy block can change the price, even when the footage is short.",
       examples: [
         { title: "Cornice above a narrow frontage", description: "Plan a single warm-white line over the main facade, with the entry left open for everyday use and the display ending at the property edge." },
         { title: "Railing and transom", description: "Outline the entry at street level and keep the handrail clear at the steps. Compare one short run across the doorway with lighting both sides of the stoop." },
@@ -45,16 +44,15 @@ export const christmasLightLocations: ServiceLocation[] = [
     faqs: [
       { question: "Can we use color on the porch only?", answer: "Yes. Send the palette you want to try so we can compare it with a quieter line above." },
       { question: "What changes if the ground is wet?", answer: "Conditions around the approach can affect access and the work date. We discuss rescheduling if the site is unsuitable." },
-      { question: "Should I include the side gable?", answer: "Take a photo from the main approach. If the side is visible there, we can price it separately." },
+      { question: "Should I include the side gable?", answer: "Take a photo from the main approach. If the side is visible there, we can review it as an optional part of the display." },
     ],
     guide: {
       nearby: ["phoenix","parkton","sparks"],
-      pricingNote: "Put the first-story eaves and upper peaks on separate lines of the estimate. That lets you compare the extra access work against how much visual impact the upper runs add.",
       examples: [
         { title: "Two gables and a long porch", description: "Outline the two faces most visible from the road and carry the color down to the porch, leaving side sections for a later quote." },
         { title: "Porch columns and a small evergreen", description: "Use the columns to frame the entry and add a restrained tree accent. Review the tree height before deciding whether to include the full crown." },
       ],
-      sampleReviews: ["The two roof options made the difference in cost easy to see.","The porch still looked inviting on its own."],
+      sampleReviews: ["The two roof options made it easy to compare the layouts.","The porch still looked inviting on its own."],
     },
     cta: { title: "Choose which peaks to light in Bel Air", description: "Send a straight-on photo and a second view from the driveway to help us see the porch and the roof together." },
   },
@@ -76,7 +74,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["rockville","silver-spring","college-park"],
-      pricingNote: "Compare the cost of a private entry display with an upper-floor accent. Restricted access windows and an extra visit for removal can matter more than the number of bulbs.",
       examples: [
         { title: "Shared walk with private threshold", description: "Frame the door and leave the walk open. Put the proposed boundaries and finish time in the installation notes for building management." },
         { title: "Detached house with deep setback", description: "Check the porch from the sidewalk and try an outline at the entrance with a visible accent on the nearest roof return." },
@@ -103,7 +100,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["baltimore","ellicott-city","pikesville"],
-      pricingNote: "A single porch run is easier to estimate than a combination of upper roof and trees. Ask for a separate price for each so you can begin with the features you use most.",
       examples: [
         { title: "Porch with a recessed entry", description: "Place the primary accent near the door and keep the outline in proportion to the depth underneath the roof. Review the finished view from the front walk." },
         { title: "Shade tree beside an older gable", description: "Try one modest trunk accent alongside the eave rather than carrying lights into every branch. Confirm what can be reached without disturbing planting beds." },
@@ -130,7 +126,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["laurel","silver-spring","bethesda"],
-      pricingNote: "Keep your first quote to the areas you can confirm. Ask for any upper roof work and the return visit to be listed separately if your schedule or budget may change.",
       examples: [
         { title: "Front-door accent at a shared house", description: "Put the emphasis on the entry and preserve the route people use from the driveway. Review the layout with the owner before access is scheduled." },
         { title: "Display during a quiet break", description: "Define the work area and contact person in advance. List the agreed installation and possible removal dates with the same instructions for both visits." },
@@ -157,7 +152,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["ellicott-city","laurel","hanover"],
-      pricingNote: "An entry-only quote helps establish the baseline. Compare it with a short roofline add-on and confirm how any removal date fits the rules for your property.",
       examples: [
         { title: "Courtyard-facing townhome", description: "Frame the private entrance and choose a color that still feels comfortable close to the neighboring steps. Keep the access route visible in the plan." },
         { title: "Detached home with a side approach", description: "Follow the porch and the portion of the roof people see while coming up the walk. Discuss how it looks from the drive as well." },
@@ -180,11 +174,10 @@ export const christmasLightLocations: ServiceLocation[] = [
     faqs: [
       { question: "Can the decoration stay off a shared rail?", answer: "Yes. Tell us which surfaces are available on your side so we can design within them." },
       { question: "Will the eave compete with a porch light?", answer: "Send a dusk photo with the fixture on. It helps us discuss how bright the seasonal lighting needs to be." },
-      { question: "Can I get a price for just the porch?", answer: "Yes. Upper levels and additional accents can be quoted separately." },
+      { question: "Can I request lights for just the porch?", answer: "Yes. Upper levels and additional accents can be quoted separately." },
     ],
     guide: {
       nearby: ["essex","baltimore","towson"],
-      pricingNote: "Compare lighting at porch height with a second-story line as a separate option. A tight site can affect labor even when there are relatively few feet of lighting to install.",
       examples: [
         { title: "Attached brick facade", description: "Outline the porch edge and leave both sets of steps unobstructed. Confirm where the trim or railing changes ownership before the plan is agreed." },
         { title: "Small corner lawn", description: "Use one low accent to give the frontage depth and keep the gate clear. Review the view from both sides of the corner." },
@@ -211,7 +204,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["catonsville","columbia","mt-airy"],
-      pricingNote: "An entry run and a tall uphill gable make two useful quote options. The slope and access can change labor independently of the length of the proposed display.",
       examples: [
         { title: "Split-level entry on a hill", description: "Give the walk and doorway one connected accent. From the street, compare its visibility with the effect of lighting an upper roof point." },
         { title: "Older stone facade and wood porch", description: "Concentrate the display on the porch, with mounting possibilities checked against the woodwork. Leave the stone face as the backdrop." },
@@ -238,7 +230,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["dundalk","baltimore","towson"],
-      pricingNote: "Separate the visible corners and exposed upper runs from the sheltered front entrance. The three can differ in access and may call for different work windows.",
       examples: [
         { title: "Open frontage with a screened porch", description: "Frame the porch edge and one visible corner. Check how the line reads from the drive without relying on a long side run." },
         { title: "Side door on a narrow approach", description: "Give the side door a distinct accent. Keep the walk free to connect the driveway with the entry homeowners use most." },
@@ -265,7 +256,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["westminster","reisterstown","mt-airy"],
-      pricingNote: "Price the roofline as one option and the distant tree or entrance accent separately. Distance and access affect scope even when a proposed accent uses relatively few bulbs.",
       examples: [
         { title: "Wide facade with a long setback", description: "Carry a simple light line along the main eave. Choose one accent at the porch to give the arrival point a sense of scale." },
         { title: "Evergreen set back from the house", description: "Look at how the trunk and lower branches appear from the drive. Check whether another accent closer to the house would give the same effect." },
@@ -292,7 +282,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["mt-airy","westminster","ellicott-city"],
-      pricingNote: "Estimate the front entry and any high roof sections individually. Narrow downtown access and a tall detached facade can each add labor for different reasons.",
       examples: [
         { title: "Historic brick frontage", description: "Keep attention around the doorway and a trim line that can be evaluated for temporary mounting. Compare the daytime appearance before choosing the run." },
         { title: "Garage-forward detached home", description: "Give the porch its own accent and keep the garage run simple. Check the arrangement from the street and from the front walk." },
@@ -319,7 +308,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["severn","hanover","dundalk"],
-      pricingNote: "First compare a one-story eave run against a plan that also lights the porch and garage. If cars must keep coming and going, let us know before scheduling the work.",
       examples: [
         { title: "Ranch with a wide eave", description: "Break a long frontage into a main line and a small doorway accent. Review how the display sits relative to the parking area." },
         { title: "Carport beside a side entry", description: "Keep the carport path open and give the side door its own short accent. Consider how it fits with the remaining front trim." },
@@ -346,10 +334,9 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["severn","glen-burnie","columbia"],
-      pricingNote: "Ask the quote to distinguish a simple entrance setup from garage trim and higher work. A longer run or an access restriction changes the scope in a different way.",
       examples: [
         { title: "Townhome with a garage under the living area", description: "Let the door be the focal point and shorten the garage line at the property edge. Check what is visible from the shared approach." },
-        { title: "End unit facing two walks", description: "Start with the main elevation seen daily. Price the return on the secondary side only if that view adds to the finished display." },
+        { title: "End unit facing two walks", description: "Start with the main elevation seen daily. Include the return on the secondary side if that view adds to the finished display." },
       ],
       sampleReviews: ["We could see the limit at the adjoining drive.","The door drew the eye even with the garage in front."],
     },
@@ -373,7 +360,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["college-park","columbia","severn"],
-      pricingNote: "A private entrance can usually be scoped on its own. Compare that figure with raised roof access and confirm whether the installer should return for removal.",
       examples: [
         { title: "Older porch with varied trim", description: "Choose one continuous line above the entry and keep the steps visible. Check the finish around any surface that might support lighting." },
         { title: "End unit with two approaches", description: "Put the main accent along the walk used daily. Keep a secondary option for the part of the facade seen from the parking area." },
@@ -400,7 +386,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["towson","phoenix","pikesville"],
-      pricingNote: "Ask for porch and eave costs as different line items. If a nearby trunk or walk accent is important, include it as a separately priced option with its own access figures.",
       examples: [
         { title: "Brick ranch behind mature trees", description: "Give the entrance a brighter outline and keep the long eave subtle. Check that the approach still feels balanced from the street." },
         { title: "Split-level with offset entry", description: "Follow the eave closest to the door and treat the higher edge as a second stage. View the design from the angle people use from the drive." },
@@ -427,7 +412,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["frederick","westminster","ellicott-city"],
-      pricingNote: "Separate taller, exposed sections from lighting around a covered entry. Compare both on the same estimate so you know what each adds to the view and the scope.",
       examples: [
         { title: "Front gable above an open slope", description: "Keep the highest accent optional. Map the view from the bottom of the drive and try a simple line on the most visible lower edge first." },
         { title: "Porch sheltered by the main roof", description: "Use the porch to create a close focal point and consider a second line over the garage only if the approach needs more definition." },
@@ -450,11 +434,10 @@ export const christmasLightLocations: ServiceLocation[] = [
     faqs: [
       { question: "Can you end at the downspout near the property line?", answer: "Show the boundary and mounting area. We can discuss an endpoint that stays on your side." },
       { question: "Should I ask the HOA for a permitted date?", answer: "If rules apply, send the stated dates and any placement restrictions before we finalize the plan." },
-      { question: "Can a garage return be priced later?", answer: "Ask to see it as an option so you can compare that work with the front-only price." },
+      { question: "Can a garage return be added later?", answer: "Ask to see it as an option so you can compare that layout with a front-only display." },
     ],
     guide: {
       nearby: ["reisterstown","pikesville","finksburg"],
-      pricingNote: "Get a baseline for the front eave and ask to see the return and garage as options. Removal or restricted work hours can be included explicitly in the scope.",
       examples: [
         { title: "Interior townhome with aligned gutters", description: "End the run inside your frontage and add one doorway accent. Confirm the boundary even when neighboring trim looks continuous." },
         { title: "Wide home with a recessed porch", description: "Give the entry enough definition to hold its own under the long eave. Compare a shorter garage run before extending the entire line." },
@@ -481,7 +464,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["sparks","phoenix","bel-air"],
-      pricingNote: "Ask for separate totals for the house and each outbuilding. Distance, staging and a second removal stop can matter more than the short roof run you see from the lane.",
       examples: [
         { title: "Farmhouse with a detached garage", description: "Give the main porch a clear outline and test whether the garage should get one accent. Check the view when turning into the drive." },
         { title: "House near a wooded lane", description: "Use a low entry accent with a straightforward eave line. Keep the route from parked cars open, especially if the drive narrows near the porch." },
@@ -508,7 +490,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["sparks","parkton","towson"],
-      pricingNote: "Keep a front-of-house quote separate from any tree work. Include a picture showing branches, ground and distance to power so a tree accent can be evaluated on its own.",
       examples: [
         { title: "House at the bend of a wooded drive", description: "Choose a porch accent that becomes visible at the turn and add a short eave line. Check the approach in daylight before committing to both." },
         { title: "Tall tree near the front walk", description: "Use a low accent to pick out the arrival area. Keep it separate from the canopy, where access or visibility may complicate the plan." },
@@ -535,7 +516,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["owings-mills","lutherville-timonium","catonsville"],
-      pricingNote: "Ask about a doorway-and-eave package and a longer front elevation separately. If you plan to add shrubs or trees, compare the additional work with the effect those accents will have from the walk.",
       examples: [
         { title: "Shallow brick porch beneath a wide eave", description: "Use a short warm line above the doorway. Try a wider outline only if the display needs more presence from the street." },
         { title: "Detached home with a prominent side walk", description: "Carry a small matching accent to the side entry visitors use. Keep the main front walk clear for families and deliveries." },
@@ -562,7 +542,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["owings-mills","finksburg","pikesville"],
-      pricingNote: "For a modest first display, price the porch or entry together. Request separate figures for high rooflines and any tree work so the seasonal budget is easy to adjust.",
       examples: [
         { title: "Older porch with decorative woodwork", description: "Frame the entrance using appropriate available surfaces. Compare the effect of a low line with extending the outline over sensitive areas." },
         { title: "Wide home with two visible front corners", description: "Light the main approach first. Include a return on the corner facing the drive only if it makes the entry feel easier to find." },
@@ -589,7 +568,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["bethesda","silver-spring","college-park"],
-      pricingNote: "Start with the elevation visible from the street. Additional peaks, a second elevation or limits on access can each change the price and should be clear in the itemized quote.",
       examples: [
         { title: "Split-level with offset roof edges", description: "Emphasize the edge nearest the entrance and treat the higher portion separately. Compare both layouts from the curb before selecting the full outline." },
         { title: "Townhome with parking in front", description: "Keep lights inside the approved area and let the doorway give the frontage its focal point. Plan access around normal parking patterns." },
@@ -616,7 +594,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["hanover","glen-burnie","laurel"],
-      pricingNote: "Price the front door detail and roof edge independently. A garage run can be a useful add-on, especially if the scope and staging still let the drive work as intended.",
       examples: [
         { title: "Short driveway beside the steps", description: "Keep the porch edge clear and aim for a defined entry line. Discuss the best part of the day to work near the parking area." },
         { title: "Double garage with a set-back door", description: "Carry a simple line above the garage and add a separate accent at the door. Check the view from the landing." },
@@ -643,7 +620,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["bethesda","college-park","rockville"],
-      pricingNote: "For a compact job, compare a door or porch accent with a higher roof run. Shared areas and scheduling limits can introduce labor even when the frontage looks short.",
       examples: [
         { title: "Small porch above a sidewalk", description: "Frame the entry at comfortable height and keep the walking line clear. Check how lower lighting affects visibility from the pavement." },
         { title: "Detached brick house with side steps", description: "Use a restrained line along the main roof and give the side steps their own accent only where it supports the path visitors take." },
@@ -670,7 +646,6 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["phoenix","parkton","lutherville-timonium"],
-      pricingNote: "Ask for a price for the main entry and keep distant trees as individual options. The separation helps explain why two accents of similar size might have different costs.",
       examples: [
         { title: "Porch at the end of a curved drive", description: "Put the strongest accent at the turn toward the door. Choose an eave line that keeps the porch as the center of the display." },
         { title: "Small tree beside a parking pad", description: "Check the approach to the porch before adding a low tree accent. Review how people move around the parking pad in the dark." },
@@ -692,12 +667,11 @@ export const christmasLightLocations: ServiceLocation[] = [
     checklist: ["Photos showing walkable streets", "Access near side-drive views", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can we plan access without blocking the sidewalk?", answer: "Show the frontage and typical pedestrian route. The available access affects what can be included in the plan." },
-      { question: "Can the porch be priced with one small return?", answer: "Yes. Point out the corner you want people to see as they approach." },
+      { question: "Can the porch display include one small return?", answer: "Yes. Point out the corner you want people to see as they approach." },
       { question: "Should I mention a delicate porch finish?", answer: "Yes. Share close views of paint, trim or other features that need consideration before mounting is agreed." },
     ],
     guide: {
       nearby: ["lutherville-timonium","baltimore","pikesville"],
-      pricingNote: "Compare a porch-first plan with a full-front outline. A roofline with several turns can require more work than a single long line, even when viewed from the same spot.",
       examples: [
         { title: "Porch on a block with regular foot traffic", description: "Outline the entry without crowding the sidewalk or rail. Confirm how the display looks when you approach from either direction." },
         { title: "Detached colonial with a side drive", description: "Place a simple line over the main elevation and consider one return only on the side where people arrive." },
@@ -724,12 +698,11 @@ export const christmasLightLocations: ServiceLocation[] = [
     ],
     guide: {
       nearby: ["finksburg","mt-airy","reisterstown"],
-      pricingNote: "Begin with a price for the house front and treat detached structures as separate decisions. Upper eaves, awkward access and a return visit for removal belong in the written scope if requested.",
       examples: [
         { title: "Older front porch with a bay window", description: "Use a single light line above the porch and give the bay room to remain visible. Check from the street before deciding whether to add an accent around it." },
         { title: "Wide yard with a detached shop", description: "Plan the warmest accent around the entrance you use. Add an optional shop outline only if it helps connect the two buildings visually." },
       ],
-      sampleReviews: ["The porch brought out the shape of the bay.","We could see the shop price before deciding whether to include it."],
+      sampleReviews: ["The porch brought out the shape of the bay.","We could see how the shop would look before deciding whether to include it."],
     },
     cta: { title: "Show the complete Westminster frontage", description: "Send a road or driveway view and a close photo of the entry, then pick the feature you want to emphasize." },
   },

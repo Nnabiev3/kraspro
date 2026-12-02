@@ -25,7 +25,7 @@ export const homeHero = {
   description: [
     "KrasPro handles decks, windows and doors, exterior painting and carpentry, and interior remodeling for Maryland homeowners.",
     site.trust.photoEvidence && site.trust.itemizedQuotes
-      ? "See what needs work and what it costs before you decide."
+      ? "See what needs work and what the written quote includes before you decide."
       : site.trust.photoEvidence && "See what needs work before you decide.",
   ].filter(Boolean).join(" "),
   image: deckCover,
@@ -36,7 +36,7 @@ export const homeProcess = [
   {
     title: "We inspect the area",
     description: site.trust.photoEvidence
-      ? "We document what we find with photos and walk you through it before talking price."
+      ? "We document what we find with photos and walk you through it before preparing your quote."
       : "We walk you through what we find so you can decide what to do next.",
   },
   {
@@ -50,8 +50,8 @@ export const homeProcess = [
 ];
 
 export const valueProps = ([
-  { key: "photoEvidence", title: "Photo Evidence First", description: "See what needs work and why before you talk price." },
-  { key: "itemizedQuotes", title: "Itemized, Written Quotes", description: "See the proposed scope and what each part of the job costs." },
+  { key: "photoEvidence", title: "Photo Evidence First", description: "See what needs work and why before you decide what work to include." },
+  { key: "itemizedQuotes", title: "Itemized, Written Quotes", description: "See what is included in each part of the proposed job." },
   { key: "noCommissionSales", title: "No Commission, No Pressure", description: "Take time to ask questions and decide what makes sense for your home." },
   { key: "cleanJobSites", title: "Clean Job Sites", description: "We plan how to protect your property and tidy the work area when we finish." },
 ] as const).filter(({ key }) => site.trust[key]);

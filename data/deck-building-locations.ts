@@ -312,7 +312,7 @@ export const deckCities: DeckCity[] = [
     metaDescription: "Compare pressure-treated wood and composite for a Westminster deck using the same footprint, rails and stairs in each option.",
     introduction: "Compare pressure-treated wood and composite for a Westminster deck using the same footprint, rails and stairs in each option.",
     paragraphs: [
-      "Keep the basic layout fixed when comparing material costs. If one estimate includes new railings, stair treads and trim while another covers only the deck boards, the price difference will reflect more than the material.",
+      "Keep the basic layout fixed when comparing decking materials. Check whether each option includes new railings, stair treads and trim or covers only the deck boards.",
       "Think about the upkeep you want over time and which details matter to you outdoors. Ask for the proposed board, railing and trim specifications, then compare the manufacturer's maintenance instructions with your preferences.",
     ],
     checklist: ["Comparable footprints across material options","Boards, rails, stair treads and trim","Care instructions and finish preferences"],

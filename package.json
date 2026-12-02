@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run check:placeholders",
+    "prebuild": "npm run check:placeholders && npm run check:geo",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "check:placeholders": "node scripts/check-placeholders.mjs",
+    "check:geo": "node scripts/uniqueness-audit.cjs --source --strict=kitchen-remodeling,basement-remodeling,bathroom-remodeling",
 		"preview": "npx @opennextjs/cloudflare build && npx @opennextjs/cloudflare preview",
 		"deploy": "npx @opennextjs/cloudflare build && npx @opennextjs/cloudflare deploy"
   },

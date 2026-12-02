@@ -73,7 +73,7 @@ export default async function AboutPage() {
             <h2 className="font-heading text-3xl font-semibold text-navy">{content.quoteTitle}</h2>
             <p className="mt-3 text-gray-600">
               {content.quoteDescription}
-              {site.trust.itemizedQuotes && " We break the quote into line items so you can see what each part costs."}
+              {site.trust.itemizedQuotes && " We break the quote into line items so you can see what is included."}
             </p>
             {content.commitments.length > 0 && (
               <ul className="mt-3 list-disc space-y-1 pl-5 text-gray-600">

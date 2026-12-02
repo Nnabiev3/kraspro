@@ -1,130 +1,189 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowUp, ExternalLink, Plus, Trash2 } from "lucide-react";
 import { isImageSource, itemTemplate, labelFor, longFields, type FieldValue, type Fields } from "@/lib/cms/fields";
-import { publish } from "./actions";
+import { ru } from "@/lib/cms/strings.ru";
+import MediaLibrary, { mediaPath, PhotoUpload } from "./MediaLibrary";
+import { save } from "./actions";
 
 type Options = { value: string; label: string }[];
-type FieldProps = { name: string; value: FieldValue; update: (value: FieldValue) => void; services: Options; parent?: string; item?: boolean };
+export type Panel = { title: string; keys: string[]; hint?: string };
+type Version = { values: Fields; revision: number; hasPrevious: boolean };
+type Feedback = { text: string; error?: boolean; conflict?: boolean; field?: string };
+type Shared = { services: Options; csrf: string; uploadBusy: (busy: boolean) => void; feedback?: Feedback };
+type FieldProps = Shared & { name: string; value: FieldValue; update: (value: FieldValue) => void; fieldPath: string; parent?: string; item?: boolean };
 
-function Field({ name, value, update, services, parent, item }: FieldProps) {
+function PhotoField({ src, alt, label, csrf, uploadBusy, onChange, optional }: {
+  src: string; alt: string; label: string; csrf: string; uploadBusy: (busy: boolean) => void;
+  onChange: (src: string, alt: string) => void; optional?: boolean;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [library, setLibrary] = useState(false);
+  return <fieldset className="cms-photo">
+    <legend>{label}</legend>
+    {isImageSource(src) ? <Image className="cms-thumbnail" src={src} alt={alt} width={280} height={165} unoptimized /> : <p className="cms-hint">{ru.noPhoto}</p>}
+    <PhotoUpload csrf={csrf} onBusy={uploadBusy} label={src ? ru.replacePhoto : ru.upload} onUpload={item => onChange(mediaPath(item.id), alt)} />
+    <div className="cms-row">
+      <button type="button" className="cms-secondary" onClick={() => { setLibrary(true); dialog.current?.showModal(); }}>{ru.choosePhoto}</button>
+      {optional && src && <button type="button" className="cms-text-button" onClick={() => onChange("", "")}>{ru.clear}</button>}
+    </div>
+    <dialog ref={dialog} className="cms-dialog" aria-label={ru.media} onClose={() => setLibrary(false)}>
+      <div className="cms-row cms-dialog-heading"><strong>{ru.media}</strong><button className="cms-secondary" type="button" onClick={() => dialog.current?.close()}>{ru.close}</button></div>
+      {library && <MediaLibrary csrf={csrf} select={value => { onChange(value, alt); dialog.current?.close(); }} />}
+    </dialog>
+    <label className="cms-field"><span>{labelFor("alt")}</span><input value={alt} onChange={event => onChange(src, event.target.value)} />
+      <small className="cms-hint">{ru.altHint}</small></label>
+  </fieldset>;
+}
+
+function Field({ name, value, update, fieldPath, parent, item, ...shared }: FieldProps) {
   const label = labelFor(name, parent);
-  const options = name === "related" || name === "slug" || name === "service" ? services : undefined;
+  const error = shared.feedback?.field === fieldPath ? shared.feedback.text : undefined;
+  const options = name === "related" || name === "slug" || name === "service" ? shared.services : undefined;
   if (Array.isArray(value)) {
+    const entries = value;
     function move(index: number, offset: number) {
-      const next = [...value as FieldValue[]];
+      const next = [...entries];
       [next[index], next[index + offset]] = [next[index + offset], next[index]];
       update(next);
     }
     return <fieldset className="cms-list">
-      <legend>{label} <span className="cms-count">{value.length}</span></legend>
-      {value.map((entry, index) => {
-        const fields = typeof entry === "object" && !Array.isArray(entry) ? entry : undefined;
-        const summary = fields?.label || fields?.title || fields?.question || fields?.name || (typeof entry === "string" && entry);
-        const title = typeof summary === "string" ? summary : "Новый элемент";
-        return <details className="cms-list-item" key={index}>
-          <summary><span>{index + 1}. {title}</span></summary>
-          <div className="cms-list-content">
-            <Field name={name} value={entry} update={next => update(value.map((original, i) => i === index ? next : original))} services={services} parent={name} item />
-            <div className="cms-row-actions">
-              <button type="button" className="cms-icon" disabled={index === 0} onClick={() => move(index, -1)} aria-label="Выше"><ArrowUp size={16} /></button>
-              <button type="button" className="cms-icon" disabled={index === value.length - 1} onClick={() => move(index, 1)} aria-label="Ниже"><ArrowDown size={16} /></button>
-              <button type="button" className="cms-remove" onClick={() => update(value.filter((_, i) => i !== index))}><Trash2 size={15} /> Удалить</button>
-            </div>
-          </div>
-        </details>;
-      })}
+      <legend>{label}</legend>
+      {entries.map((entry, index) => <div className="cms-list-item" key={index}>
+        <Field {...shared} name={name} value={entry} update={next => update(entries.map((original, i) => i === index ? next : original))}
+          fieldPath={fieldPath + "." + index} parent={name} item />
+        <div className="cms-row">
+          <button type="button" className="cms-icon" disabled={index === 0} onClick={() => move(index, -1)} aria-label={ru.up + " · " + (index + 1)}><ArrowUp size={18} /></button>
+          <button type="button" className="cms-icon" disabled={index === entries.length - 1} onClick={() => move(index, 1)} aria-label={ru.down + " · " + (index + 1)}><ArrowDown size={18} /></button>
+          <button type="button" className="cms-text-button cms-error" onClick={() => update(entries.filter((_, i) => i !== index))}><Trash2 size={16} />{ru.remove}</button>
+        </div>
+      </div>)}
       <button type="button" className="cms-secondary" onClick={event => {
-        const list = event.currentTarget.closest("fieldset");
-        update([...value, itemTemplate(name)]);
-        requestAnimationFrame(() => {
-          const last = list?.querySelector<HTMLDetailsElement>(":scope > details:last-of-type");
-          if (!last) return;
-          last.open = true;
-          last.querySelector<HTMLElement>("input, textarea, select")?.focus();
-        });
-      }} disabled={value.length >= 40}><Plus size={16} /> Добавить</button>
+        const container = event.currentTarget.closest("fieldset");
+        update([...entries, itemTemplate(name)]);
+        requestAnimationFrame(() => container?.querySelector<HTMLElement>(":scope > .cms-list-item:last-of-type input, :scope > .cms-list-item:last-of-type textarea, :scope > .cms-list-item:last-of-type select")?.focus());
+      }} disabled={entries.length >= 40}><Plus size={18} />{ru.add}</button>
+      {error && <small className="cms-error">{error}</small>}
     </fieldset>;
   }
   if (typeof value === "object") {
-    const children = Object.entries(value).map(([key, field]) => <Field key={key} name={key} parent={name} value={field} update={next => update({ ...value, [key]: next })} services={services} />);
-    return item ? <div className="cms-field-stack">{children}</div> : <fieldset className="cms-object"><legend>{label}</legend><div className="cms-field-stack">{children}</div></fieldset>;
+    if (typeof value.src === "string" && typeof value.alt === "string") {
+      return <div data-field={fieldPath} className="cms-stack">
+        {typeof value.title === "string" && <Field {...shared} name="title" value={value.title} update={next => update({ ...value, title: next })} fieldPath={fieldPath + ".title"} />}
+        <PhotoField src={value.src} alt={value.alt} label={label} csrf={shared.csrf} uploadBusy={shared.uploadBusy}
+          onChange={(src, alt) => update({ ...value, src, alt })} optional={name === "shareImage"} />
+        {shared.feedback?.field?.startsWith(fieldPath + ".") && <small className="cms-error">{shared.feedback.text}</small>}
+      </div>;
+    }
+    const children = Object.entries(value).filter(([key]) => key !== "reviewId").map(([key, field]) => <Field {...shared} key={key} name={key} parent={name} value={field}
+      fieldPath={fieldPath + "." + key} update={next => update({ ...value, [key]: next })} />);
+    return item ? <div className="cms-stack">{children}</div> : <fieldset className="cms-object"><legend>{label}</legend>{children}</fieldset>;
   }
-  if (typeof value === "boolean") return <label className="cms-check"><input type="checkbox" checked={value} onChange={event => update(event.target.checked)} /> {label}</label>;
+  if (typeof value === "boolean") return <label className="cms-check"><input type="checkbox" checked={value} onChange={event => update(event.target.checked)} />{label}</label>;
   if (typeof value === "number") return <label className="cms-field"><span>{label}</span><select value={value} onChange={event => update(Number(event.target.value))}>{[1, 2, 3, 4, 5].map(rating => <option key={rating}>{rating}</option>)}</select></label>;
-  const image = (name === "logo" || name === "src") && isImageSource(value);
-  return <label className="cms-field">
-    <span>{item ? options ? "Услуга" : name === "sameAs" ? "Адрес" : "Текст" : label}</span>
-    {options ? <select value={value} onChange={event => update(event.target.value)}>
-      <option value="">Выберите услугу</option>
+
+  const seoHint = name === "metaTitle" ? ru.seoTitleHint : name === "metaDescription" ? ru.seoDescriptionHint : "";
+  return <label className="cms-field" data-field={fieldPath}>
+    <span>{item ? options ? labelFor("service") : name === "sameAs" ? ru.socials : ru.entry : label}</span>
+    {options ? <select aria-invalid={Boolean(error)} value={value} onChange={event => update(event.target.value)}>
+      <option value="">{ru.chooseService}</option>
       {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-    </select> : longFields.has(name) ? <textarea rows={value.length > 160 ? 5 : 3} value={value} onChange={event => update(event.target.value)} />
-      : <input type={name === "date" ? "date" : name === "email" ? "email" : name === "phone" ? "tel" : "text"} value={value} onChange={event => update(event.target.value)} />}
-    {image && <Image className="cms-image-preview" src={value} alt="" width={140} height={82} unoptimized />}
+    </select> : longFields.has(name)
+      ? <textarea aria-invalid={Boolean(error)} rows={value.length > 160 ? 5 : 3} maxLength={8000} value={value} onChange={event => update(event.target.value)} />
+      : <input aria-invalid={Boolean(error)} maxLength={8000} type={name === "date" ? "date" : name === "email" ? "email" : name === "phone" ? "tel" : "text"} value={value} onChange={event => update(event.target.value)} />}
+    {seoHint && <small className="cms-hint">{seoHint} <strong>{Array.from(value).length} {ru.characters}</strong></small>}
+    {error && <small className="cms-error">{error}</small>}
   </label>;
 }
 
-export type Panel = { title: string; keys: string[] };
-
-export default function Editor({ id, title, path, initial, panels, services }: {
-  id: string; title: string; path?: string; initial: { values: Fields; revision: number }; panels: Panel[]; services: Options;
+export default function Editor({ id, title, path, initial, panels, services, csrf, siteUrl }: {
+  id: string; title: string; path?: string; initial: Version; panels: Panel[]; services: Options; csrf: string; siteUrl?: string;
 }) {
   const [values, setValues] = useState(initial.values);
   const [saved, setSaved] = useState(initial);
-  const [panel, setPanel] = useState(0);
   const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState({ text: "", error: false });
+  const [uploading, setUploading] = useState(false);
+  const [feedback, setFeedback] = useState<Feedback>();
+  const form = useRef<HTMLFormElement>(null);
   const dirty = JSON.stringify(values) !== JSON.stringify(saved.values);
+  const busy = pending || uploading;
   useEffect(() => {
-    if (!dirty) return;
-    function prevent(event: BeforeUnloadEvent) { event.preventDefault(); event.returnValue = ""; }
-    window.addEventListener("beforeunload", prevent);
-    return () => window.removeEventListener("beforeunload", prevent);
-  }, [dirty]);
+    if (!dirty && !uploading) return;
+    function beforeUnload(event: BeforeUnloadEvent) { event.preventDefault(); event.returnValue = ""; }
+    function navigation(event: SubmitEvent) {
+      if (event.target instanceof HTMLFormElement && event.target.dataset.adminLogout === "true" && !window.confirm(ru.unsaved)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }
+    window.addEventListener("beforeunload", beforeUnload);
+    document.addEventListener("submit", navigation, true);
+    return () => { window.removeEventListener("beforeunload", beforeUnload); document.removeEventListener("submit", navigation, true); };
+  }, [dirty, uploading]);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (pending || !dirty) return;
+  async function submit(event?: FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
+    const restoring = !event;
+    if (busy || (restoring ? !window.confirm(ru.restoreConfirm) : !dirty)) return;
+    if (restoring && dirty && !window.confirm(ru.unsaved)) return;
     setPending(true);
-    setMessage({ text: "", error: false });
+    setFeedback(undefined);
     try {
-      const result = await publish(id, saved.revision, values);
-      if (result.error) {
-        setMessage({ text: result.error, error: true });
-      } else if (result.values && result.revision !== undefined) {
+      const result = await save(csrf, id, saved.revision, restoring ? undefined : values);
+      if ("values" in result && result.values) {
         setValues(result.values);
-        setSaved({ values: result.values, revision: result.revision });
-        setMessage({ text: "Изменения опубликованы.", error: false });
+        setSaved({ values: result.values, revision: result.revision, hasPrevious: result.hasPrevious });
+        setFeedback({ text: restoring ? ru.restored : ru.saved });
+      } else {
+        const field = "field" in result ? result.field : undefined;
+        setFeedback({ text: result.error ?? ru.saveError, error: true, conflict: "conflict" in result && result.conflict, field });
+        if (field) requestAnimationFrame(() => {
+          const label = Array.from(form.current?.querySelectorAll<HTMLElement>("[data-field]") ?? [])
+            .find(element => field === element.dataset.field || field.startsWith(element.dataset.field + "."));
+          label?.querySelector<HTMLElement>("input,textarea,select")?.focus();
+        });
       }
     } catch {
-      setMessage({ text: "Связь прервалась. Проверьте страницу перед повторной публикацией.", error: true });
+      setFeedback({ text: ru.saveError, error: true });
     } finally {
       setPending(false);
     }
   }
 
-  return <form className="cms-editor" onSubmit={submit}>
-    <div className="cms-document-head">
-      <div><h2>{title}</h2>{path && <span className="cms-path">{path}</span>}</div>
-      {path && <a href={path} target="_blank" rel="noreferrer" className="cms-secondary">Открыть страницу <ExternalLink size={15} /></a>}
-    </div>
-    {panels.length > 1 && <div className="cms-tabs" aria-label="Разделы редактора">
-      {panels.map((item, index) => <button type="button" key={item.title} aria-pressed={panel === index} onClick={() => setPanel(index)}>{item.title}</button>)}
-    </div>}
-    <fieldset disabled={pending} className="cms-fields">
-      <legend className="sr-only">{panels[panel].title}</legend>
-      {panels[panel].keys.map(key => <Field key={key} name={key} value={values[key]} update={next => {
-        setValues(previous => ({ ...previous, [key]: next }));
-        setMessage({ text: "", error: false });
-      }} services={services} />)}
+  return <form className="cms-editor" ref={form} onSubmit={submit}>
+    <header className="cms-editor-heading">
+      <div><h1>{title}</h1>{path && <p className="cms-hint">{path}</p>}</div>
+      {path && <a href={path} target="_blank" rel="noreferrer" className="cms-secondary">{ru.open} <ExternalLink size={16} /></a>}
+    </header>
+    <fieldset className="cms-editor-fields" disabled={busy}>
+      {panels.map(panel => <section key={panel.title} className="cms-card cms-stack">
+        <h2>{panel.title}</h2>
+        {panel.hint && <p className="cms-hint">{panel.hint}</p>}
+        {panel.keys.map(key => key === "logo" ? <div key={key} data-field={feedback?.field === "logoAlt" ? "logoAlt" : "logo"}>
+          <PhotoField src={String(values.logo)} alt={String(values.logoAlt)} label={labelFor("logo")} csrf={csrf}
+            uploadBusy={setUploading} onChange={(src, alt) => setValues(previous => ({ ...previous, logo: src, logoAlt: alt }))} />
+          {(feedback?.field === "logoAlt" || feedback?.field === "logo") && <small className="cms-error">{feedback.text}</small>}
+        </div> : <Field key={key} name={key} value={values[key]} fieldPath={key} update={next => {
+          setValues(previous => ({ ...previous, [key]: next }));
+          if (feedback?.field) setFeedback(undefined);
+        }} csrf={csrf} services={services} uploadBusy={setUploading} feedback={feedback} />)}
+        {panel.title === ru.seo && <div className="cms-snippet">
+          <p className="cms-hint">{ru.googlePreview}</p><p className="cms-snippet-url">{siteUrl || path}</p>
+          <p className="cms-snippet-title">{String(values.metaTitle || ru.noTitle)}</p>
+          <p>{String(values.metaDescription || ru.noDescription)}</p>
+        </div>}
+      </section>)}
     </fieldset>
-    <div className="cms-publish">
-      <p role={message.error ? "alert" : "status"} className={message.error ? "cms-error" : undefined}>{message.text || (dirty ? "Есть неопубликованные изменения" : saved.revision ? "Изменения опубликованы" : "Исходная версия сайта")}</p>
-      <div className="cms-publish-actions">
-        {dirty && <button type="button" className="cms-secondary" disabled={pending} onClick={() => { setValues(saved.values); setMessage({ text: "Восстановлена опубликованная версия.", error: false }); }}>Отменить изменения</button>}
-        <button type="submit" className="cms-primary" disabled={!dirty || pending}>{pending ? "Публикуем…" : "Опубликовать"}</button>
+    {path && saved.hasPrevious && <button type="button" className="cms-text-button cms-restore" disabled={busy} onClick={() => void submit()}>{ru.restore}</button>}
+    <div className="cms-save">
+      {feedback && <div className={feedback.error ? "cms-toast cms-error" : "cms-toast"} role={feedback.error ? "alert" : "status"}>
+        {feedback.text} {feedback.conflict && <button type="button" className="cms-text-button" onClick={() => window.location.reload()}>{ru.reload}</button>}
+      </div>}
+      <div className="cms-row">
+        <button type="submit" className="cms-primary" disabled={busy || !dirty}>{pending ? ru.saving : ru.publish}</button>
+        <button type="button" className="cms-secondary" disabled={busy || !dirty} onClick={() => { setValues(saved.values); setFeedback(undefined); }}>{ru.cancel}</button>
       </div>
     </div>
   </form>;

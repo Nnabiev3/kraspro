@@ -6,6 +6,7 @@ const optional = (value: string) => value.startsWith("TODO_" + "OWNER:") ? "" : 
 export const generalDefaults = {
   name: site.name,
   logo: "/images/brand/logo-icon-transparent.svg",
+  logoAlt: "",
   location: site.location,
   phone: optional(site.phone),
   email: optional(site.email),

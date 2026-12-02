@@ -5,12 +5,13 @@ import { renewalCities } from "./window-door-renewal-locations";
 import { restorationCities } from "./historic-window-restoration-locations";
 import { houseRestorationCities } from "./house-restoration-locations";
 import { powerWashingCities } from "./power-washing-locations";
-import { basementCities } from "./basement-remodeling-locations";
-import { kitchenCities } from "./kitchen-remodeling-locations";
-import { bathroomCities } from "./bathroom-remodeling-locations";
+import { basementLocations } from "./geo/basement-remodeling";
+import { kitchenLocations } from "./geo/kitchen-remodeling";
+import { bathroomLocations } from "./geo/bathroom-remodeling";
 import { christmasLightLocations, christmasLightService } from "./christmas-light-installation-locations";
 import { serviceAreaId, site } from "./site";
 import { services, type Faq } from "./services";
+import type { LocalServiceGuide } from "./geo/types";
 
 export type ServiceLocation = {
   serviceSlug: string;
@@ -26,11 +27,11 @@ export type ServiceLocation = {
   faqs: Faq[];
   guide?: {
     nearby: string[];
-    pricingNote: string;
     examples: { title: string; description: string }[];
     sampleReviews: string[];
   };
   cta?: { title: string; description: string };
+  localGuide?: LocalServiceGuide;
 };
 
 const paintingService = "exterior-painting-carpentry";
@@ -116,20 +117,8 @@ export const serviceLocations: ServiceLocation[] = [
   ...renewalLocations,
   ...restorationLocations,
   ...houseRestorationLocations,
-  ...kitchenCities.map(({ name, ...copy }): ServiceLocation => ({
-    ...copy,
-    serviceSlug: kitchenService,
-    locationSlug: serviceAreaId(name),
-    status: "published",
-    title: `Kitchen Remodeling in ${name}, MD`,
-  })),
-  ...basementCities.map(({ name, ...copy }): ServiceLocation => ({
-    ...copy,
-    serviceSlug: basementService,
-    locationSlug: serviceAreaId(name),
-    status: "published",
-    title: `Basement Remodeling in ${name}, MD`,
-  })),
+  ...kitchenLocations,
+  ...basementLocations,
   ...powerWashingCities.map(({ name, ...copy }): ServiceLocation => ({
     ...copy,
     serviceSlug: powerWashingService,
@@ -137,13 +126,7 @@ export const serviceLocations: ServiceLocation[] = [
     status: "published",
     title: `Power Washing in ${name}, MD`,
   })),
-  ...bathroomCities.map(({ name, ...copy }): ServiceLocation => ({
-    ...copy,
-    serviceSlug: bathroomService,
-    locationSlug: serviceAreaId(name),
-    status: "published",
-    title: `Bathroom Remodeling in ${name}, MD`,
-  })),
+  ...bathroomLocations,
   ...christmasLightLocations,
 ];
 

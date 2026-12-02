@@ -59,8 +59,8 @@ export const services: Service[] = [
     ],
     faqs: [
       { question: "Can I keep my deck frame and replace the boards?", answer: "If the visible framing and connections are in suitable condition, resurfacing may be an option. We review the structure first because the condition of the boards alone does not tell us whether the frame can stay." },
-      { question: "How do I choose between wood and composite decking?", answer: "Compare the initial cost, appearance and upkeep of the options you are considering. We can discuss how each material fits the rest of your deck, including the stairs, rails and any framing that will remain." },
-      { question: "What affects the cost of a deck?", answer: "Size, height, site access, materials and the condition of the existing frame all affect the scope. Removing an old deck, adding stairs and changing the railings can each add work. Ask which of those items are included in your written quote." },
+      { question: "How do I choose between wood and composite decking?", answer: "Compare the appearance, feel and upkeep of the options you are considering. We can discuss how each material fits the rest of your deck, including the stairs, rails and any framing that will remain." },
+      { question: "What affects the scope of a deck project?", answer: "Size, height, site access, materials and the condition of the existing frame all affect the scope. Removing an old deck, adding stairs and changing the railings can each add work. Ask which of those items are included in your written quote." },
       { question: "Will my deck need a permit?", answer: "Permit requirements depend on where the home is and what work is proposed. Check with your local permitting office before work starts, especially when the project changes the footprint or supporting structure." },
       { question: "Do I need measurements or photos to request a quote?", answer: "You can start with your ZIP code and a short description. A photo of the entire deck and close-ups of the parts that concern you are helpful if you have them." },
     ],
@@ -230,7 +230,7 @@ export const services: Service[] = [
     metaTitle: "Kitchen Remodeling in Maryland | KrasPro LLC",
     metaDescription: "Update your kitchen around the way you cook, move and store things. Request a free quote from KrasPro LLC in Maryland.",
     heroSubhead: "Update your kitchen around the way you cook, move and store things.",
-    intro: ["Start with what you would change about your current kitchen. We discuss the layout, finishes and the parts you want to keep before pricing the work."],
+    intro: ["Start with what you would change about your current kitchen. We discuss the layout, finishes and the parts you want to keep before preparing the written scope."],
     benefits: [
       { title: "A scope centered on your priorities", description: "We review your kitchen, priorities and existing layout." },
       { title: "A layout and finishes discussed before work begins", description: "We discuss finish choices and how changes may affect the scope." },

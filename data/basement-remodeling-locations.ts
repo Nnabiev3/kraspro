@@ -38,7 +38,6 @@ export const basementCities = [
         "catonsville",
         "towson"
       ],
-      pricingNote: "Compare a one-room refresh against a full rowhouse level. A stair rebuild, restricted material access or work around old plumbing can change the total.",
       examples: [
         {
           title: "A lounge behind the stairs",
@@ -94,7 +93,6 @@ export const basementCities = [
         "parkton",
         "towson"
       ],
-      pricingNote: "Ask to see entry repairs and built-in storage as separate items from the room finish. You can compare a simple mudroom wall with full cabinetry.",
       examples: [
         {
           title: "Walkout drop zone",
@@ -150,7 +148,6 @@ export const basementCities = [
         "college-park",
         "laurel"
       ],
-      pricingNote: "Compare the office and guest area as separate options. Custom doors, added ventilation and alterations to a foundation opening can move the budget beyond a basic finish.",
       examples: [
         {
           title: "An office at the brighter end",
@@ -192,7 +189,7 @@ export const basementCities = [
       },
       {
         question: "How do we plan for an unknown layer under the tile?",
-        answer: "Identify where the old floor changes material and share any records you have. Clarify which checks are included before pricing removal or covering it."
+        answer: "Identify where the old floor changes material and share any records you have. Clarify which checks are included before deciding whether to remove or cover it."
       },
       {
         question: "Does an exterior cellar door limit where I put furniture?",
@@ -206,7 +203,6 @@ export const basementCities = [
         "pikesville",
         "columbia"
       ],
-      pricingNote: "A partial renovation can be priced separately from concealed repairs. Ask which areas are included and what the quote assumes about existing finishes under the floor.",
       examples: [
         {
           title: "A brighter rec room without moving the stairs",
@@ -262,7 +258,6 @@ export const basementCities = [
         "bethesda",
         "hanover"
       ],
-      pricingNote: "Price a study partition separately from work that adds sleeping space or changes plumbing. Each option affects trades and the review required for the job.",
       examples: [
         {
           title: "A study beside the shared laundry",
@@ -318,7 +313,6 @@ export const basementCities = [
         "hanover",
         "catonsville"
       ],
-      pricingNote: "Ask for a price to reuse existing openings versus a scope with exterior changes. A divided floor plan may also need separate lighting controls and ventilation review.",
       examples: [
         {
           title: "A play area facing the walkout",
@@ -331,7 +325,7 @@ export const basementCities = [
       ],
       sampleReviews: [
         "The play area got the window light and the stair path stayed open.",
-        "We could price the rear door separately from the media room."
+        "We could discuss the rear door separately from the media room."
       ]
     },
     cta: {
@@ -360,7 +354,7 @@ export const basementCities = [
       },
       {
         question: "Do plans change if I am in a mapped flood area?",
-        answer: "Tell us if you know the property is mapped. Verify what applies to your address with the local authority before selecting a use or getting into detailed construction pricing."
+        answer: "Tell us if you know the property is mapped. Verify what applies to your address with the local authority before choosing how to use the space or defining the construction scope."
       },
       {
         question: "Will my basement have to be empty for the first visit?",
@@ -374,7 +368,6 @@ export const basementCities = [
         "towson",
         "glen-burnie"
       ],
-      pricingNote: "Compare selective removal and reinstatement with a full new finish. A separate review of recurring water problems may affect the scope and the order of any work.",
       examples: [
         {
           title: "Floor planning after an old leak",
@@ -430,7 +423,6 @@ export const basementCities = [
         "hanover",
         "mt-airy"
       ],
-      pricingNote: "Price the rear living area and below-grade preparation separately where the scope allows. A change at the exterior landing may carry its own cost and review.",
       examples: [
         {
           title: "A walkout room with a view of the yard",
@@ -486,7 +478,6 @@ export const basementCities = [
         "towson",
         "glen-burnie"
       ],
-      pricingNote: "What you choose to retain matters alongside square footage. Keeping the utility side open can reduce finish quantities and leave easier access for service.",
       examples: [
         {
           title: "A gear room off the basement entry",
@@ -542,7 +533,6 @@ export const basementCities = [
         "owings-mills",
         "mt-airy"
       ],
-      pricingNote: "Keep new hobby-room finishes and workshop electrical upgrades as separate line items. Cabinet depth and added circuits can matter more than room size for this scope.",
       examples: [
         {
           title: "A clean hobby bench away from the tools",
@@ -583,7 +573,7 @@ export const basementCities = [
         answer: "Measure the lowest equipment and beam crossings before choosing how to finish the ceiling. Some spaces need clear access or have limits on their future use."
       },
       {
-        question: "Can you price an interior-only scope first?",
+        question: "Can we start by defining an interior-only scope?",
         answer: "Yes, describe the rooms you want and point out any work that might change the outside. An interior option can be reviewed as its own scope."
       },
       {
@@ -598,7 +588,6 @@ export const basementCities = [
         "rockville",
         "finksburg"
       ],
-      pricingNote: "Compare the cost of finishing the tallest area with options that require alterations to the ceiling or foundation openings. Those changes warrant a separate line item.",
       examples: [
         {
           title: "An older cellar with a purpose",
@@ -654,7 +643,6 @@ export const basementCities = [
         "dundalk",
         "baltimore"
       ],
-      pricingNote: "Compare a den refresh with a scope that moves doors or changes the laundry. Matching trim and updating stair details can be priced independently where practical.",
       examples: [
         {
           title: "A family den a few steps down",
@@ -710,7 +698,6 @@ export const basementCities = [
         "laurel",
         "columbia"
       ],
-      pricingNote: "Get a finish-only option and a bath option. Reviewing the rough-in early helps clarify what plumbing, ventilation and inspection costs belong in the second scope.",
       examples: [
         {
           title: "A den around the utility core",
@@ -766,7 +753,6 @@ export const basementCities = [
         "hanover",
         "silver-spring"
       ],
-      pricingNote: "Compare a scope within the existing walls with a layout that relocates laundry. New connections, fixture access and the condition of the lower entry affect pricing.",
       examples: [
         {
           title: "A family room that keeps the laundry route open",
@@ -822,7 +808,6 @@ export const basementCities = [
         "phoenix",
         "sparks"
       ],
-      pricingNote: "Ask for ceiling options as separate line items. Boxing ducts, relocating services or building a room around them can lead to different costs.",
       examples: [
         {
           title: "A gym where there is room to stand and stretch",
@@ -878,7 +863,6 @@ export const basementCities = [
         "finksburg",
         "ellicott-city"
       ],
-      pricingNote: "Review finish and comfort work together, with any changes to heating or exterior openings identified separately. The actual area to finish matters more than total basement size.",
       examples: [
         {
           title: "A family room above a cold slab",
@@ -934,7 +918,6 @@ export const basementCities = [
         "finksburg",
         "towson"
       ],
-      pricingNote: "Compare wall shelving and deeper built-ins alongside the cost of the room itself. Moving an opening or relying on a difficult delivery route changes the work.",
       examples: [
         {
           title: "A television room with an open delivery path",
@@ -990,7 +973,6 @@ export const basementCities = [
         "westminster",
         "reisterstown"
       ],
-      pricingNote: "A walkout finish and an outdoor access repair can be reviewed independently. Tell us which areas you want to keep usable while the project is underway.",
       examples: [
         {
           title: "A washable corner for muddy gear",
@@ -1046,7 +1028,6 @@ export const basementCities = [
         "lutherville-timonium",
         "bel-air"
       ],
-      pricingNote: "Price simple open storage and built-ins separately. A route that requires extra handling and cabinets designed around large objects can shift the budget.",
       examples: [
         {
           title: "Room for bicycles at the rear entry",
@@ -1102,7 +1083,6 @@ export const basementCities = [
         "lutherville-timonium",
         "catonsville"
       ],
-      pricingNote: "Separate stair and landing changes from the finish price where possible. Keeping the existing layout may leave more budget for the lighting and storage you will use every day.",
       examples: [
         {
           title: "A better-lit route to the rec room",
@@ -1114,7 +1094,7 @@ export const basementCities = [
         }
       ],
       sampleReviews: [
-        "We could price the landing separately from the rec room.",
+        "We could consider the landing separately from the rec room.",
         "We kept cabinet doors from swinging into the everyday path."
       ]
     },
@@ -1158,7 +1138,6 @@ export const basementCities = [
         "pikesville",
         "sparks"
       ],
-      pricingNote: "Ask for a retain-and-refresh quote and a broader remodel if you are weighing both. The condition behind existing finishes can affect what each option includes.",
       examples: [
         {
           title: "A family room with an existing closet",
@@ -1214,7 +1193,6 @@ export const basementCities = [
         "college-park",
         "frederick"
       ],
-      pricingNote: "Compare a partition-and-lighting scope with one that includes changes to wiring or ventilation. Added requirements should be visible when you compare prices.",
       examples: [
         {
           title: "Two zones with independent controls",
@@ -1270,7 +1248,6 @@ export const basementCities = [
         "laurel",
         "columbia"
       ],
-      pricingNote: "Ask for a quote with a defined finish boundary and a separate figure for cabinetry. Both choices help compare a rec room with a full basement remodel.",
       examples: [
         {
           title: "A rec room with a clean edge at the utility side",
@@ -1298,7 +1275,7 @@ export const basementCities = [
     focusTitle: "Why we draw the laundry route before the new walls in Silver Spring",
     paragraphs: [
       "In an established Montgomery County house, machines can sit against the wall beside a stair or below a small window. We look at which way appliance doors open, how far a utility sink projects and what you can see from upstairs. Those observations help shape the laundry and the adjoining room together.",
-      "If outside access would change, include a view from the yard showing the existing opening and ground level. Decide whether you need a brighter room, more privacy or simply room to sort clothes. Each goal points to different work, so we put them in order before pricing."
+      "If outside access would change, include a view from the yard showing the existing opening and ground level. Decide whether you need a brighter room, more privacy or simply room to sort clothes. Each goal points to different work, so we put them in order before developing the scope."
     ],
     checklist: [
       "Machine doors and connections",
@@ -1326,7 +1303,6 @@ export const basementCities = [
         "college-park",
         "laurel"
       ],
-      pricingNote: "Compare a laundry refresh with a plan that adds new plumbing or changes a door opening. The higher-cost work should be easy to identify in the estimate.",
       examples: [
         {
           title: "A folding counter beside the back door",
@@ -1382,7 +1358,6 @@ export const basementCities = [
         "lutherville-timonium",
         "towson"
       ],
-      pricingNote: "Ask for the daylight room and the deeper storage area as separate parts of the estimate. New openings, service changes and site access can change the budget.",
       examples: [
         {
           title: "A hobby table near an existing window",
@@ -1438,7 +1413,6 @@ export const basementCities = [
         "pikesville",
         "phoenix"
       ],
-      pricingNote: "Price the lighting, floor and finish scope together, with identified options for reworking partitions or removing built-ins. Which usable pieces stay affects the total.",
       examples: [
         {
           title: "A dated TV room with space for reading",
@@ -1466,7 +1440,7 @@ export const basementCities = [
     focusTitle: "Why Westminster utility rooms can guide the finished layout",
     paragraphs: [
       "In older houses near central Westminster, equipment may have been added over time without a single utility zone. In newer homes beyond town, there may be a large open floor with the services grouped together. We use what exists on your property to decide which elements would be practical to keep.",
-      "An older sink can remain useful for cleaning boots or craft materials, but its water and drain connections should be considered in the scope. We discuss whether to keep it in service, plan the surfaces around it or price a relocation. Show the approach and what else you need to reach nearby."
+      "An older sink can remain useful for cleaning boots or craft materials, but its water and drain connections should be considered in the scope. We discuss whether to keep it in service, plan the surfaces around it or plan to move it. Show the approach and what else you need to reach nearby."
     ],
     checklist: [
       "Condition and location of the sink",
@@ -1494,7 +1468,6 @@ export const basementCities = [
         "reisterstown",
         "frederick"
       ],
-      pricingNote: "Review a finish that retains utility fixtures alongside an option that moves them. Extending plumbing or finishing around an old floor can change both price and sequence.",
       examples: [
         {
           title: "A family space with the old utility sink nearby",

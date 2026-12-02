@@ -1,26 +1,27 @@
 import "server-only";
 import { z } from "zod";
 import { services } from "@/data/services";
-import { cityPages, geoServicePages, servicePages, standardPages } from "./pages";
+import { cityPages, geoServicePages, pageDocumentId, servicePages, standardPages } from "./pages";
 import { footerDefaults, generalDefaults, headerDefaults } from "./settings";
 import { labelFor, itemTemplate, safeLocalPath, safeWebUrl, isImageSource, optionalFields, optionalLinkGroups, type FieldValue, type Fields } from "./fields";
-import { readDocument } from "./storage";
+import { ru } from "./strings.ru";
+import { contentDocument, documentContent } from "./storage";
 
 export type Section = "general" | "header" | "footer" | "pages";
 
 type PageDefinition = { path: string; title: string; defaults: Fields };
 
 export const pageGroups: { title: string; pages: PageDefinition[] }[] = [
-  { title: "Основные страницы", pages: standardPages.map(([path, title, defaults]) => ({ path, title, defaults })) },
-  { title: "Услуги", pages: servicePages },
-  { title: "Города", pages: cityPages },
-  { title: "Услуги по городам", pages: geoServicePages },
+  { title: ru.groups[0], pages: standardPages.map(([path, title, defaults]) => ({ path, title, defaults })) },
+  { title: ru.groups[1], pages: servicePages },
+  { title: ru.groups[2], pages: cityPages },
+  { title: ru.groups[3], pages: geoServicePages },
 ];
 
 export const settings = {
-  general: { title: "Общие настройки", description: "Логотип, контакты и ссылки компании.", defaults: generalDefaults },
-  header: { title: "Шапка сайта", description: "Логотип в меню, навигация и кнопки заявки.", defaults: headerDefaults },
-  footer: { title: "Подвал сайта", description: "Контакты, описание и колонки ссылок.", defaults: footerDefaults },
+  general: { title: ru.general, defaults: generalDefaults },
+  header: { title: ru.header, defaults: headerDefaults },
+  footer: { title: ru.footer, defaults: footerDefaults },
 };
 
 export const serviceOptions = services.map(({ slug, navLabel }) => ({ value: slug, label: navLabel }));
@@ -32,46 +33,57 @@ export function getDefinition(id: string) {
   return pageGroups.flatMap(group => group.pages).find(page => "page:" + page.path === id);
 }
 
+export function storageDocumentId(id: string) {
+  return id.startsWith("page:") ? pageDocumentId(id.slice(5)) : id;
+}
+
 export async function getEditorDocument(id: string, defaults: Fields) {
-  const row = await readDocument(id);
-  return { revision: row?.revision ?? 0, values: row ? { ...defaults, ...JSON.parse(row.content) } as Fields : defaults };
+  const row = await contentDocument(storageDocumentId(id), defaults);
+  return { revision: row.revision, values: documentContent(row, defaults), hasPrevious: Boolean(row.previous_content) };
 }
 
 function fieldSchema(key: string, value: FieldValue, parent?: string): z.ZodTypeAny {
-  if (Array.isArray(value)) return z.array(fieldSchema(key, itemTemplate(key), parent)).max(40, "Допускается до 40 элементов.");
+  if (Array.isArray(value)) return z.array(fieldSchema(key, itemTemplate(key), parent)).max(40, ru.validation.list);
   if (typeof value === "object") return z.object(Object.fromEntries(
     Object.entries(value).map(([name, entry]) => [name, fieldSchema(name, entry, key)]),
-  ));
+  )).superRefine((entry, context) => {
+    if (typeof entry.src === "string" && entry.src.startsWith("/media/") && !entry.alt) {
+      context.addIssue({ code: "custom", path: ["alt"], message: ru.altHint });
+    }
+    if (typeof entry.logo === "string" && entry.logo.startsWith("/media/") && !entry.logoAlt) {
+      context.addIssue({ code: "custom", path: ["logoAlt"], message: ru.altHint });
+    }
+  });
   if (typeof value === "number") return z.number().int().min(1).max(5);
   if (typeof value === "boolean") return z.boolean();
-  const optional = optionalFields.has(key) || (key === "description" && parent === undefined) ||
+  const optional = optionalFields.has(key) || key === "src" && parent === "shareImage" || (key === "description" && parent === undefined) ||
     (key === "label" && optionalLinkGroups.has(parent ?? ""));
-  const text = z.string().trim().min(optional ? 0 : 1, "Заполните это поле.").max(8000, "Сократите текст до 8 000 символов.");
+  const text = z.string().trim().min(optional ? 0 : 1, ru.validation.required).max(8000, ru.validation.limit);
   const validate = (check: (value: string) => boolean, message: string) =>
     text.refine(input => (optional && !input) || check(input), message);
-  if (key === "logo" || key === "src") return validate(isImageSource, "Укажите адрес изображения или путь от корня сайта.");
-  if (key === "sameAs" || key === "reviewUrl") return validate(safeWebUrl, "Укажите полный адрес с https:// или http://.");
+  if (key === "logo" || key === "src") return validate(isImageSource, ru.validation.image);
+  if (key === "sameAs" || key === "reviewUrl" || key === "sourceUrl") return validate(safeWebUrl, ru.validation.url);
   if (key === "href" || key === "brandHref") return validate(
     input => safeLocalPath(input) || safeWebUrl(input) || /^#[\w-]+$/.test(input) || /^(tel|mailto):[^\s\\]+$/.test(input),
-    "Укажите адрес ссылки, например /contact или https://example.com.",
+    ru.validation.link,
   );
-  if (key === "phone") return validate(input => /^\+?[\d ()-]{7,30}$/.test(input) && input.replace(/\D/g, "").length >= 7, "Укажите телефон, например +1 410 555 0123.");
-  if (key === "email") return validate(input => z.string().email().safeParse(input).success, "Проверьте адрес электронной почты.");
-  if (key === "service" || key === "slug" || key === "related") return validate(input => serviceSlugs.has(input), "Выберите услугу из списка.");
+  if (key === "phone") return validate(input => /^\+?[\d ()-]{7,30}$/.test(input) && input.replace(/\D/g, "").length >= 7, ru.validation.phone);
+  if (key === "email") return validate(input => z.string().email().safeParse(input).success, ru.validation.email);
+  if (key === "service" || key === "slug" || key === "related") return validate(input => serviceSlugs.has(input), ru.validation.service);
   if (key === "date") return validate(input => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(input)) return false;
     const date = new Date(input + "T00:00:00Z");
     return Number.isFinite(date.getTime()) && date.toISOString().startsWith(input);
-  }, "Укажите действительную дату.");
+  }, ru.validation.date);
   return text;
 }
 
 export function validateDocument(id: string, value: unknown) {
   const definition = getDefinition(id);
-  if (!definition) return { error: "Этот раздел не найден." } as const;
+  if (!definition) return { error: ru.invalidPage } as const;
   const parsed = fieldSchema("", definition.defaults).safeParse(value);
   if (parsed.success) return { value: parsed.data as Fields } as const;
   const issue = parsed.error.issues[0];
   const path = issue.path.map((key, index) => typeof key === "number" ? String(key + 1) : labelFor(key, String(issue.path[index - 2] ?? ""))).join(" / ");
-  return { error: path ? path + ". " + issue.message : "Проверьте заполнение полей." } as const;
+  return { error: path ? path + ". " + issue.message : ru.validation.review, field: issue.path.join(".") } as const;
 }

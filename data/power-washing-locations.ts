@@ -31,7 +31,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["dundalk", "essex", "catonsville", "towson"],
-      pricingNote: "A clear front stoop takes less setup than two surfaces reached separately. Ask for the front steps and courtyard to be listed individually.",
       examples: [
         {
           title: "Brick rowhouse entry",
@@ -78,11 +77,10 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["phoenix", "sparks", "parkton", "towson"],
-      pricingNote: "Request a separate price for the porch if the siding is your priority. Closely planted borders and a second story can add setup.",
       examples: [
         {
           title: "Film behind foundation shrubs",
-          description: "For a detached home with vinyl siding beside a planted bed, an example scope would inspect the wall and protect the garden edge before cleaning the affected elevation. Upper trim where the discoloration stops could be priced as an option.",
+          description: "For a detached home with vinyl siding beside a planted bed, an example scope would inspect the wall and protect the garden edge before cleaning the affected elevation. Upper trim where the discoloration stops could be included as an option.",
         },
         {
           title: "Porch and garden walk",
@@ -96,7 +94,7 @@ export const powerWashingCities = [
     },
     cta: {
       title: "Start With the Wall That Stays Shaded",
-      description: "Send a Bel Air photo showing the discoloration and the garden below. Add the porch or steps if you want separate pricing.",
+      description: "Send a Bel Air photo showing the discoloration and the garden below. Add the porch or steps if you want those surfaces considered separately.",
     },
   },
   {
@@ -125,7 +123,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["silver-spring", "rockville", "college-park"],
-      pricingNote: "Show the total area of stone and describe the joints if you know how it was installed. Unknown coatings may require additional assessment.",
       examples: [
         {
           title: "Flagstone leading to an addition",
@@ -172,7 +169,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["ellicott-city", "baltimore", "pikesville", "dundalk"],
-      pricingNote: "Show the full length of the walk for pricing. Stair runs, lower landings and bends can take more time than a flat slab.",
       examples: [
         {
           title: "Shaded route to a covered porch",
@@ -185,7 +181,7 @@ export const powerWashingCities = [
       ],
       sampleReviews: [
         "The view from the curb showed the whole approach under the trees.",
-        "The garage apron could be priced while we reviewed the painted boards.",
+        "We discussed the garage apron while reviewing the painted boards.",
       ],
     },
     cta: {
@@ -219,7 +215,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["laurel", "silver-spring", "bethesda", "hanover"],
-      pricingNote: "A small entry can require its own visit when access hours are narrow. Ask to price the steps and walk together before adding optional rear surfaces.",
       examples: [
         {
           title: "Front approach between occupancies",
@@ -256,7 +251,7 @@ export const powerWashingCities = [
         answer: "Ask your association which surfaces it maintains and whether access or notice rules apply. Send any relevant conditions with your inquiry.",
       },
       {
-        question: "Can you price steps, boards and rails separately?",
+        question: "Can you assess steps, boards and rails separately?",
         answer: "Yes. Include a view from the yard and identify the rail material, which may differ from the floor.",
       },
       {
@@ -266,7 +261,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["ellicott-city", "laurel", "hanover", "catonsville"],
-      pricingNote: "Specify whether the quote should cover walking boards, stairs and rails. Additional edges and finishes can add work beyond a simple floor measurement.",
       examples: [
         {
           title: "Rear deck facing common ground",
@@ -313,7 +307,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["essex", "baltimore", "glen-burnie", "towson"],
-      pricingNote: "An exposed end wall uses a different setup from the front steps. Have them listed separately so you can see what changes when you add the second surface.",
       examples: [
         {
           title: "Worn landing at a brick entry",
@@ -326,7 +319,7 @@ export const powerWashingCities = [
       ],
       sampleReviews: [
         "The estimate showed where our landing ended at the neighbor's steps.",
-        "They asked about the basement window before pricing the side passage.",
+        "They asked about the basement window before planning the wash in the side passage.",
       ],
     },
     cta: {
@@ -341,7 +334,7 @@ export const powerWashingCities = [
     focusTitle: "Why we look downhill on sloped Ellicott City lots",
     paragraphs: [
       "A hillside approach in Howard County can direct rinse water toward a lower landing or doorway. Before setting a scope, we ask where heavy rain goes and whether the walk passes a retaining wall, a planting bed or a basement opening. Two viewpoints can show grade better than a close-up.",
-      "Older masonry near Historic Ellicott City can have patched joints. Modern properties with decorative stone can have similar transitions. We inspect for movement and damaged mortar before deciding whether stable adjacent pavement should be priced independently.",
+      "Older masonry near Historic Ellicott City can have patched joints. Modern properties with decorative stone can have similar transitions. We inspect for movement and damaged mortar before deciding whether stable adjacent pavement should be cleaned separately.",
     ],
     checklist: ["Slope below the driveway", "Basement entries and drains", "Historic or patched stone joints"],
     faqs: [
@@ -360,7 +353,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["columbia", "catonsville", "finksburg", "mt-airy"],
-      pricingNote: "A lower patio may take extra setup even when its area is small. Show the stairs from the driveway and the closest drain or low point.",
       examples: [
         {
           title: "Upper driveway and stair landing",
@@ -407,7 +399,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["dundalk", "baltimore", "towson", "glen-burnie"],
-      pricingNote: "Ask for fence length and material to be listed separately from the walkway. Narrow access or a low landing may add preparation to a modest area.",
       examples: [
         {
           title: "Vinyl fence beside a low side yard",
@@ -454,7 +445,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["westminster", "reisterstown", "owings-mills", "mt-airy"],
-      pricingNote: "Include dimensions for the part you want cleaned. A garage apron and the whole driveway are different scopes, especially where the tap is distant.",
       examples: [
         {
           title: "Detached garage apron by a gravel approach",
@@ -462,7 +452,7 @@ export const powerWashingCities = [
         },
         {
           title: "Rear deck away from the tap",
-          description: "A deck sits beyond several changes in grade. A sample plan checks the route and stair condition, then prices the deck separately from any surface close to the driveway. The owner can compare them before scheduling.",
+          description: "A deck sits beyond several changes in grade. A sample plan checks the route and stair condition, then treats the deck as a separate work area from surfaces close to the driveway. The owner can compare them before scheduling.",
         },
       ],
       sampleReviews: [
@@ -501,7 +491,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["mt-airy", "westminster", "ellicott-city", "finksburg"],
-      pricingNote: "Ask to price stable pavement independently from older masonry. Uncertain finishes can require review before there is enough information to price the rest.",
       examples: [
         {
           title: "Historic entry beside a modern path",
@@ -548,7 +537,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["severn", "hanover", "dundalk", "essex"],
-      pricingNote: "Ask whether spot treatment is included with a general driveway wash. Several disconnected areas can require a different scope from one continuous slab.",
       examples: [
         {
           title: "Garage apron with an oil mark",
@@ -571,7 +559,7 @@ export const powerWashingCities = [
   },
   {
     name: "Hanover",
-    introduction: "A Hanover townhouse can have siding above a front garage and parking beneath a rear deck. Tell us what can be moved and who controls access from each side. We look at the areas above and below the work before pricing the visit.",
+    introduction: "A Hanover townhouse can have siding above a front garage and parking beneath a rear deck. Tell us what can be moved and who controls access from each side. We look at the areas above and below the work before planning the visit.",
     metaDescription: "Power Washing in Hanover for townhouse siding, garage approaches and elevated decks. KrasPro checks staging and shared access before writing your project quote.",
     focusTitle: "Why a Hanover wash needs an upper and lower plan",
     paragraphs: [
@@ -595,11 +583,10 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["severn", "glen-burnie", "laurel", "columbia"],
-      pricingNote: "A raised deck can need more setup than a ground-level one. State whether stairs, underside or the garage approach should be priced alongside the floor.",
       examples: [
         {
           title: "Deck above a parking pad",
-          description: "A sample scope begins with the deck surface and identifies the items below that must be cleared. The parking pad could be priced separately once the access window and the route to the stairs are confirmed.",
+          description: "A sample scope begins with the deck surface and identifies the items below that must be cleared. The parking pad could be considered separately once the access window and the route to the stairs are confirmed.",
         },
         {
           title: "Garage-front siding with a short drive",
@@ -642,7 +629,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["columbia", "hanover", "college-park", "severn"],
-      pricingNote: "Price the surfaces you control. Ask to see the rear patio as a separate line item if it needs a different approach from the entry.",
       examples: [
         {
           title: "Private walk meeting a common sidewalk",
@@ -666,7 +652,7 @@ export const powerWashingCities = [
   {
     name: "Lutherville-Timonium",
     introduction: "A Lutherville-Timonium home can have detailed porch trim at the front and a wide driveway at the side. Name what you want to maintain before grouping the whole exterior into one wash. We look at the finishes and the available ways to reach them.",
-    metaDescription: "Power Washing in Lutherville-Timonium for porches and driveways. KrasPro checks paint, pavement and access to price the surfaces you want cleaned in writing.",
+    metaDescription: "Power Washing in Lutherville-Timonium for porches and driveways. KrasPro checks paint, pavement and access to define which surfaces can be cleaned.",
     focusTitle: "Why older porch finishes get their own scope",
     paragraphs: [
       "In the older part of Lutherville, a porch can have layers of paint and detailed trim. Elsewhere around Timonium a detached home may have a wider concrete approach. Photos that show how those surfaces meet steps or trim give us more information than the house size.",
@@ -689,7 +675,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["towson", "pikesville", "phoenix", "sparks"],
-      pricingNote: "Ask for the porch to be quoted separately from the driveway. Steps and rails add edges while pavement width and access affect setup on a broad slab.",
       examples: [
         {
           title: "Painted porch beneath deep eaves",
@@ -736,7 +721,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["frederick", "westminster", "finksburg", "ellicott-city"],
-      pricingNote: "An elevated stair run may add setup beyond a deck floor. Include the number of treads and say if the bottom landing is another surface you want priced.",
       examples: [
         {
           title: "Tall deck and ground-level landing",
@@ -783,7 +767,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["reisterstown", "pikesville", "finksburg", "lutherville-timonium"],
-      pricingNote: "Ask to list the deck floor separately from rails and side siding. Staging restrictions or a long approach can affect the time involved.",
       examples: [
         {
           title: "Composite deck facing common ground",
@@ -830,7 +813,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["sparks", "phoenix", "reisterstown", "bel-air"],
-      pricingNote: "Ask for floor, stairs and landing to be priced separately if they differ in material. More rails or a longer staging route can affect the quote.",
       examples: [
         {
           title: "Wood stairs beside a wooded edge",
@@ -843,7 +825,7 @@ export const powerWashingCities = [
       ],
       sampleReviews: [
         "The lower stair pictures helped separate washing from repairs.",
-        "We could price the concrete pad without including the entire deck.",
+        "We could discuss cleaning the concrete pad on its own.",
       ],
     },
     cta: {
@@ -871,25 +853,24 @@ export const powerWashingCities = [
         answer: "Yes. Note the nearest edge and whether the ground slopes toward it. We can use that information when reviewing the work.",
       },
       {
-        question: "Can I price the fence later?",
+        question: "Can I add the fence later?",
         answer: "Give us the length, material and which faces can be reached when you are ready. The patio can be considered first.",
       },
     ],
     guide: {
       nearby: ["sparks", "parkton", "lutherville-timonium", "towson"],
-      pricingNote: "Describe the patio and distance to other surfaces. A long fence run or pool surround can be quoted as an option if it takes separate setup.",
       examples: [
         {
           title: "Pavers beside a planted border",
-          description: "An example scope reviews joint material and roots at the perimeter before pricing the patio. The quote could use a low step and the nearby planted edge as visible boundaries around the seating area.",
+          description: "An example scope reviews joint material and roots at the perimeter before planning the patio wash. The quote could use a low step and the nearby planted edge as visible boundaries around the seating area.",
         },
         {
           title: "Textured concrete inside a pool gate",
-          description: "An example plan inspects the concrete coating and route through the gate, then looks at how to protect the pool edge. A wood fence just beyond the enclosure could be priced separately.",
+          description: "An example plan inspects the concrete coating and route through the gate, then looks at how to protect the pool edge. A wood fence just beyond the enclosure could be an optional work area.",
         },
       ],
       sampleReviews: [
-        "They asked about joint material and plants before pricing the patio.",
+        "They asked about joint material and plants before planning the patio wash.",
         "We discussed the pool edge before adding the surround to the job.",
       ],
     },
@@ -924,7 +905,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["owings-mills", "lutherville-timonium", "towson", "catonsville"],
-      pricingNote: "Quote the sidewalk and facade separately. A narrow path, coating changes and material seams can each affect how much setup is involved.",
       examples: [
         {
           title: "Siding at a brick addition junction",
@@ -971,7 +951,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["owings-mills", "finksburg", "pikesville", "westminster"],
-      pricingNote: "Ask to have washing and any extra preparation described independently. Rail details and board condition can affect the time needed on a small area.",
       examples: [
         {
           title: "Deck with replacement boards",
@@ -1018,7 +997,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["bethesda", "silver-spring", "college-park", "laurel"],
-      pricingNote: "Count the slabs in the scope and mention previous patching or sealing. Separate access windows can add setup to a smaller area.",
       examples: [
         {
           title: "Townhouse pad beside a shared lane",
@@ -1041,7 +1019,7 @@ export const powerWashingCities = [
   },
   {
     name: "Severn",
-    introduction: "A Severn driveway may run past a front walk to a garage, but the part you use most might be the strip where you step out of the car. Show us the joints, steps and doorway. We can price the surfaces separately and discuss rear patio access if needed.",
+    introduction: "A Severn driveway may run past a front walk to a garage, but the part you use most might be the strip where you step out of the car. Show us the joints, steps and doorway. We can review the surfaces separately and discuss rear patio access if needed.",
     metaDescription: "Power Washing in Severn for entry walks, garage aprons and patios. KrasPro checks pavement, thresholds and access to define the wash in a written project quote.",
     focusTitle: "Why we scope around the way you use your Severn driveway",
     paragraphs: [
@@ -1065,7 +1043,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["glen-burnie", "hanover", "laurel", "columbia"],
-      pricingNote: "Ask to list the apron, walk and patio separately. Pavement area and any extra setup behind the house affect the quote.",
       examples: [
         {
           title: "Walking strip beside the driveway",
@@ -1112,7 +1089,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["bethesda", "rockville", "college-park", "laurel"],
-      pricingNote: "Several painted edges can require more preparation than a flat slab. If timing is tight, agree on the priority surfaces and access ahead of the visit.",
       examples: [
         {
           title: "Painted entry before an exterior refresh",
@@ -1159,7 +1135,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["parkton", "phoenix", "lutherville-timonium", "reisterstown"],
-      pricingNote: "List how far apart the requested surfaces are. A small apron by a detached structure may take a separate setup from the backyard.",
       examples: [
         {
           title: "Patio reached from the far side of a garage",
@@ -1196,7 +1171,7 @@ export const powerWashingCities = [
         answer: "We check the joints before choosing a method. Show where the growth appears and tell us whether any brick moves underfoot.",
       },
       {
-        question: "Can the basement steps be priced on their own?",
+        question: "Can the basement steps be washed on their own?",
         answer: "Yes. Show the stair run and bottom landing, including a nearby drain or doorway.",
       },
       {
@@ -1206,7 +1181,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["lutherville-timonium", "pikesville", "phoenix", "baltimore"],
-      pricingNote: "A brick path with steps and landings requires different setup from a level slab. Ask to price the upper landing and walk individually.",
       examples: [
         {
           title: "Brick walk under a tree canopy",
@@ -1253,7 +1227,6 @@ export const powerWashingCities = [
     ],
     guide: {
       nearby: ["finksburg", "mt-airy", "frederick", "reisterstown"],
-      pricingNote: "Ask for prices by area if old and new surfaces need separate checks. Compare the slab scope with one involving painted steps or detailed joins.",
       examples: [
         {
           title: "Painted front steps with worn edges",

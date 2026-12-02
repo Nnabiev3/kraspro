@@ -12,6 +12,8 @@
       "database_id": "df93cd50-b9e3-4c96-a7f0-1b52daaf9fce"
     }
   ],
+  "r2_buckets": [{ "binding": "KRASPRO_MEDIA", "bucket_name": "kraspro-media" }],
+  "images": { "binding": "KRASPRO_IMAGES" },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

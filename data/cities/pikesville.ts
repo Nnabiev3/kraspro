@@ -28,7 +28,7 @@ export const pikesville: CityResearch = {
   localIssues: [
     { title: "Matching shingle siding in Sudbrook Park", text: "Where patterned shingles remain, document the profile and exposed height of each course before choosing material for a repair.", needsTradeReview: true },
     { title: "Finishing a mid-century basement", text: "For a home from the 1960s or 1970s, inspect accessible drainage, signs of moisture, and clearances below ducts or beams before laying out the rooms.", needsTradeReview: true },
-    { title: "Identifying shared components in a multi-unit building", text: "Confirm with management which portions of the plumbing and exterior windows are shared or managed by the building before pricing the project.", needsTradeReview: true },
+    { title: "Identifying shared components in a multi-unit building", text: "Confirm with management which portions of the plumbing and exterior windows are shared or managed by the building before defining the scope.", needsTradeReview: true },
   ],
   faq: [
     { q: "Can I ask for a small shingle siding repair on a Sudbrook Park house?", a: "Start with a wall photo and close-ups of the shingles and trim. Ask the contractor how the surrounding material's condition affects the choice between a localized repair and replacing more of the wall.", needsTradeReview: true },

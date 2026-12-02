@@ -4,9 +4,9 @@ import { site } from "@/data/site";
 import { services, type Service } from "@/data/services";
 import { servicePhotos, projects, type Project } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
-import { serviceDefaults } from "./pages";
+import { pageDocumentId, serviceDefaults } from "./pages";
 import { footerDefaults, generalDefaults, headerDefaults } from "./settings";
-import { documentContent, loadContent, readDocuments } from "./storage";
+import { loadContent } from "./storage";
 
 export const readGeneral = cache(() => loadContent("general", generalDefaults));
 export const readHeader = cache(() => loadContent("header", headerDefaults));
@@ -17,12 +17,13 @@ export async function readSite() {
 }
 
 export function readPage<T extends object>(path: string, defaults: T) {
-  return loadContent("page:" + path, defaults);
+  return loadContent(pageDocumentId(path), defaults);
 }
 
 export async function editedMetadata(path: string, defaults: { metaTitle: string; metaDescription: string }) {
   const [content, general] = await Promise.all([readPage(path, defaults), readGeneral()]);
-  return pageMetadata(content.metaTitle, content.metaDescription, path, general.name);
+  const share = (content as typeof content & { shareImage?: { src: string; alt: string } }).shareImage;
+  return pageMetadata(content.metaTitle, content.metaDescription, path, general.name, share);
 }
 
 export function preservePhotoDetails(photos: Project[], originals: readonly Project[] = projects) {
@@ -48,12 +49,7 @@ function mergeService(service: Service, content: ReturnType<typeof serviceDefaul
 }
 
 export const readServices = cache(async () => {
-  const ids = services.map(service => `page:/services/${service.slug}`);
-  const rows = await readDocuments(ids).catch(error => {
-    console.error("CMS catalog read failed", error);
-    return null;
-  });
-  return services.map((service, index) => mergeService(service, documentContent(rows?.get(ids[index]), serviceDefaults(service))));
+  return Promise.all(services.map(async service => mergeService(service, await readPage(`/services/${service.slug}`, serviceDefaults(service)))));
 });
 
 export async function readService(service: Service) {

@@ -88,7 +88,7 @@ export const paintingCities: PaintingCity[] = [
       "Where a porch has been enclosed, identify which pieces are original wood, newer panels or metal framing. The quote can then define the wood repairs and the separate surfaces to prepare and repaint."
     ],
     checklist: ["Lower casing and threshold", "Screen door operation", "Porch panels and framing materials"],
-    faqs: [{ question: "Can the rear entry be estimated on its own?", answer: "Request it as a defined area and send a wide photo of the entry. Include any trim runs or porch surfaces you would like priced with it." }],
+    faqs: [{ question: "Can the rear entry be estimated on its own?", answer: "Request it as a defined area and send a wide photo of the entry. Include any trim runs or porch surfaces you would like included." }],
   },
   {
     name: "Ellicott City",
@@ -106,7 +106,7 @@ export const paintingCities: PaintingCity[] = [
     name: "Essex",
     metaDescription: "Identify recurring peeling and moisture exposure before exterior painting at your Essex home, especially at low siding and trim.",
     introduction: "When paint keeps failing in the same area of your Essex home, document where water reaches that spot. KrasPro can use those observations to discuss surface preparation and related wood repairs.",
-    focusTitle: "Follow the water before pricing the repaint",
+    focusTitle: "Follow the water before planning the repaint",
     paragraphs: [
       "Note whether peeling sits beneath a gutter joint, beside a downspout outlet or along a wall next to a paved surface. If you can photograph the area after rain, the splash pattern may help explain why damage appears on one part of the wall.",
       "In the estimate, identify what belongs to the painting and carpentry work and which drainage issues need attention before the new finish goes on. A photo of the entire wall helps show how those elements meet."
@@ -165,7 +165,7 @@ export const paintingCities: PaintingCity[] = [
   {
     name: "Laurel",
     metaDescription: "Scope painting and corner-board repairs for your Laurel home using photos of the siding joints and the affected elevations.",
-    introduction: "When peeling is concentrated at the corners of a Laurel home, inspect the board edges and the siding that meets them before pricing a full exterior repaint.",
+    introduction: "When peeling is concentrated at the corners of a Laurel home, inspect the board edges and the siding that meets them before planning a full exterior repaint.",
     focusTitle: "Look for movement where siding meets the corners",
     paragraphs: [
       "Take one photo across the wall and another along the corner. A side view can reveal a board that has pulled away from the wall or a joint that repeatedly opens. Mark whether the issue starts near grade, under a roof return or in the middle of a wall.",
@@ -256,7 +256,7 @@ export const paintingCities: PaintingCity[] = [
       "Look at the joint between a questionable board and the nearest window or corner. The estimate can distinguish preparation on sound siding from selective repairs and define where the finish will carry across the elevation."
     ],
     checklist: ["Damaged boards mapped on the elevation", "Visible height and profile of sound clapboards", "Connections at windows and corners"],
-    faqs: [{ question: "Can individual siding boards be priced before a full repaint?", answer: "Share the locations and a view of adjacent boards. The estimate can identify visible repairs separately and explain where closer inspection is needed." }],
+    faqs: [{ question: "Can you assess individual siding boards before a full repaint?", answer: "Share the locations and a view of adjacent boards. The estimate can identify visible repairs separately and explain where closer inspection is needed." }],
   },
   {
     name: "Rockville",
@@ -265,10 +265,10 @@ export const paintingCities: PaintingCity[] = [
     focusTitle: "Make two painting estimates comparable",
     paragraphs: [
       "Mark siding, shutters, fascia and doors on one set of elevation photos. For each elevation, note where the finish is peeling and whether a previous repair is visible. Send the same marked photos with each request so the quoted areas line up.",
-      "Ask how each estimate describes preparation, primer where appropriate, finish coats and potential carpentry. If concealed damage could change the price, ask how discoveries will be documented and approved during the job."
+      "Ask how each estimate describes preparation, primer where appropriate, finish coats and potential carpentry. Ask how concealed damage will be documented and how any extra work will be approved."
     ],
     checklist: ["Same surface list for each quote", "Preparation and coating specifications", "Process for additional repairs"],
-    faqs: [{ question: "What should I look for when one exterior quote is much lower?", answer: "Compare the areas covered, access and protection, proposed preparation and how each estimate treats damaged trim. Those details can account for a large difference in price." }],
+    faqs: [{ question: "What should I look for when comparing exterior painting scopes?", answer: "Compare the areas covered, access and protection, proposed preparation and how each estimate treats damaged trim." }],
   },
   {
     name: "Severn",
@@ -316,7 +316,7 @@ export const paintingCities: PaintingCity[] = [
       "Mark the second-story trim that needs carpentry and note which entrances you use daily. The quote can then address work at height and consider how the affected entries can be used while the project is underway."
     ],
     checklist: ["Wall height above the lowest grade", "Retaining walls and window wells", "Upper trim and daily access routes"],
-    faqs: [{ question: "Does the same size wall cost the same on every side?", answer: "Height, the ground below and the amount of preparation can differ. Include photos from each side so access and repairs can be priced for that elevation." }],
+    faqs: [{ question: "Does preparation vary from one side of the house to another?", answer: "Height, the ground below and the amount of preparation can differ. Include photos from each side so we can evaluate access and repairs for each elevation." }],
   },
   {
     name: "Westminster",

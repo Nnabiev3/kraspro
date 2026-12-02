@@ -14,7 +14,7 @@ const confirmations = [
   "Maryland home improvement license and service limits",
   "Insurance coverage",
   "No-commission sales",
-  "Photo evidence before pricing",
+  "Photo evidence before the quote",
   "Itemized written quotes",
   "Job site cleanup",
   "Financing partner, terms and disclosures",

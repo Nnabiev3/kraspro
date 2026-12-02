@@ -17,7 +17,7 @@ export default async function Header() {
     <header className="sticky top-0 z-40 border-b border-gray-200 bg-white text-navy">
       <Container className="relative flex min-h-[var(--site-header-content-height)] items-center justify-between gap-5">
         <Link href={publicCityHubHref(header.brandHref)} aria-label={`${general.name} Home`} className="flex items-center gap-1.5">
-          <Image src={general.logo} alt="" unoptimized width={44} height={37} className="h-auto max-h-12 w-auto max-w-32" />
+          <Image src={general.logo} alt={general.logoAlt} unoptimized width={44} height={37} className="h-auto max-h-12 w-auto max-w-32" />
           {header.brand && <span className="font-heading text-[1.75rem] font-bold leading-none tracking-tight">{header.brand}</span>}
         </Link>
         <nav aria-label="Primary navigation" className="hidden items-center gap-4 font-semibold lg:flex xl:gap-6">

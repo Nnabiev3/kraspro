@@ -1,8 +1,20 @@
-import { baltimoreCountyPermits, type CityResearch } from "./types";
+import { baltimoreCountyPermits, type CityResearch, type SourcedText } from "./types";
 
 const housing = "https://planning.maryland.gov/MSDC/SiteAssets/ACS_Tables/5-Year/2020-2024/Reports/PLACE_2414125_ACS_2020-2024.aspx";
 const oldCatonsville = "https://apps.mht.maryland.gov/NR/NRDetail.aspx?COUNTY=Baltimore+County&FROM=NRHDCountyList.aspx&NRID=1384&mapLocation=nrb1384.jpg&propertyName=Old+Catonsville+Historic+District";
 const summitPark = "https://apps.mht.maryland.gov/NR/NRDetail.aspx?COUNTY=Baltimore+County&FROM=NRHDCountyList.aspx&NRID=1510&mapLocation=nrb1510.jpg&propertyName=Central+Catonsville+and+Summit+Park+Historic+District";
+
+export const catonsvilleRemodelingFacts: readonly SourcedText[] = [
+  { text: "Old Catonsville is north of Frederick Road, across from the Central Catonsville and Summit Park Historic District.", sourceUrl: summitPark },
+  { text: "The Central Catonsville district's listed period of significance runs from 1869 to 1958.", sourceUrl: summitPark },
+  { text: "Most Summit Park houses are detached, including bungalows and American Foursquares.", sourceUrl: summitPark },
+  { text: "Mellor Avenue and Sanford Avenue have some of the district's smaller lots and include duplexes.", sourceUrl: summitPark },
+  { text: "Some early houses along Frederick Road are wood-frame Gothic Revival houses.", sourceUrl: summitPark },
+  { text: "Rolling Road forms part of the district boundary and predates its existing buildings.", sourceUrl: summitPark },
+  { text: "Catonsville's library branch on Frederick Road uses ZIP code 21228.", sourceUrl: "https://www.bcpl.info/locations/catonsville" },
+  baltimoreCountyPermits,
+  { text: "BWI normals document below-freezing winter nights for the region.", sourceUrl: "https://www.weather.gov/lwx/bwinme" },
+];
 
 export const catonsville: CityResearch = {
   slug: "catonsville",

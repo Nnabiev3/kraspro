@@ -11,6 +11,7 @@ type HeroProps = {
   title: string;
   description: string;
   image: Service["heroImage"];
+  imageSize?: { width: number; height: number };
   imageCaption?: string;
   home?: boolean;
   workHref?: string;
@@ -20,7 +21,7 @@ type HeroProps = {
 const trustKeys = ["licensed", "insured", "itemizedQuotes", "noCommissionSales"] as const;
 
 /** Introduces the page and its quote action, with a phone link when configured. */
-export default async function Hero({ eyebrow, title, description, image, imageCaption, home = false, workHref, quoteHref = "/contact" }: HeroProps) {
+export default async function Hero({ eyebrow, title, description, image, imageSize, imageCaption, home = false, workHref, quoteHref = "/contact" }: HeroProps) {
   if (home) {
     return (
       <section aria-labelledby="hero-title" className="home-hero hero-surface dark-surface flex items-center pb-[calc(5rem+env(safe-area-inset-bottom))] pt-8 sm:pt-12 lg:py-14">
@@ -84,11 +85,11 @@ export default async function Hero({ eyebrow, title, description, image, imageCa
           <Image
             src={image.src}
             alt={image.alt}
-            fill
+            {...(imageSize ?? { fill: true })}
             priority
             unoptimized
             data-tone={image.tone}
-            className="project-photo object-cover"
+            className={`project-photo object-cover${imageSize ? " h-full w-full" : ""}`}
           />
           {imageCaption && <figcaption className="absolute bottom-3 right-3 rounded bg-navy/85 px-3 py-1 text-sm text-white">{imageCaption}</figcaption>}
         </figure>}

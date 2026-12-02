@@ -104,7 +104,7 @@ export const renewalCities: RenewalCity[] = [
   },
   {
     name: "Essex",
-    metaDescription: "Investigate rain at an Essex, MD, patio door or window sill before pricing a seal repair, trim work or replacement.",
+    metaDescription: "Investigate rain at an Essex, MD, patio door or window sill before choosing between seal repair, trim work and replacement.",
     introduction: "When water appears at the bottom of a window or patio door in Essex, tell KrasPro where you first see it and which weather conditions bring it on.",
     focusTitle: "Trace rain around the opening",
     paragraphs: [

@@ -49,12 +49,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "house-restoration": "data/house-restoration-locations.ts",
     "power-washing": "data/power-washing-locations.ts",
     "basement-remodeling": "data/basement-remodeling-locations.ts",
-    "kitchen-remodeling": "data/kitchen-remodeling-locations.ts",
     "bathroom-remodeling": "data/bathroom-remodeling-locations.ts",
     "christmas-light-installation": "data/christmas-light-installation-locations.ts",
   };
-  const geoPages = getGeoRoutes().filter(route => route.status === "published" && !cityHubs.some(city => locationPath(city) === route.path)).map(route => {
-    const source = route.kind === "service" ? serviceLocationSources[route.service.slug] : undefined;
+  const geoPages = getGeoRoutes().filter(route => route.status === "published"
+    && (route.kind !== "service" || route.entry.localGuide?.indexable !== false)
+    && !cityHubs.some(city => locationPath(city) === route.path)).map(route => {
+    const source = route.kind === "service" ? route.entry.localGuide
+      ? `data/geo/${route.service.slug}/${route.location.slug}.ts`
+      : serviceLocationSources[route.service.slug] : undefined;
     return [route.path, source ? [...geoSources, source] : geoSources] as const;
   });
 

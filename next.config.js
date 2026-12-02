@@ -14,4 +14,10 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+module.exports = async phase => {
+  if (phase === "phase-development-server") {
+    const { initOpenNextCloudflareForDev } = await import("@opennextjs/cloudflare");
+    await initOpenNextCloudflareForDev();
+  }
+  return nextConfig;
+};

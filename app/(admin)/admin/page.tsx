@@ -1,107 +1,104 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ExternalLink, FileText, LayoutPanelTop, LogOut, PanelBottom, Settings2 } from "lucide-react";
-import { editorPassword, isEditor } from "@/lib/cms/auth";
-import { getDefinition, getEditorDocument, pageGroups, serviceOptions, settings, type Section } from "@/lib/cms/editor";
+import { ExternalLink, FileText, Images, LayoutPanelTop, LogOut, Menu, Settings2 } from "lucide-react";
+import { editorPassword, editorSession } from "@/lib/cms/auth";
+import { getDefinition, getEditorDocument, pageGroups, serviceOptions } from "@/lib/cms/editor";
 import { storageReady } from "@/lib/cms/storage";
+import { ru } from "@/lib/cms/strings.ru";
+import { absoluteUrl } from "@/lib/seo";
 import { logout } from "./actions";
 import Editor, { type Panel } from "./Editor";
 import Login from "./Login";
+import MediaLibrary from "./MediaLibrary";
 import PagePicker from "./PagePicker";
-import "./admin.css";
 
-export const metadata: Metadata = { title: "Управление сайтом | KrasPro", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: ru.admin + " | KrasPro", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 const sections = [
-  { id: "general", label: "Общие настройки", icon: Settings2 },
-  { id: "header", label: "Шапка сайта", icon: LayoutPanelTop },
-  { id: "footer", label: "Подвал сайта", icon: PanelBottom },
-  { id: "pages", label: "Страницы", icon: FileText },
+  { id: "pages", label: ru.pages, icon: FileText, href: "/admin" },
+  { id: "general", label: ru.general, icon: Settings2, href: "/admin?section=general" },
+  { id: "header", label: ru.layout, icon: LayoutPanelTop, href: "/admin?section=header" },
+  { id: "media", label: ru.media, icon: Images, href: "/admin?section=media" },
 ] as const;
 
-const groups: Record<Section, Panel[]> = {
-  general: [
-    { title: "Бренд", keys: ["name", "logo", "location"] },
-    { title: "Контакты", keys: ["phone", "email", "streetAddress", "postalCode", "hours", "responseTime"] },
-    { title: "Ссылки и лицензии", keys: ["reviewUrl", "sameAs", "licenseNumber", "epaCertification"] },
-  ],
-  header: [
-    { title: "Бренд", keys: ["brand", "brandHref"] },
-    { title: "Меню", keys: ["navigation", "showHomeOnDesktop"] },
-    { title: "Заявки и телефон", keys: ["quote", "showPhone", "mobileQuote"] },
-  ],
-  footer: [
-    { title: "Компания и контакты", keys: ["description", "showContacts", "quote", "privacy"] },
-    { title: "Колонка услуг", keys: ["servicesTitle", "serviceLinks", "allServices"] },
-    { title: "Колонка компании", keys: ["companyTitle", "companyLinks"] },
-  ],
-  pages: [
-    { title: "Галерея", keys: ["galleryTitle", "gallery"] },
-    { title: "Этапы и вопросы", keys: ["processTitle", "process", "faqTitle", "faqs"] },
-    { title: "Отзывы", keys: ["reviews", "emptyText"] },
-    { title: "SEO", keys: ["metaTitle", "metaDescription"] },
-  ],
-};
+const pagePanels: Panel[] = [
+  { title: ru.hero, keys: ["hero", "title", "h1", "heroSubhead", "introduction", "heroImage"], hint: ru.heroHint },
+  { title: ru.content, keys: ["introduction", "approach", "story", "contactsTitle", "nextTitle", "nextDescription", "coverageLink", "disclosure", "emptyText", "reviews", "navLabel", "introTitle", "intro", "subServices", "benefitsTitle", "benefits", "related", "featured", "quoteTitle", "quoteDescription", "commitments", "areasTitle", "areasDescription", "listTitle", "listDescription", "communitiesTitle", "coverageNote", "limitsTitle", "limits", "planningTitle", "planningText", "focusTitle", "paragraphs", "checklist", "examples", "sampleReviews", "housingText", "permitText", "historicText", "addressText", "issues", "neighborhoods", "localHomes", "localNotes"] },
+  { title: ru.gallery, keys: ["galleryTitle", "gallery", "image", "caption"] },
+  { title: ru.process, keys: ["processTitle", "process"] },
+  { title: ru.faq, keys: ["faqTitle", "faqs", "hubFaqs"] },
+  { title: ru.cta, keys: ["cta"] },
+  { title: ru.seo, keys: ["metaTitle", "metaDescription", "shareImage"] },
+];
 
-function panelsFor(section: Section, defaults: object) {
-  const keys = Object.keys(defaults);
-  const panels = groups[section].map(panel => ({ ...panel, keys: panel.keys.filter(key => keys.includes(key)) })).filter(panel => panel.keys.length);
-  if (section !== "pages") return panels;
-  const rest = keys.filter(key => !panels.some(panel => panel.keys.includes(key)));
-  return [{ title: "Содержание", keys: rest }, ...panels].filter(panel => panel.keys.length);
+function panelsFor(id: string, defaults: object): Panel[] {
+  const keys = Object.keys(defaults).filter(key => key !== "logoAlt");
+  if (id === "general") return [{ title: ru.general, keys: keys.filter(key => !["responseTime", "reviewUrl", "epaCertification"].includes(key)) }];
+  if (id === "header" || id === "footer") return [{ title: id === "header" ? ru.header : ru.footer, keys }];
+  const used = new Set<string>();
+  const panels = pagePanels.map(panel => {
+    const visible = panel.keys.filter(key => keys.includes(key) && !used.has(key));
+    visible.forEach(key => used.add(key));
+    return { ...panel, title: panel.title === ru.content && ("intro" in defaults || "focusTitle" in defaults) ? ru.serviceContent : panel.title, keys: visible };
+  });
+  const unassigned = keys.filter(key => !used.has(key));
+  if (unassigned.length) panels[1].keys.push(...unassigned);
+  return panels.filter(panel => panel.keys.length);
 }
 
 function Brand() {
   return <div className="cms-brand">
-    <Image src="/images/brand/logo-icon-transparent.svg" alt="" width={34} height={29} unoptimized />
-    <div><strong>KrasPro</strong><span>Управление сайтом</span></div>
+    <Image src="/images/brand/logo-icon-transparent.svg" alt="" width={38} height={35} unoptimized />
+    <div><strong>KrasPro</strong><small>{ru.admin}</small></div>
   </div>;
 }
 
+function Navigation({ section, csrf }: { section: string; csrf: string }) {
+  return <>
+    <nav aria-label={ru.navigation}>{sections.map(({ id, label, icon: Icon, href }) =>
+      <a href={href} key={id} aria-current={section === id || (section === "footer" && id === "header") ? "page" : undefined}><Icon size={20} aria-hidden="true" />{label}</a>)}</nav>
+    <div className="cms-sidebar-bottom">
+      <a href="/" target="_blank" rel="noreferrer"><ExternalLink size={18} />{ru.site}</a>
+      <form action={logout} data-admin-logout="true"><input type="hidden" name="csrf" value={csrf} /><button type="submit"><LogOut size={18} />{ru.logout}</button></form>
+    </div>
+  </>;
+}
+
 export default async function AdminPage({ searchParams }: { searchParams: { section?: string | string[]; page?: string | string[] } }) {
-  if (!isEditor()) return <main className="cms cms-login" lang="ru">
-    <div className="cms-login-card">
-      <Brand />
-      <h1>Вход в админку</h1>
-      {editorPassword() ? <Login /> : <p>Доступ к редактору пока не настроен.</p>}
-      <a href="/" className="cms-back">Перейти на сайт <ExternalLink size={15} /></a>
+  const auth = await editorSession().catch(error => { console.error("Admin session read failed", error); return null; });
+  if (!auth) return <main className="cms cms-login" lang="ru">
+    <div className="cms-card cms-stack"><Brand /><h1>{ru.login}</h1>
+      {editorPassword() && storageReady() ? <Login /> : <p role="status">{ru.unavailable}</p>}
+      <a href="/" className="cms-text-button">{ru.site} <ExternalLink size={16} /></a>
     </div>
   </main>;
 
-  const section = sections.find(item => item.id === searchParams.section)?.id ?? "general";
-  const page = typeof searchParams.page === "string" ? searchParams.page : "/";
-  const id = section === "pages" ? "page:" + page : section;
-  const definition = getDefinition(id);
-  const caption = section === "pages" ? "Выберите страницу, чтобы изменить её содержание и SEO." : settings[section].description;
-  const heading = sections.find(item => item.id === section)?.label;
-  const ready = storageReady();
-  let initial;
-  try {
-    if (definition && ready) initial = await getEditorDocument(id, definition.defaults);
-  } catch (error) {
-    console.error("CMS editor load failed", id, error);
-  }
+  const requested = typeof searchParams.section === "string" ? searchParams.section : "";
+  const section = ["general", "header", "footer", "media"].includes(requested) ? requested : "pages";
+  const path = section === "pages" && typeof searchParams.page === "string" ? searchParams.page : undefined;
+  const id = section === "pages" ? path && "page:" + path : section;
+  const definition = id ? getDefinition(id) : undefined;
+  const initial = definition && id ? await getEditorDocument(id, definition.defaults).catch(error => {
+    console.error("Admin document load failed", error);
+    return undefined;
+  }) : undefined;
 
   return <div className="cms cms-workspace" lang="ru">
-    <aside className="cms-sidebar">
-      <Brand />
-      <nav aria-label="Разделы админки">
-        {sections.map(({ id, label, icon: Icon }) => <a href={"/admin?section=" + id} key={id} aria-current={section === id ? "page" : undefined}><Icon size={18} aria-hidden="true" /> {label}</a>)}
-      </nav>
-      <div className="cms-sidebar-bottom">
-        <a href="/" target="_blank" rel="noreferrer"><ExternalLink size={18} /> Открыть сайт</a>
-        <form action={logout}><button type="submit"><LogOut size={18} /> Выйти</button></form>
-      </div>
-    </aside>
+    <aside className="cms-sidebar"><Brand /><Navigation section={section} csrf={auth.csrf} /></aside>
+    <details className="cms-mobile"><summary><Menu size={21} />{ru.menu}<strong>KrasPro</strong></summary><Navigation section={section} csrf={auth.csrf} /></details>
     <main className="cms-main">
-      <header className="cms-main-head"><h1>{heading}</h1><p>{caption}</p></header>
-      <div className={section === "pages" ? "cms-page-layout" : "cms-settings-layout"}>
-        {section === "pages" && <PagePicker groups={pageGroups.map(group => ({ title: group.title, pages: group.pages.map(({ title, path }) => ({ title, path })) }))} current={page} />}
-        {definition && initial
-          ? <Editor key={id} id={id} title={definition.title} path={"path" in definition ? definition.path : undefined} initial={initial} panels={panelsFor(section, definition.defaults)} services={serviceOptions} />
-          : <p className="cms-blocked" role="status">{!ready ? "Хранилище публикаций ещё не подключено." : definition ? "Не удалось загрузить раздел. Попробуйте обновить страницу." : "Страница не найдена. Выберите страницу из списка."}</p>}
-      </div>
+      {section === "media" ? <><h1>{ru.media}</h1><MediaLibrary csrf={auth.csrf} /></>
+        : !id ? <><h1>{ru.pages}</h1><PagePicker groups={pageGroups.map(group => ({ title: group.title, pages: group.pages.map(({ title, path }) => ({ title, path })) }))} /></>
+        : <>{path && <a href="/admin" className="cms-text-button">{ru.back}</a>}
+          {(section === "header" || section === "footer") && <nav aria-label={ru.layout} className="cms-row">
+            <a href="/admin?section=header" className="cms-secondary" aria-current={section === "header" ? "page" : undefined}>{ru.header}</a>
+            <a href="/admin?section=footer" className="cms-secondary" aria-current={section === "footer" ? "page" : undefined}>{ru.footer}</a>
+          </nav>}
+          {definition && initial ? <Editor key={id} id={id} title={definition.title} path={path} initial={initial}
+            panels={panelsFor(id, definition.defaults)} services={serviceOptions} csrf={auth.csrf} siteUrl={path && absoluteUrl(path)} />
+            : <p role="alert" className="cms-error">{definition ? ru.loadError : ru.invalidPage}</p>}
+        </>}
     </main>
   </div>;
 }
