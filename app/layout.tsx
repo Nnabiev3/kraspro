@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Mulish } from "next/font/google";
 import { site } from "@/data/site";
 import { siteBaseUrl } from "@/lib/seo";
 import "./globals.css";
 
-const sourceSans = localFont({
-  src: "./fonts/source-sans-3-latin.woff2",
-  weight: "200 900",
+const mulish = Mulish({
+  subsets: ["latin", "cyrillic"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
-  variable: "--font-source-sans",
+  variable: "--font-mulish",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 /** Provides the document shell and brand fonts for all pages. */
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={sourceSans.variable}>
+    <html lang="en" className={mulish.variable}>
       <body>{children}</body>
     </html>
   );

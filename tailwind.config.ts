@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+const sans = ["var(--font-mulish)", "Avenir Next", "Avenir", "system-ui", "sans-serif"];
+
 const config: Config = {
   content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
@@ -12,7 +14,7 @@ const config: Config = {
         white: "rgb(var(--white) / <alpha-value>)",
         gray: { 900: "var(--gray-900)", 600: "var(--gray-600)", 200: "var(--gray-200)" }
       },
-      fontFamily: { heading: ["var(--font-source-sans)", "sans-serif"], body: ["var(--font-source-sans)", "sans-serif"] },
+      fontFamily: { sans, heading: sans, serif: sans, mono: sans },
       keyframes: { "area-menu-in": { from: { opacity: "0", transform: "translateY(-4px)" }, to: { opacity: "1", transform: "translateY(0)" } } },
       animation: { "area-menu-in": "area-menu-in 150ms ease-out" },
       maxWidth: { content: "1200px" }
