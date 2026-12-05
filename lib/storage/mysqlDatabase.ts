@@ -11,6 +11,39 @@ function required(key: string) {
   return value;
 }
 
+function connectionDiagnostic(error: unknown, user: string, password: string) {
+  const secrets = [user, password].flatMap(value => [
+    value,
+    JSON.stringify(value).slice(1, -1),
+    new URLSearchParams({ value }).toString().slice("value=".length),
+    encodeURIComponent(Buffer.from(value).toString()),
+  ]);
+  const secretPattern = new RegExp(
+    secrets.sort((a, b) => b.length - a.length).map(value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+    "g",
+  );
+  const redact = (value: string) => value
+    .replace(/\b(?:jdbc:)?[a-z][a-z\d+.-]*:\/\/[^\s"'<>]+/gi, "[redacted]")
+    .replace(/\b(?:host|server|data source|database|user(?:\s*id|name)?|uid|password|pwd)\s*=\s*[^;\r\n]+(?:;\s*[\w .-]+\s*=\s*[^;\r\n]*)+/gi, "[redacted]")
+    .replace(/\b(?:db[_-])?(?:user(?:name)?|password|passwd|pwd|dsn|connection[ _-]?string)"?\s*[:=]\s*(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^\s,;]+)/gi, "[redacted]")
+    .replace(secretPattern, "[redacted]");
+
+  function describe(value: unknown, depth: number): { code?: string; message?: string; cause?: unknown } {
+    if (depth === 5) return { message: "[cause chain truncated]" };
+    if (typeof value === "string") return { message: redact(value) };
+    if (typeof value !== "object" || value === null) return {};
+
+    const { code, message, cause } = value as { code?: unknown; message?: unknown; cause?: unknown };
+    return {
+      ...(typeof code === "string" || typeof code === "number" ? { code: redact(String(code)) } : {}),
+      ...(typeof message === "string" ? { message: redact(message) } : {}),
+      ...(cause !== undefined ? { cause: describe(cause, depth + 1) } : {}),
+    };
+  }
+
+  return describe(error, 0);
+}
+
 async function connect() {
   const configuredPort = required("DB_PORT");
   const port = Number(configuredPort);
@@ -37,9 +70,10 @@ async function connect() {
     return pool;
   } catch (error) {
     await pool?.end().catch(() => undefined);
-    // Startup errors reach the hosting logs. Keep the driver code without its raw payload.
-    const driverCode = error instanceof Error && "code" in error ? error.code : undefined;
-    const code = typeof driverCode === "string" && /^[A-Z][A-Z0-9_]{1,63}$/.test(driverCode)
+    const diagnostic = connectionDiagnostic(error, options.user, options.password);
+    console.error("MySQL connection or initialization failed", JSON.stringify(diagnostic));
+    const driverCode = diagnostic.code;
+    const code = driverCode && /^[A-Z][A-Z0-9_]{1,63}$/.test(driverCode)
       ? driverCode
       : "MYSQL_STARTUP_FAILED";
     throw Object.assign(new Error(`MySQL startup failed (${code}).`), { code });
