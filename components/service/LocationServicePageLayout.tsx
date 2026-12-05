@@ -23,6 +23,12 @@ import { servicePhotos } from "@/data/projects";
 import { absoluteUrl } from "@/lib/seo";
 import { localBusinessSchema, serviceSchema } from "@/lib/schema";
 
+const previousRemodelingCovers: Partial<Record<string, string>> = {
+  "basement-remodeling": "/images/services/basement-remodeling.jpg",
+  "bathroom-remodeling": "/images/projects/kraspro/shower-tiling.jpg",
+  "kitchen-remodeling": "/images/services/kitchen-remodeling.jpg",
+};
+
 export default async function LocationServicePageLayout({ entry, location, service, content }: { entry: ServiceLocation; location: ServiceLocationArea; service: Service; content: ReturnType<typeof geoServiceDefaults> }) {
   const services = await readServices();
   const path = serviceLocationPath(entry);
@@ -38,14 +44,14 @@ export default async function LocationServicePageLayout({ entry, location, servi
   const projectGuide = projectGuides[service.slug];
   const areaServed = { "@type": "City", name: `${location.name}, Maryland` };
   const site = local ? await readSite() : undefined;
-  const ownImage = local?.image?.src === content.heroImage.src ? local.image : undefined;
-  const imageCaption = local?.image && content.heroImage.src === local.image.src
-    ? `Illustrative ${service.navLabel.toLowerCase()} design` : {
-    "/images/services/basement-remodeling.jpg": "Illustrative basement design",
-    "/images/services/kitchen-remodeling.jpg": "Illustrative kitchen design",
-    "/images/projects/kraspro/shower-tiling.jpg": "KrasPro shower installation detail",
-    "/images/services/christmas-light-installation.jpg": "Illustrative seasonal lighting design",
-  }[content.heroImage.src];
+  // Older CMS documents can still carry the previous shared cover.
+  const heroImage = local?.image && content.heroImage.src === previousRemodelingCovers[entry.serviceSlug]
+    ? local.image
+    : content.heroImage;
+  const ownImage = local?.image?.src === heroImage.src ? local.image : undefined;
+  const imageCaption = isChristmasLighting && heroImage.src === "/images/services/christmas-light-installation.jpg"
+    ? "Illustrative seasonal lighting design"
+    : undefined;
   const guideProps = entry.guide && {
     city: location.name,
     examples: content.examples ?? [],
@@ -55,7 +61,7 @@ export default async function LocationServicePageLayout({ entry, location, servi
     {site && <JsonLd data={{ ...localBusinessSchema(site, site.logo), areaServed }} />}
     <JsonLd data={{ ...serviceSchema(service), name: content.title, description: content.introduction, url: absoluteUrl(path), areaServed }} />
     <FaqJsonLd faqs={content.faqs} />
-    <Hero eyebrow={`${location.name}, ${hub?.county ?? "Maryland"}`} title={content.title} description={content.introduction} image={{ ...content.heroImage, isPlaceholder: content.heroImage.src === service.heroImage.src && service.heroImage.isPlaceholder }} imageSize={ownImage} imageCaption={imageCaption} workHref={photos.length ? "#project-photos" : undefined} quoteHref="#request-quote" />
+    <Hero eyebrow={`${location.name}, ${hub?.county ?? "Maryland"}`} title={content.title} description={content.introduction} image={{ ...heroImage, isPlaceholder: heroImage.src === service.heroImage.src && service.heroImage.isPlaceholder }} imageSize={ownImage} imageCaption={imageCaption} workHref={photos.length ? "#project-photos" : undefined} quoteHref="#request-quote" />
     <nav aria-label="Explore this service and area" className="border-b border-gray-200 bg-white py-5"><Container className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-teal"><Link href={`/services/${service.slug}`} className="underline underline-offset-4">{service.navLabel} across Maryland</Link>{cityHref && <Link href={cityHref} className="underline underline-offset-4">All services in {location.name}</Link>}<Link href="/service-areas" className="underline underline-offset-4">All service areas</Link></Container></nav>
     <section className="bg-white py-14 md:py-24"><Container className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
