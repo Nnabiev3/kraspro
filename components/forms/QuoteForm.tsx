@@ -5,6 +5,7 @@ import { services } from "@/data/services";
 
 type Props = { defaultService?: string; defaultCity?: string; sourcePage?: string };
 const fieldClass = "mt-1 w-full rounded-lg border border-gray-600 bg-white px-3 py-2 text-navy";
+const submissionError = "We could not submit your request. Please try again.";
 
 /** Collects and validates a homeowner's quote request. */
 export default function QuoteForm({ defaultService = "", defaultCity = "", sourcePage = "" }: Props) {
@@ -17,6 +18,7 @@ export default function QuoteForm({ defaultService = "", defaultCity = "", sourc
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setStatus("");
     const form = event.currentTarget;
     const data = new FormData(form);
     const values = Object.fromEntries(data.entries());
@@ -35,16 +37,18 @@ export default function QuoteForm({ defaultService = "", defaultCity = "", sourc
     setErrors(issues);
     if (Object.keys(issues).length) return;
     setPending(true);
-    setStatus("");
     try {
       const response = await fetch("/api/quote", { method: "POST", body: data });
       const result: { message?: string } = await response.json();
-      if (!response.ok) throw new Error(result.message || "We could not submit your request.");
+      if (!response.ok) {
+        setStatus(result.message || submissionError);
+        return;
+      }
       form.reset();
       setPreferredContact("phone");
       setStatus(result.message || "Your request was submitted.");
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "We could not submit your request. Please try again.");
+    } catch {
+      setStatus(submissionError);
     } finally {
       setPending(false);
     }
