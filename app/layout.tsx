@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Mulish } from "next/font/google";
+import { Wix_Madefor_Text } from "next/font/google";
 import { site } from "@/data/site";
 import { siteBaseUrl } from "@/lib/seo";
 import "./globals.css";
 
-const mulish = Mulish({
+const wixMadeforText = Wix_Madefor_Text({
   subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: "variable",
+  style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-mulish",
+  variable: "--font-wix-madefor-text",
   adjustFontFallback: false,
 });
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 /** Provides the document shell and brand fonts for all pages. */
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={mulish.variable}>
+    <html lang="en" className={wixMadeforText.variable}>
       <body>{children}</body>
     </html>
   );

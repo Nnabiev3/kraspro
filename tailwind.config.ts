@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-const sans = ["var(--font-mulish)", "Avenir Next", "Avenir", "system-ui", "sans-serif"];
+const sans = ["var(--font-wix-madefor-text)", "Avenir Next", "Avenir", "system-ui", "sans-serif"];
 
 const config: Config = {
   content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}"],

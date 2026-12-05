@@ -10,7 +10,7 @@
 
 ## Запуск
 
-Используйте Node.js 20, как в GitHub Actions, или Node.js 24 для разработки. Mulish подключается через `next/font/google` и размещается на сайте при сборке.
+Используйте Node.js 20, как в GitHub Actions, или Node.js 24 для разработки. Wix Madefor Text подключается через `next/font/google` и размещается на сайте при сборке.
 
 ```sh
 npm ci --legacy-peer-deps

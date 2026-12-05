@@ -27,7 +27,7 @@ Services (one dedicated page each):
 
 - **Next.js 14+ (App Router) with TypeScript**, statically generated (SSG). Every page must build as static HTML.
 - **Tailwind CSS** with design tokens defined as CSS variables, mapped in `tailwind.config.ts`.
-- Use **Mulish** sitewide via `next/font/google`, with Latin and Cyrillic subsets, `display: swap`, and the CSS variable `--font-mulish`.
+- Use **Wix Madefor Text** sitewide via `next/font/google`, with Latin and Cyrillic subsets, `display: swap`, and the CSS variable `--font-wix-madefor-text`.
 - Images via `next/image`. Icons via `lucide-react`.
 - Forms: a React client component with client-side validation and a Next.js Route Handler at `/app/api/quote/route.ts`. Validate with `zod`, include a honeypot field and basic rate limiting, and leave a clearly commented integration point for an email provider (Resend or SMTP) controlled by environment variables. If no env vars are set, log the submission server-side and return success. Document this in the README.
 - No heavy UI frameworks, no unnecessary dependencies.
@@ -274,7 +274,7 @@ Write original, specific copy for each page. Do not copy-paste boilerplate betwe
 
 Use the "Find Your Dream Home Website UI Template" (Figma) as the visual style guide: clean lines, generous white space, high-quality imagery, subtle hover effects, a sticky header and a modern, premium feel. Avoid anything muted, dull or playful; the look is sophisticated and trustworthy.
 
-- Headings: Mulish (weights 700–800), tight line-height, large and confident on desktop. Body: Mulish (400), 16-18px, line-height 1.6-1.7.
+- Headings: Wix Madefor Text (weights 700–800), tight line-height, large and confident on desktop. Body: Wix Madefor Text (400), 16-18px, line-height 1.6-1.7.
 - Layout: 1200px max container, 8px spacing scale, alternate section backgrounds (white, cream, blue-50) for rhythm, and at least 80-96px vertical padding on desktop sections.
 - Cards: white, 12-16px radius, subtle layered shadow, 1px gray-200 border, gentle lift on hover (translateY and shadow only, 150-250ms).
 - Buttons: primary = accent-700 background with white text; secondary = outlined navy; consistent min height 48px; strong visible focus ring.
@@ -335,7 +335,7 @@ The README must include: setup and run commands, environment variables, how to a
 - All 12+ routes build statically: home, services index, 6 service pages, about, financing, contact, reviews, privacy, 404.
 - Each service page has hero, description, benefits, 3-4 step process, 4+ Q&A with matching FAQPage JSON-LD, related services and a CTA with the quote form.
 - Header has logo, services dropdown, phone and "Get a Free Quote". Footer has services, contact and license info.
-- Mulish is used sitewide, colors come from the KrasPro logo or the documented fallback palette, and all contrast checks pass.
+- Wix Madefor Text is used sitewide, colors come from the KrasPro logo or the documented fallback palette, and all contrast checks pass.
 - No fabricated reviews, ratings, license numbers, lenders, rates or prices anywhere. All unknowns are `TODO_OWNER:` placeholders surfaced by `npm run check:placeholders`.
 - Misspellings corrected (Barns, Vinyl, Lead paint, Door and Window).
 - Unique title and meta description on every page; sitemap and robots present; LocalBusiness JSON-LD in the root layout.
@@ -362,6 +362,6 @@ Codex, read the EXECUTION NOTES above. We are starting Pass 1 right now, but we 
 For this response, do ONLY "Part A" of Pass 1:
 1. Provide the exact terminal commands to initialize the Next.js project and create ALL the empty folders defined in the FILE STRUCTURE section (use `mkdir -p` or `.gitkeep`).
 2. Set up the configuration files: `tailwind.config.ts`, `app/globals.css`, `app/layout.tsx`, `package.json`, and `scripts/check-placeholders.mjs`.
-3. Apply the EXACT logo instructions, color variables (--brand-navy: #112738, etc.), and Mulish setup from the BRAND ASSETS section.
+3. Apply the EXACT logo instructions, color variables (--brand-navy: #112738, etc.), and Wix Madefor Text setup from the BRAND ASSETS section.
 
 Do NOT generate the `/data` files, UI primitives, or layout components yet. Stop after the configuration, folder structure, and placeholder script are complete. Wait for my confirmation to proceed to "Part B" of Pass 1.
