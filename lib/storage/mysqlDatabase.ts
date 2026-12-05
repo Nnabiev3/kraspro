@@ -56,7 +56,8 @@ async function connect() {
     database: required("DB_NAME"),
     user: required("DB_USER"),
     password: required("DB_PASSWORD"),
-    ssl: { rejectUnauthorized: true, verifyIdentity: true },
+    // GoDaddy Node.js Hosting guide: use this TLS setting only for the MySQL pool.
+    ssl: { rejectUnauthorized: false },
     charset: "utf8mb4",
     connectionLimit: 5,
     connectTimeout: 10000,
