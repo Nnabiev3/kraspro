@@ -1,5 +1,17 @@
+const cloudflare = process.env.KRASPRO_TARGET === "cloudflare";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: { instrumentationHook: !cloudflare },
+  webpack(config, { webpack }) {
+    config.module.rules.push({ test: /mysql-schema\.sql$/, type: "asset/source" });
+    if (cloudflare) {
+      config.plugins.push(new webpack.NormalModuleReplacementPlugin(/(?:^|\/)mysqlDatabase$/, resource => {
+        resource.request += ".cloudflare";
+      }));
+    }
+    return config;
+  },
   // Keep the review build separate from the existing development cache.
   distDir: process.env.KRASPRO_PREVIEW === "1" ? "preview-build" : ".next",
   async redirects() {
@@ -15,7 +27,7 @@ const nextConfig = {
 };
 
 module.exports = async phase => {
-  if (phase === "phase-development-server") {
+  if (phase === "phase-development-server" && process.env.STORAGE_DRIVER?.trim() !== "mysql") {
     const { initOpenNextCloudflareForDev } = await import("@opennextjs/cloudflare");
     await initOpenNextCloudflareForDev();
   }

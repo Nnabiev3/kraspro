@@ -1,5 +1,6 @@
 import "server-only";
 import { database, workerEnv } from "./storage";
+import { usesMysql } from "../storage/storageDriver";
 
 export const maxPhotoBytes = 5 * 1024 * 1024;
 export const mediaId = /^[a-f0-9]{32}$/;
@@ -7,6 +8,7 @@ type Media = { id: string; name: string; deleting: number };
 const ownerPhotoFormat = /\.(jpe?g|png|webp)$/i;
 
 export async function listMedia(offset: number, picker: boolean) {
+  if (usesMysql()) return (await import("../storage/mysqlMedia")).mysqlListMedia(offset);
   const { results } = await database().prepare(`SELECT id, name, deleting FROM cms_media
     WHERE (? = 0 OR deleting = 0) ORDER BY created_at DESC, id DESC LIMIT 25 OFFSET ?`).bind(Number(picker), offset).all<Media>();
   return { items: results.slice(0, 24), more: results.length === 25 };
@@ -44,13 +46,23 @@ async function photoBody(request: Request) {
 }
 
 export async function uploadMedia(request: Request) {
-  const env = workerEnv();
-  if (!env?.KRASPRO_MEDIA || !env.KRASPRO_IMAGES) return { error: "unavailable" } as const;
+  const mysql = usesMysql();
+  const env = mysql ? undefined : workerEnv();
+  if (!mysql && (!env?.KRASPRO_MEDIA || !env.KRASPRO_IMAGES)) return { error: "unavailable" } as const;
   const name = new URL(request.url).searchParams.get("name") ?? "";
   const parts = ownerPhotoFormat.exec(name);
   if (!parts) return { error: "invalid" } as const;
   const body = await photoBody(request);
   if (!body || !photoMatches(body, parts[1].toLowerCase())) return { error: "invalid" } as const;
+
+  const id = crypto.randomUUID().replaceAll("-", "");
+  const cleanName = name.replace(ownerPhotoFormat, "").replace(/[^\p{L}\p{N} _.-]/gu, "").slice(0, 100).trim() || id;
+  if (mysql) {
+    const extension = parts[1].toLowerCase();
+    const contentType = extension === "png" ? "image/png" : extension === "webp" ? "image/webp" : "image/jpeg";
+    return (await import("../storage/mysqlMedia")).mysqlUploadMedia(id, cleanName, body, contentType);
+  }
+  if (!env?.KRASPRO_MEDIA || !env.KRASPRO_IMAGES) return { error: "unavailable" } as const;
 
   const input = new ReadableStream<Uint8Array>({ start(controller) { controller.enqueue(body); controller.close(); } });
   let optimized: Response;
@@ -63,8 +75,6 @@ export async function uploadMedia(request: Request) {
   }
   if (!optimized.ok || !optimized.headers.get("content-type")?.startsWith("image/webp")) return { error: "transform" } as const;
   const data = await optimized.arrayBuffer();
-  const id = crypto.randomUUID().replaceAll("-", "");
-  const cleanName = name.replace(ownerPhotoFormat, "").replace(/[^\p{L}\p{N} _.-]/gu, "").slice(0, 100).trim() || id;
   await env.KRASPRO_MEDIA.put(id, data);
   try {
     await database().prepare("INSERT INTO cms_media (id, name, size) VALUES (?, ?, ?)")
@@ -76,7 +86,14 @@ export async function uploadMedia(request: Request) {
   return { item: { id, name: cleanName } } as const;
 }
 
+export async function readMedia(id: string) {
+  if (usesMysql()) return (await import("../storage/mysqlMedia")).mysqlReadMedia(id);
+  const image = await workerEnv()?.KRASPRO_MEDIA?.get(id);
+  return image ? { body: image.body, httpEtag: image.httpEtag, size: image.size, contentType: "image/webp" } : null;
+}
+
 export async function removeMedia(id: string) {
+  if (usesMysql()) return (await import("../storage/mysqlMedia")).mysqlDeleteMedia(id);
   const env = workerEnv();
   if (!env?.KRASPRO_MEDIA) return "unavailable";
   const db = database();

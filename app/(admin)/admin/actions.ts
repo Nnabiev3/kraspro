@@ -13,7 +13,10 @@ export async function login(_previous: string, form: FormData) {
   try {
     result = await signIn(attempt);
   } catch (error) {
-    console.error("Admin login failed", error);
+    const code = error instanceof Error && "code" in error ? error.code : undefined;
+    const reason = typeof code === "string" && /^(?:(?:ER|WARN|PROTOCOL|MYSQL)_[A-Z0-9_]+|E[A-Z0-9]+)$/.test(code)
+      ? code : "UNEXPECTED_LOGIN_ERROR";
+    console.error("Admin login failed", reason);
     return ru.unavailable;
   }
   if (result === "limited") return ru.limited;

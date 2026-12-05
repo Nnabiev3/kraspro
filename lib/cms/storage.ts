@@ -1,6 +1,7 @@
 import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { cache } from "react";
+import { usesMysql } from "../storage/storageDriver";
 
 type Parameter = string | number | null;
 type Statement = {
@@ -47,12 +48,13 @@ export function database() {
 }
 
 export function storageReady() {
-  return Boolean(workerEnv()?.KRASPRO_CONTENT);
+  return usesMysql() || Boolean(workerEnv()?.KRASPRO_CONTENT);
 }
 
 export const readDocument = cache(async (id: string) => queryDocument(id));
 
-function queryDocument(id: string) {
+async function queryDocument(id: string): Promise<Row | null> {
+  if (usesMysql()) return (await import("../storage/mysqlDocuments")).mysqlReadDocument(id);
   return database()
     .prepare("SELECT content, previous_content, revision FROM cms_documents WHERE id = ?").bind(id).first<Row>();
 }
@@ -68,6 +70,22 @@ export function documentContent<T extends object>(row: Pick<Row, "content"> | nu
 }
 
 export const contentDocument = cache(async <T extends object>(id: string, defaults: T): Promise<Row> => {
+  if (usesMysql()) {
+    const row = await readDocument(id);
+    if (row) {
+      const values = JSON.parse(row.content) as object;
+      if (Object.keys(defaults).every(key => Object.hasOwn(values, key))) return row;
+    }
+    const { mysqlSeedDocument } = await import("../storage/mysqlDocuments");
+    return mysqlSeedDocument(id, (current, old) => {
+      if (!current) {
+        const previousCta: unknown = old && JSON.parse(old.content)?.cta;
+        return previousCta ? { ...defaults, cta: previousCta } : defaults;
+      }
+      const values = JSON.parse(current.content) as object;
+      return Object.keys(defaults).every(key => Object.hasOwn(values, key)) ? null : { ...defaults, ...values };
+    });
+  }
   let row = await readDocument(id);
   const db = database();
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -99,12 +117,20 @@ export async function loadContent<T extends object>(id: string, defaults: T): Pr
 const mediaReady = "NOT EXISTS (SELECT 1 FROM json_each(?) AS ref WHERE NOT EXISTS (SELECT 1 FROM cms_media WHERE id = ref.value AND deleting = 0))";
 
 export function mediaIds(content: string): string {
-  return JSON.stringify([...new Set(Array.from(content.matchAll(/\/media\/([0-9a-f]{32})(?![0-9a-f])/g), match => match[1]))]);
+  return JSON.stringify(parseMediaIds(content));
+}
+
+function parseMediaIds(content: string) {
+  return [...new Set(Array.from(content.matchAll(/\/media\/([0-9a-f]{32})(?![0-9a-f])/g), match => match[1]))];
 }
 
 export async function publishDocument(id: string, value: object, revision: number, defaults: object) {
-  const db = database();
   const content = JSON.stringify(value);
+  if (usesMysql()) {
+    const { mysqlPublishDocument } = await import("../storage/mysqlDocuments");
+    return mysqlPublishDocument(id, content, revision, defaults, parseMediaIds(content));
+  }
+  const db = database();
   const statement = revision === 0
     ? db.prepare(`INSERT INTO cms_documents (id, content, previous_content, updated_at)
         SELECT ?, ?, ?, CURRENT_TIMESTAMP WHERE ${mediaReady} ON CONFLICT(id) DO NOTHING`)
@@ -116,6 +142,10 @@ export async function publishDocument(id: string, value: object, revision: numbe
 }
 
 export async function restoreDocument(id: string, revision: number) {
+  if (usesMysql()) {
+    const { mysqlRestoreDocument } = await import("../storage/mysqlDocuments");
+    return mysqlRestoreDocument(id, revision, parseMediaIds);
+  }
   const row = await readDocument(id);
   if (!row?.previous_content || row.revision !== revision) return null;
   const result = await database().prepare(`UPDATE cms_documents SET content = previous_content,
