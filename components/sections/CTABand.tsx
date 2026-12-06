@@ -24,7 +24,7 @@ export default async function CTABand({ title, description, children }: { title:
           <div className="rounded-2xl bg-white p-6 text-navy">{children}</div>
         ) : (
           <div className="md:justify-self-end">
-            <Button href="/contact">Get a Free Quote</Button>
+            <Button href="/contact">Schedule a Visit</Button>
           </div>
         )}
       </Container>

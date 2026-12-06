@@ -3,7 +3,7 @@ import { z } from "zod";
 import { services } from "@/data/services";
 import { cityPages, geoServicePages, pageDocumentId, servicePages, standardPages } from "./pages";
 import { footerDefaults, generalDefaults, headerDefaults } from "./settings";
-import { labelFor, itemTemplate, safeLocalPath, safeWebUrl, isImageSource, optionalFields, optionalLinkGroups, type FieldValue, type Fields } from "./fields";
+import { labelFor, itemTemplate, safeLocalPath, safeWebUrl, isGoogleRating, isImageSource, optionalFields, optionalLinkGroups, type FieldValue, type Fields } from "./fields";
 import { ru } from "./strings.ru";
 import { contentDocument, documentContent } from "./storage";
 
@@ -62,7 +62,8 @@ function fieldSchema(key: string, value: FieldValue, parent?: string): z.ZodType
   const validate = (check: (value: string) => boolean, message: string) =>
     text.refine(input => (optional && !input) || check(input), message);
   if (key === "logo" || key === "src") return validate(isImageSource, ru.validation.image);
-  if (key === "sameAs" || key === "reviewUrl" || key === "sourceUrl") return validate(safeWebUrl, ru.validation.url);
+  if (key === "sameAs" || key === "reviewUrl" || key === "googleProfileUrl" || key === "sourceUrl") return validate(safeWebUrl, ru.validation.url);
+  if (key === "googleRating") return validate(isGoogleRating, ru.validation.googleRating);
   if (key === "href" || key === "brandHref") return validate(
     input => safeLocalPath(input) || safeWebUrl(input) || /^#[\w-]+$/.test(input) || /^(tel|mailto):[^\s\\]+$/.test(input),
     ru.validation.link,

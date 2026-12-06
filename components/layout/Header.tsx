@@ -7,12 +7,15 @@ import MobileNav from "./MobileNav";
 import ServicesDropdown from "./ServicesDropdown";
 import ServiceAreasDropdown from "./ServiceAreasDropdown";
 import { publicCityHubHref } from "@/data/geo";
+import { isConfirmed } from "@/data/site";
 
 export default async function Header() {
   const [general, header, catalog] = await Promise.all([readGeneral(), readHeader(), readServices()]);
   const services = catalog.map(({ slug, navLabel }) => ({ slug, navLabel }));
   const navigation = header.navigation.map(item => ({ ...item, href: publicCityHubHref(item.href) }));
   const quote = { ...header.quote, href: publicCityHubHref(header.quote.href) };
+  const phone = header.showPhone && general.phone;
+  const license = isConfirmed(general.licenseNumber);
   return (
     <header className="sticky top-0 z-40 border-b border-gray-200 bg-white text-navy">
       <Container className="relative flex min-h-[var(--site-header-content-height)] items-center justify-between gap-5">
@@ -28,7 +31,10 @@ export default async function Header() {
           })}
         </nav>
         <div className="hidden items-center gap-4 lg:flex">
-          {header.showPhone && general.phone && <a href={`tel:${general.phone}`} className="whitespace-nowrap font-semibold hover:underline">{general.phone}</a>}
+          {(phone || license) && <div className="flex flex-col items-end leading-tight">
+            {phone && <a href={`tel:${phone}`} className="whitespace-nowrap font-semibold hover:underline">{phone}</a>}
+            {license && <span className="whitespace-nowrap text-xs text-gray-600">MHIC #{general.licenseNumber}</span>}
+          </div>}
           {quote.label && <Link href={quote.href} className="button-primary inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-5 font-semibold transition-colors">
             {quote.label} <ArrowUpRight aria-hidden="true" className="size-4" />
           </Link>}

@@ -96,6 +96,6 @@ export default async function LocationServicePageLayout({ entry, location, servi
     <FAQAccordion title={content.faqTitle} faqs={content.faqs} />
     {related.length > 0 && <section className="bg-white py-14 md:py-20"><Container><SectionHeading title={`More for your ${location.name} home`} /><ul className="grid gap-4 sm:grid-cols-2">{related.map(item => <li key={item.serviceSlug}><Link href={serviceLocationPath(item)} className="flex items-center justify-between gap-4 rounded-xl border border-gray-200 p-6 text-xl font-semibold text-navy hover:border-teal">{services.find(value => value.slug === item.serviceSlug)!.navLabel}<ArrowUpRight className="size-5 shrink-0 text-teal" aria-hidden="true" /></Link></li>)}</ul></Container></section>}
     <LocationLinks serviceSlug={service.slug} excludeLocation={location.slug} nearby={local?.nearby ?? entry.guide?.nearby} />
-    <div id="request-quote" className="scroll-mt-24"><CTABand {...content.cta}><QuoteForm defaultService={service.slug} defaultCity={location.name} sourcePage={path} /></CTABand></div>
+    <div id="request-quote" className="scroll-mt-24"><CTABand {...content.cta}><QuoteForm sourcePage={path} /></CTABand></div>
   </>;
 }

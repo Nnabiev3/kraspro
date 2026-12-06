@@ -45,6 +45,6 @@ export default async function LocationPageLayout({ location, content }: { locati
     </Container></section>
     <FAQAccordion title={content.faqTitle} faqs={content.faqs} />
     <LocationLinks excludeLocation={location.slug} />
-    <div id="request-quote" className="scroll-mt-24"><CTABand {...content.cta}><QuoteForm defaultCity={location.name} sourcePage={locationPath(location)} /></CTABand></div>
+    <div id="request-quote" className="scroll-mt-24"><CTABand {...content.cta}><QuoteForm sourcePage={locationPath(location)} /></CTABand></div>
   </>;
 }

@@ -68,7 +68,7 @@ export const site: SiteConfig = {
   responseTime: "TODO_OWNER: response time",
 
   // --- Credentials ---
-  licenseNumber: "TODO_OWNER: MHIC license number",
+  licenseNumber: "151858",
   epaCertification: "TODO_OWNER: EPA Lead-Safe certification if applicable",
 
   // --- Content ---

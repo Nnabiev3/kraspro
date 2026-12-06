@@ -2,6 +2,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import QuoteForm from "@/components/forms/QuoteForm";
 import FAQAccordion from "@/components/sections/FAQAccordion";
+import BusinessCredentials from "@/components/sections/BusinessCredentials";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -59,19 +60,13 @@ export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[
           <div className="mt-6 flex flex-wrap items-center gap-2" aria-label="Service area and credentials">
             <Badge>{city.county.text}</Badge>
             <Source url={city.county.sourceUrl} label="County source" />
-            {general.licenseNumber && <Badge>MHIC #{general.licenseNumber}</Badge>}
             {hubBusiness.insured && <Badge>Insured</Badge>}
-            {hubBusiness.googleProfileUrl && hubBusiness.googleRating !== null && (
-              <Source
-                url={hubBusiness.googleProfileUrl}
-                label={`Google: ${hubBusiness.googleRating}/5${hubBusiness.googleReviewCount === null ? "" : ` (${hubBusiness.googleReviewCount} reviews)`}`}
-              />
-            )}
           </div>
+          <BusinessCredentials {...general} className="mt-4 text-gray-600" />
         </div>
         <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
           <h2 className="mb-5 font-heading text-2xl font-semibold text-navy">Request a quote</h2>
-          <QuoteForm defaultCity={city.name} sourcePage={path} />
+          <QuoteForm sourcePage={path} />
         </div>
       </Container>
     </section>
@@ -160,7 +155,7 @@ export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[
           <p className="mt-4 max-w-md text-lg">{cta.description}</p>
           {general.phone && <a className="mt-4 inline-block underline underline-offset-4" href={`tel:${general.phone}`}>{general.phone}</a>}
         </div>
-        <div className="rounded-2xl bg-white p-6 text-navy"><QuoteForm defaultCity={city.name} sourcePage={path} /></div>
+        <div className="rounded-2xl bg-white p-6 text-navy"><QuoteForm sourcePage={path} /></div>
       </Container>
     </section>
   </>;

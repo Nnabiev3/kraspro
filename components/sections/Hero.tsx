@@ -5,6 +5,7 @@ import Container from "@/components/ui/Container";
 import { readSite } from "@/lib/cms/public";
 import { isConfirmed } from "@/data/site";
 import type { Service } from "@/data/services";
+import BusinessCredentials from "./BusinessCredentials";
 
 type HeroProps = {
   eyebrow: string;
@@ -22,6 +23,7 @@ const trustKeys = ["licensed", "insured", "itemizedQuotes", "noCommissionSales"]
 
 /** Introduces the page and its quote action, with a phone link when configured. */
 export default async function Hero({ eyebrow, title, description, image, imageSize, imageCaption, home = false, workHref, quoteHref = "/contact" }: HeroProps) {
+  const site = await readSite();
   if (home) {
     return (
       <section aria-labelledby="hero-title" className="home-hero hero-surface dark-surface flex items-center pb-[calc(5rem+env(safe-area-inset-bottom))] pt-8 sm:pt-12 lg:py-14">
@@ -34,11 +36,12 @@ export default async function Hero({ eyebrow, title, description, image, imageSi
             <h1 id="hero-title" className="home-hero-title font-heading font-semibold">{title}</h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-white/85 sm:mt-6 sm:text-xl">{description}</p>
             <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
-              <Button href={quoteHref}>Get a Free Quote <ArrowUpRight aria-hidden="true" className="size-4" /></Button>
+              <Button href={quoteHref}>Schedule a Visit <ArrowUpRight aria-hidden="true" className="size-4" /></Button>
               <Button href={workHref ?? "#services"} variant="secondary">
                 {workHref ? "See Our Work" : "Explore Services"} <ArrowDown aria-hidden="true" className="size-4" />
               </Button>
             </div>
+            <BusinessCredentials {...site} className="mt-4 text-white/85" />
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-navy ring-1 ring-white/15 sm:aspect-[16/10] lg:aspect-[6/5]">
             <Image
@@ -55,7 +58,6 @@ export default async function Hero({ eyebrow, title, description, image, imageSi
     );
   }
 
-  const site = await readSite();
   return (
     <section aria-labelledby="hero-title" className="hero-surface dark-surface py-12 md:py-16 lg:py-20">
       <Container className={`grid items-center gap-10 lg:gap-16 ${image.isPlaceholder ? "" : "lg:grid-cols-2"}`}>
@@ -64,7 +66,7 @@ export default async function Hero({ eyebrow, title, description, image, imageSi
           <h1 id="hero-title" className="text-balance font-heading text-4xl font-semibold leading-tight sm:text-5xl xl:text-6xl">{title}</h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/85">{description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={quoteHref}>Get a Free Quote</Button>
+            <Button href={quoteHref}>Schedule a Visit</Button>
             {workHref && <Button href={workHref} variant="secondary">See Our Work</Button>}
             {isConfirmed(site.phone) && (
               <Button href={`tel:${site.phone}`} variant="secondary">
@@ -72,6 +74,7 @@ export default async function Hero({ eyebrow, title, description, image, imageSi
               </Button>
             )}
           </div>
+          <BusinessCredentials {...site} className="mt-4 text-white/85" />
           <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-white/85" aria-label="What you can expect">
             {trustKeys.filter(key => site.trust[key]).map(key => (
               <li key={key} className="flex items-center gap-1.5">

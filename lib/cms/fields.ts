@@ -16,7 +16,7 @@ export const longFields = new Set([
 
 export const optionalFields = new Set([
   "brand", "mobileQuote", "phone", "email", "streetAddress", "postalCode", "hours", "responseTime", "sourceUrl", "historicText", "addressText", "logoAlt", "licenseNumber",
-  "epaCertification", "reviewUrl", "story", "introTitle", "alt", "reviewId",
+  "epaCertification", "reviewUrl", "googleRating", "googleProfileUrl", "story", "introTitle", "alt", "reviewId",
 ]);
 
 export const optionalLinkGroups = new Set(["quote", "privacy", "allServices"]);
@@ -45,6 +45,10 @@ export function safeWebUrl(value: string) {
   } catch {
     return false;
   }
+}
+
+export function isGoogleRating(value: string) {
+  return /^(?:[1-4](?:\.\d)?|5(?:\.0)?)$/.test(value);
 }
 
 export function safeLocalPath(value: string) {

@@ -17,5 +17,5 @@ export default async function ServicePage({ params }: { params: { slug: string }
   const service = services.find(item => item.slug === params.slug);
   if (!service) notFound();
   const content = await readService(service);
-  return <ServicePageLayout service={content} quoteForm={<QuoteForm defaultService={service.slug} />} />;
+  return <ServicePageLayout service={content} quoteForm={<QuoteForm sourcePage={`/services/${service.slug}`} />} />;
 }

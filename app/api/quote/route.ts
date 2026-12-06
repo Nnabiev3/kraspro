@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { quoteSchema } from "@/lib/validators";
-import { services } from "@/data/services";
+import { otherService, quoteSchema } from "@/lib/validators";
+import { readServices } from "@/lib/cms/public";
 import { sendEmail } from "@/lib/godaddy-mail";
 
 export const runtime = "nodejs";
@@ -8,11 +8,7 @@ const attempts = new Map<string, { count: number; expires: number }>();
 const windowMs = 10 * 60 * 1000;
 const maximumBody = 2 * 1024 * 1024;
 const deliveryError = "We could not submit your request. Please try again.";
-const photoExtensions: Readonly<Record<string, string>> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
+const validationError = "Please check your contact and project details.";
 
 /** Accepts quote requests; rate limits are local to each server instance. */
 export async function POST(request: Request) {
@@ -43,18 +39,15 @@ export async function POST(request: Request) {
     const body = Buffer.concat(chunks.map(chunk => Buffer.from(chunk)));
     const data = await new Request(request.url, { method: "POST", headers: request.headers, body }).formData();
     if (data.get("company_website")) return NextResponse.json({ message: deliveryError }, { status: 400 });
-    const parsed = quoteSchema.safeParse({
-      name: data.get("name"), phone: data.get("phone") ?? undefined, email: data.get("email") ?? undefined, zip: data.get("zip"),
-      service: data.get("service"), description: data.get("description") ?? undefined, preferredContact: data.get("preferredContact"),
-      city: data.get("city") ?? undefined, sourcePage: data.get("sourcePage") ?? undefined,
-      consent: data.get("consent") === "on", website: ""
-    });
-    const service = parsed.success ? services.find(service => service.slug === parsed.data.service) : undefined;
-    if (!parsed.success || !service) return NextResponse.json({ message: "Please check your contact and project details." }, { status: 400 });
-    const photo = data.get("photo");
-    const hasPhoto = photo instanceof File && photo.size > 0;
-    if (hasPhoto && (photo.size > 1024 * 1024 || !Object.hasOwn(photoExtensions, photo.type))) {
-      return NextResponse.json({ message: "Choose a JPEG, PNG or WebP image no larger than 1 MB." }, { status: 400 });
+    const parsed = quoteSchema.safeParse(Object.fromEntries(data));
+    if (!parsed.success) {
+      return NextResponse.json({ message: validationError, fieldErrors: parsed.error.flatten().fieldErrors }, { status: 400 });
+    }
+
+    const { name, phone, email, service, description, sourcePage } = parsed.data;
+    const serviceLabel = service === otherService ? "Other" : (await readServices()).find(item => item.slug === service)?.navLabel;
+    if (!serviceLabel) {
+      return NextResponse.json({ message: validationError, fieldErrors: { service: ["Select a service."] } }, { status: 400 });
     }
 
     const recipient = process.env.CONTACT_FORM_RECIPIENT_EMAIL?.trim();
@@ -63,30 +56,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: deliveryError }, { status: 503 });
     }
 
-    const { name, phone, email, zip, city, description, preferredContact, sourcePage } = parsed.data;
     const text = [
       `Name: ${name}`,
-      `Service: ${service.navLabel}`,
-      `ZIP code: ${zip}`,
-      `Preferred contact: ${preferredContact}`,
-      ...(phone ? [`Phone: ${phone}`] : []),
-      ...(email ? [`Email: ${email}`] : []),
-      ...(city ? [`City: ${city}`] : []),
+      `Phone: ${phone}`,
+      `Email: ${email}`,
+      `Service: ${serviceLabel}`,
       ...(sourcePage ? [`Source page: ${sourcePage}`] : []),
-      ...(description ? ["", "Project description", description] : []),
+      "",
+      "Project details",
+      description,
     ].join("\n");
 
     try {
       await sendEmail({
         to: recipient,
-        subject: "New KrasPro quote request",
+        subject: "New KrasPro project inquiry",
         text,
-        replyTo: email || undefined,
-        attachments: hasPhoto ? [{
-          filename: `project-photo.${photoExtensions[photo.type]}`,
-          content: new Uint8Array(await photo.arrayBuffer()),
-          contentType: photo.type,
-        }] : undefined,
+        replyTo: email,
       });
     } catch (error) {
       console.error("Quote email failed", error);

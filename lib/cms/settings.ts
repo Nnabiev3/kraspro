@@ -2,6 +2,11 @@ import { site } from "@/data/site";
 import { services } from "@/data/services";
 
 const optional = (value: string) => value.startsWith("TODO_" + "OWNER:") ? "" : value;
+const visitLabel = "Schedule a Visit";
+
+export function publicQuoteLabel(label: string) {
+  return /^(?:(?:get|request) a free quote|free quote|request a quote)$/i.test(label.trim()) ? visitLabel : label;
+}
 
 export const generalDefaults = {
   name: site.name,
@@ -15,6 +20,8 @@ export const generalDefaults = {
   hours: optional(site.hours),
   responseTime: optional(site.responseTime),
   licenseNumber: optional(site.licenseNumber),
+  googleRating: "5.0",
+  googleProfileUrl: "https://www.google.com/maps/place/?q=place_id:ChIJu4UHzk0PyIkRGC68_v7UHoA",
   epaCertification: optional(site.epaCertification),
   reviewUrl: optional(site.reviewUrl),
   sameAs: site.sameAs,
@@ -26,14 +33,14 @@ export const headerDefaults = {
   navigation: site.navigation,
   showHomeOnDesktop: false,
   showPhone: true,
-  quote: { label: "Get a Free Quote", href: "/contact" },
-  mobileQuote: "Free Quote",
+  quote: { label: visitLabel, href: "/contact" },
+  mobileQuote: visitLabel,
 };
 
 export const footerDefaults = {
-  description: `Home remodeling and restoration from {location}. We help homeowners with decks, windows, exterior repairs and interior remodeling.${site.trust.licensed && site.trust.insured ? " Licensed in Maryland and insured." : ""}`,
+  description: "Home remodeling and restoration from {location}. We help homeowners with decks, windows, exterior repairs and interior remodeling.",
   showContacts: true,
-  quote: { label: "Request a Quote", href: "/contact" },
+  quote: { label: visitLabel, href: "/contact" },
   servicesTitle: "Services",
   serviceLinks: services.slice(0, 5).map(({ slug, navLabel }) => ({ label: navLabel, href: `/services/${slug}` })),
   allServices: { label: "All Services", href: "/services" },

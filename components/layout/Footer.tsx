@@ -23,6 +23,9 @@ export default async function Footer() {
             <p className="mt-4 max-w-sm text-white/80">
               {footer.description.replaceAll("{location}", () => site.location)}
             </p>
+            {isConfirmed(site.licenseNumber) && (
+              <p className="mt-2 text-sm text-white/80">Licensed &amp; insured in Maryland · MHIC #{site.licenseNumber}</p>
+            )}
             {footer.showContacts && <address className="mt-3 not-italic">
               <div className="flex flex-wrap items-center gap-x-5">
                 {isConfirmed(site.phone) && (
@@ -59,7 +62,6 @@ export default async function Footer() {
         <div className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/20 pt-4 text-sm text-white/70 sm:mt-12">
           <p>
             © {new Date().getFullYear()} {site.name}
-            {isConfirmed(site.licenseNumber) && ` · MHIC #${site.licenseNumber}`}
             {isConfirmed(site.epaCertification) && ` · ${site.epaCertification}`}
           </p>
           {footer.privacy.label && <Link className={footerLink} href={publicCityHubHref(footer.privacy.href)}>{footer.privacy.label}</Link>}

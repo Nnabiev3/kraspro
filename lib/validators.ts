@@ -1,23 +1,18 @@
 import { z } from "zod";
+
+export const otherService = "other";
+
 export const quoteSchema = z.object({
-  name: z.string().trim().min(1).max(100),
-  phone: z.string().trim().pipe(z.union([z.literal(""), z.string().min(7).max(30)])).optional(),
-  email: z.string().trim().pipe(z.union([z.literal(""), z.string().email().max(254)])).optional(),
-  zip: z.string().trim().regex(/^\d{5}(?:-\d{4})?$/),
-  service: z.string().trim().min(1).max(120),
-  city: z.string().trim().max(100).optional(),
-  sourcePage: z.string().trim().max(300).refine(value => value === "" || /^\/(?!\/)[a-zA-Z0-9/_-]*$/.test(value), "Invalid source page.").optional(),
-  description: z.string().trim().max(5000).optional(),
-  preferredContact: z.enum(["phone", "email"]),
-  consent: z.literal(true),
-  website: z.string().max(0).optional(),
-}).superRefine((quote, context) => {
-  if (!quote[quote.preferredContact]) {
-    context.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: [quote.preferredContact],
-      message: quote.preferredContact === "phone" ? "Enter a phone number." : "Enter an email address.",
-    });
-  }
+  name: z.string().trim().min(1, "Enter your name.").max(100),
+  phone: z.string().trim().max(30).refine(
+    value => /^\+?[\d\s().-]+$/.test(value) && value.replace(/\D/g, "").length >= 7,
+    "Enter a valid phone number.",
+  ),
+  email: z.string().trim().email("Enter a valid email address.").max(254),
+  service: z.string({ required_error: "Select a service." }).trim().min(1, "Select a service.").max(120),
+  description: z.string().trim().min(1, "Enter your project details.").max(5000),
+  sourcePage: z.string().trim().max(300).refine(
+    value => value === "" || /^\/(?!\/)[a-zA-Z0-9/_-]*$/.test(value),
+    "Invalid source page.",
+  ).optional(),
 });
-export type QuoteInput = z.infer<typeof quoteSchema>;

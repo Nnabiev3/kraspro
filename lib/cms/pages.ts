@@ -147,7 +147,7 @@ export function cityDefaults(location: Location) {
     listDescription: "Explore a service for a closer look at the options, the work involved and what to include in your inquiry.",
     faqTitle: `${location.name} project questions`,
     faqs: [
-      { question: `How do I start a project in ${location.name}?`, answer: "Choose the service closest to your project, then send your ZIP code and a short description. Photos are helpful, and your exact address lets us confirm access and availability." },
+      { question: `How do I start a project in ${location.name}?`, answer: "Choose the service closest to your project, then tell us your town, timing and what you want to change." },
       { question: "Can I ask about more than one service?", answer: "Yes. Describe the changes you have in mind together so the scope can account for related work and priorities." },
       { question: "Are these photos all from this town?", answer: "The photographs show examples of KrasPro work. They are not assigned to a town unless the project location has been confirmed." },
     ],
@@ -193,7 +193,7 @@ export function geoServiceDefaults(entry: ServiceLocation, location: ServiceLoca
     faqTitle: `${service.navLabel} questions in ${location.name}`,
     faqs: entry.guide ? entry.faqs : [...entry.faqs, {
       question: `How do I ask about ${service.navLabel.toLowerCase()} in ${location.name}?`,
-      answer: "Use the form below with your ZIP code and project details. Your town and service are already selected. Photos are optional and help explain the existing conditions.",
+      answer: "Choose a service in the form below and tell us about your project, timing and town.",
     }],
     cta: entry.cta ?? cta(`Plan your ${service.navLabel.toLowerCase()} project`, `Tell us what you want to change at your ${location.name} property. Start with your ZIP code and the existing conditions.`),
     ...(local && { localHomes: local.homes, localNotes: local.notes.map(note => ({ ...note, sourceUrl: note.sourceUrl ?? "" })) }),

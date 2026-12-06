@@ -37,7 +37,7 @@ export default async function AboutPage() {
               </ul>
             )}
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/contact">Get a Free Quote</Button>
+              <Button href="/contact">Schedule a Visit</Button>
               <Button href="/services" variant="secondary">Explore Services</Button>
             </div>
           </div>

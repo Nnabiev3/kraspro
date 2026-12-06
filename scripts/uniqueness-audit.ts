@@ -157,8 +157,19 @@ async function main() {
     const title = html.querySelector("title")?.text ?? "";
     const description = html.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
     const noindex = /\bnoindex\b/i.test(html.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
-    const formService = main.querySelector('select[name="service"] option[selected]')?.getAttribute("value");
-    const formTown = main.querySelector('[name="city"]')?.getAttribute("value");
+    const form = main.querySelector("form");
+    const serviceSelect = form?.querySelector('select[name="service"][required]');
+    const placeholder = serviceSelect?.querySelector('option[selected][disabled][value=""]');
+    const sourcePage = form?.querySelector('input[type="hidden"][name="sourcePage"]')?.getAttribute("value");
+    const quoteFormMatches = Boolean(
+      placeholder?.text === "Select a service"
+      && serviceSelect?.querySelector(`option[value="${service}"]`)
+      && serviceSelect.querySelector('option[value="other"]')?.text === "Other"
+      && ["name", "phone", "email"].every(name => form?.querySelector(`input[name="${name}"][required]`))
+      && form?.querySelector('textarea[name="description"][required]')
+      && sourcePage === path
+      && !form.querySelector('[name="city"], [name="zip"], [name="preferredContact"], [name="consent"], input[type="file"]'),
+    );
     const canonical = html.querySelector('link[rel="canonical"]')?.getAttribute("href");
     const links = new Set(main.querySelectorAll("a[href]").map(link => link.getAttribute("href") ?? ""));
     const townSlug = path.slice(service.length + 2, -3);
@@ -188,7 +199,7 @@ async function main() {
     return {
       path, service, city, title, description, image, photoHash, sections,
       ownImage, imageAlt: hero?.getAttribute("alt") ?? "", imageWidth: Number(hero?.getAttribute("width")),
-      imageHeight: Number(hero?.getAttribute("height")), noindex, faq, faqMatches, formService, formTown,
+      imageHeight: Number(hero?.getAttribute("height")), noindex, faq, faqMatches, quoteFormMatches,
       canonical, socialTitle, socialDescription, sitemapMember,
       neighboringLinks: neighboringLinks.length, relatedLinks: relatedLinks.length,
       genericServiceLink: links.has(`/services/${service}`),
@@ -259,7 +270,7 @@ async function main() {
       }
       for (const page of members) {
         if (page.faq.length !== 4 || !page.faqMatches) failures.push(`${page.path}: expected 4 visible FAQ entries matching FAQPage JSON-LD`);
-        if (page.formService !== service || page.formTown !== page.city) failures.push(`${page.path}: incorrect quote form service or town`);
+        if (!page.quoteFormMatches) failures.push(`${page.path}: incorrect quote form fields or service options`);
         if (!page.canonical || new URL(page.canonical, base).pathname !== page.path) failures.push(`${page.path}: missing or incorrect canonical`);
         if (!page.citySchema) failures.push(`${page.path}: missing city-local Service, provider or breadcrumbs`);
         if (page.socialTitle !== page.title || page.socialDescription !== page.description) failures.push(`${page.path}: Open Graph metadata differs from page metadata`);

@@ -32,6 +32,7 @@ export const ru = {
   deleteError: "Не удалось удалить фото. Попробуйте снова.", more: "Показать ещё",
   noPhoto: "Фото пока не выбрано", close: "Закрыть", clear: "Убрать фото", loading: "Загрузка…",
   validation: {
+    googleRating: "Укажите рейтинг от 1 до 5 с точкой перед десятичной цифрой, например 4.9.",
     required: "Заполните это поле.", limit: "Сократите текст до 8 000 символов.", list: "Оставьте не больше 40 пунктов.",
     image: "Выберите фото или проверьте его ссылку.", url: "Введите ссылку с https:// или http://.",
     link: "Укажите адрес страницы, например /contact, или полную ссылку.",
@@ -56,6 +57,7 @@ export const fieldLabels: Record<string, string> = {
   name: "Название компании", logo: "Логотип", location: "Город и регион", phone: "Телефон", email: "Электронная почта",
   streetAddress: "Адрес", postalCode: "Почтовый индекс", hours: "Часы работы", responseTime: "Время ответа",
   licenseNumber: "Номер лицензии MHIC", epaCertification: "Сертификат EPA", reviewUrl: "Ссылка для публикации отзывов", sameAs: "Социальные сети",
+  googleRating: "Рейтинг Google", googleProfileUrl: "Ссылка на профиль Google",
   brand: "Текст рядом с логотипом", brandHref: "Ссылка логотипа", navigation: "Пункты меню", showHomeOnDesktop: "Показывать «Главная» на компьютере",
   showPhone: "Показывать телефон", quote: "Основная кнопка", mobileQuote: "Кнопка внизу мобильного экрана",
   showContacts: "Показывать контакты", servicesTitle: "Заголовок колонки услуг", serviceLinks: "Ссылки на услуги", allServices: "Ссылка на каталог",

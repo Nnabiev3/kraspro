@@ -5,12 +5,23 @@ import { services, type Service } from "@/data/services";
 import { servicePhotos, projects, type Project } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
 import { pageDocumentId, serviceDefaults } from "./pages";
-import { footerDefaults, generalDefaults, headerDefaults } from "./settings";
+import { footerDefaults, generalDefaults, headerDefaults, publicQuoteLabel } from "./settings";
 import { loadContent } from "./storage";
 
 export const readGeneral = cache(() => loadContent("general", generalDefaults));
-export const readHeader = cache(() => loadContent("header", headerDefaults));
-export const readFooter = cache(() => loadContent("footer", footerDefaults));
+export const readHeader = cache(async () => {
+  const header = await loadContent("header", headerDefaults);
+  return {
+    ...header,
+    quote: { ...header.quote, label: publicQuoteLabel(header.quote.label) },
+    mobileQuote: publicQuoteLabel(header.mobileQuote),
+  };
+});
+
+export const readFooter = cache(async () => {
+  const footer = await loadContent("footer", footerDefaults);
+  return { ...footer, quote: { ...footer.quote, label: publicQuoteLabel(footer.quote.label) } };
+});
 
 export async function readSite() {
   return { ...site, ...await readGeneral() };

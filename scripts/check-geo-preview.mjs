@@ -49,7 +49,9 @@ for (const path of ["/service-areas", ...routes, ...services.map(service => `/se
 }
 for (const path of routes) {
   const html = pages.get(path);
-  assert.match(html, /name="city"/, `City field: ${path}`);
+  assert.doesNotMatch(html, /name="(?:city|zip|preferredContact|consent|photo)"/, `Removed fields: ${path}`);
+  assert.match(html, /<option(?=[^>]*\bselected="")(?=[^>]*\bdisabled="")(?=[^>]*\bvalue="")[^>]*>Select a service<\/option>/, `Default option: ${path}`);
+  assert.match(html, /<option value="other">Other<\/option>/, `Other option: ${path}`);
   assert(html.includes(`name="sourcePage" value="${path}"`), `Source page: ${path}`);
   assert(html.includes('href="#request-quote"'), `Local CTA: ${path}`);
 }
@@ -60,7 +62,6 @@ for (const town of towns) {
     assert(hub.includes(`href="${path}"`), `Hub links to ${path}`);
     assert(pages.get(`/services/${service}`).includes(`href="${path}"`), `General service links to ${path}`);
     assert(pages.get(path).includes(`href="/home-remodeling-${town}-md"`), `Backlink from ${path}`);
-    assert.match(pages.get(path), new RegExp(`<option[^>]*selected=""[^>]*value="${service}"|<option[^>]*value="${service}"[^>]*selected=""`), `Selected service: ${path}`);
   }
 }
 for (const [service, localRoutes] of publishedRoutesByService) {
@@ -70,7 +71,7 @@ for (const [service, localRoutes] of publishedRoutesByService) {
     for (const overview of [`/services/${service}`, "/service-areas"]) {
       assert(pages.get(overview).includes(`href="${path}"`), `${overview} links to ${path}`);
     }
-    assert.match(html, new RegExp(`<option[^>]*selected=""[^>]*value="${service}"|<option[^>]*value="${service}"[^>]*selected=""`), `Selected service: ${path}`);
+    assert(html.includes(`<option value="${service}">`), `Service option: ${path}`);
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
     assert(description, `Meta description: ${path}`);
     assert(!descriptions.has(description), `Unique description: ${path}`);
