@@ -7,17 +7,17 @@ import type { Faq } from "@/data/services";
 export default function FAQAccordion({ title, faqs }: { title: string; faqs: readonly Faq[] }) {
   if (!faqs.length) return null;
   return (
-    <section aria-label={title} className="bg-white py-14 md:py-24">
+    <section aria-label={title} className="bg-canvas py-14 md:py-24">
       <Container>
         <SectionHeading title={title} />
-        <div className="max-w-3xl divide-y divide-navy/15 border-y border-navy/15">
+        <div className="max-w-3xl divide-y divide-line border-y border-line">
           {faqs.map(faq => (
-            <details key={faq.question} className="group open:bg-surface">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-lg font-semibold text-navy transition-colors hover:bg-teal-50 [&::-webkit-details-marker]:hidden">
+            <details key={faq.question} className="group open:bg-panel">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-lg font-semibold text-white transition-colors hover:bg-wash [&::-webkit-details-marker]:hidden">
                 {faq.question}
-                <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-teal group-open:rotate-180 motion-safe:transition-transform" />
+                <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-accent group-open:rotate-180 motion-safe:transition-transform" />
               </summary>
-              <p className="px-4 pb-5 text-gray-600">{faq.answer}</p>
+              <p className="px-4 pb-5 text-copy">{faq.answer}</p>
             </details>
           ))}
         </div>

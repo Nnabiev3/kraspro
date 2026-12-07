@@ -7,17 +7,17 @@ import { readFooter, readSite } from "@/lib/cms/public";
 import Container from "@/components/ui/Container";
 
 const footerLink = "inline-flex min-h-9 items-center rounded underline-offset-4 hover:text-white hover:underline";
-const actionLink = `${footerLink} gap-1.5 font-semibold text-[var(--brand-sky)]`;
+const actionLink = `${footerLink} gap-1.5 font-semibold text-accent`;
 
 export default async function Footer() {
   const [site, footer] = await Promise.all([readSite(), readFooter()]);
   return (
-    <footer className="dark-surface bg-navy pb-8 pt-12 text-white sm:pt-16">
+    <footer className="border-t border-line bg-canvas pb-8 pt-12 text-white sm:pt-16">
       <Container>
         <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-10 lg:grid-cols-[1.3fr_1fr_0.9fr]">
           <div className="col-span-2 lg:col-span-1">
-            <Link href="/" aria-label={`${site.name} Home`} className="inline-flex flex-col items-center gap-0.5 rounded-xl bg-white px-6 py-3 text-navy">
-              <Image src={site.logo} alt="" width={58} height={49} unoptimized className="h-auto max-h-14 w-auto max-w-40" />
+            <Link href="/" aria-label={`${site.name} Home`} className="inline-flex items-center gap-2 text-white">
+              <Image src={site.logo} alt="" width={58} height={49} unoptimized className="site-logo h-auto max-h-14 w-auto max-w-40" />
               <span className="font-heading text-lg font-bold leading-tight">{site.name}</span>
             </Link>
             <p className="mt-4 max-w-sm text-white/80">

@@ -14,10 +14,10 @@ export default async function FinancingPage() {
   return <>
     <Breadcrumbs current={{ label: "Financing", href: "/financing" }} />
     <FaqJsonLd faqs={content.faqs} />
-    <section className="bg-white py-16 md:py-24">
+    <section className="bg-canvas py-16 md:py-24">
       <Container>
-        <h1 className="font-heading text-4xl font-semibold text-navy">{content.title}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-gray-600">{content.introduction}</p>
+        <h1 className="font-heading text-4xl font-semibold text-white">{content.title}</h1>
+        <p className="mt-5 max-w-2xl text-lg text-copy">{content.introduction}</p>
         <p className="mt-4 text-sm">{content.disclosure}</p>
       </Container>
     </section>

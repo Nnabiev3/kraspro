@@ -12,11 +12,11 @@ export default function MobileNav({ navigation, quote, services }: { navigation:
  function close() { setOpen(false); trigger.current?.focus(); }
  return (
    <div className="lg:hidden">
-     <button ref={trigger} type="button" aria-expanded={open} aria-controls={open ? "mobile-menu" : undefined} onClick={() => setOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-navy/20 px-4 font-semibold text-navy">
+     <button ref={trigger} type="button" aria-expanded={open} aria-controls={open ? "mobile-menu" : undefined} onClick={() => setOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 font-semibold text-white">
        Menu <Menu aria-hidden="true" className="size-4" />
      </button>
      {open && (
-       <div ref={panel} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation" className="dark-surface fixed inset-0 z-50 overflow-y-auto bg-[var(--brand-deep)] p-6 text-white" onKeyDown={event => {
+       <div ref={panel} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation" className="fixed inset-0 z-50 overflow-y-auto bg-canvas p-6 text-white" onKeyDown={event => {
          if (event.key === "Escape" && !event.defaultPrevented) close();
          if (event.key !== "Tab") return;
          const items = panel.current?.querySelectorAll<HTMLElement>("a[href],button:not([disabled])");

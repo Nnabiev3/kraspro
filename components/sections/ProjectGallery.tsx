@@ -29,7 +29,7 @@ export default function ProjectGallery({ photos = projects, title = "Exterior Pr
   }
 
   return (
-    <section id={id} aria-label={title} className="scroll-mt-24 bg-white py-14 md:py-24">
+    <section id={id} aria-label={title} className="scroll-mt-24 bg-canvas py-14 md:py-24">
       <Container>
         <SectionHeading title={title} />
         <ul className={`grid gap-5 sm:grid-cols-2 ${publishedProjects.length === 2 ? "max-w-3xl" : columns}`}>
@@ -45,7 +45,7 @@ export default function ProjectGallery({ photos = projects, title = "Exterior Pr
                   dialog.current?.showModal();
                 }}
               >
-                <span className={`relative block overflow-hidden rounded-2xl bg-white ${project.portrait ? "aspect-[4/5]" : "aspect-[5/4]"}`}>
+                <span className={`relative block overflow-hidden rounded-2xl bg-panel ${project.portrait ? "aspect-[4/5]" : "aspect-[5/4]"}`}>
                   <Image
                     src={project.src}
                     alt={project.alt}
@@ -55,11 +55,11 @@ export default function ProjectGallery({ photos = projects, title = "Exterior Pr
                     style={{ objectPosition: project.position }}
                     className="project-photo object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                   />
-                  <span className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-white text-navy transition-colors group-hover:bg-navy group-hover:text-white group-focus-visible:bg-navy group-focus-visible:text-white">
+                  <span className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-panel text-white transition-colors group-hover:bg-action group-hover:text-white group-focus-visible:bg-action group-focus-visible:text-white">
                     <Maximize2 aria-hidden="true" className="size-4" />
                   </span>
                 </span>
-                <span className="mt-3 block text-xl font-semibold text-navy">{project.title}</span>
+                <span className="mt-3 block text-xl font-semibold text-white">{project.title}</span>
               </button>
             </li>
           ))}
@@ -67,7 +67,7 @@ export default function ProjectGallery({ photos = projects, title = "Exterior Pr
         <dialog
           ref={dialog}
           aria-labelledby={dialogTitleId}
-          className="dark-surface max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-2xl bg-navy p-4 text-white backdrop:bg-navy/80 sm:p-6"
+          className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-2xl bg-canvas p-4 text-white backdrop:bg-canvas/80 sm:p-6"
           onKeyDown={event => {
             if (event.key === "ArrowLeft") movePhoto(-1);
             if (event.key === "ArrowRight") movePhoto(1);

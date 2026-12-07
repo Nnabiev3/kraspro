@@ -16,14 +16,14 @@ import { cityHubDefaults } from "@/lib/cms/pages";
 import { readPage, readServices, readGeneral } from "@/lib/cms/public";
 
 function Source({ url, label = "Source" }: { url: string; label?: string }) {
-  return <a href={url} className="text-sm font-semibold text-teal underline underline-offset-4">{label}</a>;
+  return <a href={url} className="text-sm font-semibold text-accent underline underline-offset-4">{label}</a>;
 }
 
 function LocalNote({ title, note }: { title: string; note: SourcedText | null }) {
   if (!note) return null;
   return <div>
-    <h3 className="text-xl font-semibold text-navy">{title}</h3>
-    <p className="my-2 leading-relaxed text-gray-600">{note.text}</p>
+    <h3 className="text-xl font-semibold text-white">{title}</h3>
+    <p className="my-2 leading-relaxed text-copy">{note.text}</p>
     <Source url={note.sourceUrl} />
   </div>;
 }
@@ -49,23 +49,23 @@ export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[
     {draft && <aside className="border-b border-amber-300 bg-amber-50 py-3 text-amber-950">
       <Container><strong>DRAFT - missing:</strong> {missing.join(", ")}.</Container>
     </aside>}
-    <section className="bg-surface py-14 md:py-20">
+    <section className="bg-canvas py-14 md:py-20">
       <Container className="grid items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <h1 className="font-heading text-4xl font-semibold leading-tight text-navy md:text-5xl">
+          <h1 className="font-heading text-4xl font-semibold leading-tight text-white md:text-5xl">
             {content.title}
           </h1>
-          <p className="mb-2 mt-5 max-w-xl text-lg leading-relaxed text-gray-600">{content.introduction}</p>
+          <p className="mb-2 mt-5 max-w-xl text-lg leading-relaxed text-copy">{content.introduction}</p>
           <Source url={city.lead.sourceUrl} />
           <div className="mt-6 flex flex-wrap items-center gap-2" aria-label="Service area and credentials">
             <Badge>{city.county.text}</Badge>
             <Source url={city.county.sourceUrl} label="County source" />
             {hubBusiness.insured && <Badge>Insured</Badge>}
           </div>
-          <BusinessCredentials {...general} className="mt-4 text-gray-600" />
+          <BusinessCredentials {...general} className="mt-4 text-copy" />
         </div>
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
-          <h2 className="mb-5 font-heading text-2xl font-semibold text-navy">Request a quote</h2>
+        <div className="rounded-2xl border border-line bg-panel p-6 shadow-sm md:p-8">
+          <h2 className="mb-5 font-heading text-2xl font-semibold text-white">Request a quote</h2>
           <QuoteForm sourcePage={path} />
         </div>
       </Container>
@@ -76,8 +76,8 @@ export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[
         <SectionHeading title={`Why local matters in ${city.name}`} />
         <div className="grid gap-8 md:grid-cols-2">
           <div>
-            <h3 className="text-xl font-semibold text-navy">Housing profile</h3>
-            <p className="my-2 leading-relaxed text-gray-600">{content.housingText}</p>
+            <h3 className="text-xl font-semibold text-white">Housing profile</h3>
+            <p className="my-2 leading-relaxed text-copy">{content.housingText}</p>
             <div className="flex flex-wrap gap-3">{city.housingProfile.sourceUrls.map((url, index) => (
               <Source key={url} url={url} label={city.housingProfile.sourceUrls.length === 1 ? "Housing data source" : `Housing data source ${index + 1}`} />
             ))}</div>
@@ -89,20 +89,20 @@ export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[
       </Container>
     </section>
 
-    <section className="bg-surface py-14 md:py-20">
+    <section className="bg-canvas py-14 md:py-20">
       <Container>
         <SectionHeading title={`Where we work in ${city.name}`} />
         <ul className="grid gap-4 md:grid-cols-3">
-          {content.neighborhoods.map(({ name, oneLineNote, sourceUrl }) => <li key={name} className="rounded-2xl border border-gray-200 bg-white p-6">
-            <h3 className="text-xl font-semibold text-navy">{name}</h3>
-            <p className="my-2 leading-relaxed text-gray-600">{oneLineNote}</p>
+          {content.neighborhoods.map(({ name, oneLineNote, sourceUrl }) => <li key={name} className="rounded-2xl border border-line bg-panel p-6">
+            <h3 className="text-xl font-semibold text-white">{name}</h3>
+            <p className="my-2 leading-relaxed text-copy">{oneLineNote}</p>
             <Source url={sourceUrl} />
           </li>)}
         </ul>
         <dl className="mt-6 space-y-3">
           {([["Verified mailing ZIP codes", city.zips], ["Local roads", city.roads]] as const).filter(([, items]) => items.length).map(([label, items]) => (
             <div key={label} className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <dt className="font-semibold text-navy">{label}</dt>
+              <dt className="font-semibold text-white">{label}</dt>
               {items.map(({ text, sourceUrl }) => <dd key={text}><Source url={sourceUrl} label={text} /></dd>)}
             </div>
           ))}
@@ -114,23 +114,23 @@ export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[
       <Container>
         <SectionHeading title={`What to check on ${city.name} homes`} />
         <ul className="grid gap-6 md:grid-cols-3">
-          {issues.map(issue => <li key={issue.title} className="border-t-2 border-teal pt-4">
-            <h3 className="text-xl font-semibold text-navy">{issue.title}</h3>
-            <p className="mt-2 leading-relaxed text-gray-600">{issue.text}</p>
+          {issues.map(issue => <li key={issue.title} className="border-t-2 border-accent pt-4">
+            <h3 className="text-xl font-semibold text-white">{issue.title}</h3>
+            <p className="mt-2 leading-relaxed text-copy">{issue.text}</p>
           </li>)}
         </ul>
       </Container>
     </section>}
 
-    <section className="bg-surface py-14 md:py-20">
+    <section className="bg-canvas py-14 md:py-20">
       <Container>
         <SectionHeading title={`Services in ${city.name}`} />
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {services.map(service => <li key={service.slug} className="rounded-2xl border border-gray-200 bg-white p-6">
-            <h3 className="text-xl font-semibold text-navy">
-              <Link href={localServices.get(service.slug) ?? `/services/${service.slug}`} className="underline-offset-4 hover:text-teal hover:underline">{service.navLabel}</Link>
+          {services.map(service => <li key={service.slug} className="rounded-2xl border border-line bg-panel p-6">
+            <h3 className="text-xl font-semibold text-white">
+              <Link href={localServices.get(service.slug) ?? `/services/${service.slug}`} className="underline-offset-4 hover:text-accent hover:underline">{service.navLabel}</Link>
             </h3>
-            <p className="mt-2 leading-relaxed text-gray-600">{service.heroSubhead}</p>
+            <p className="mt-2 leading-relaxed text-copy">{service.heroSubhead}</p>
           </li>)}
         </ul>
       </Container>
@@ -140,22 +140,22 @@ export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[
       {!draft && <FaqJsonLd faqs={faqs} />}
       <FAQAccordion title={content.faqTitle} faqs={faqs} />
     </>}
-    {nearby.length >= 3 && <section className="bg-surface py-12">
+    {nearby.length >= 3 && <section className="bg-canvas py-12">
       <Container>
         <SectionHeading title="Nearby towns" />
         <ul className="flex flex-wrap gap-x-6 gap-y-3">{nearby.slice(0, 6).map(candidate => (
-          <li key={candidate.slug}><Link className="font-semibold text-teal underline underline-offset-4" href={locationPath(candidate)}>{candidate.name}</Link></li>
+          <li key={candidate.slug}><Link className="font-semibold text-accent underline underline-offset-4" href={locationPath(candidate)}>{candidate.name}</Link></li>
         ))}</ul>
       </Container>
     </section>}
-    <section className="dark-surface bg-[var(--brand-deep)] py-14 text-white md:py-20">
+    <section className="bg-canvas py-14 text-white md:py-20">
       <Container className="grid items-start gap-8 md:grid-cols-2">
         <div>
           <h2 className="font-heading text-3xl font-semibold">{cta.title}</h2>
           <p className="mt-4 max-w-md text-lg">{cta.description}</p>
           {general.phone && <a className="mt-4 inline-block underline underline-offset-4" href={`tel:${general.phone}`}>{general.phone}</a>}
         </div>
-        <div className="rounded-2xl bg-white p-6 text-navy"><QuoteForm sourcePage={path} /></div>
+        <div className="rounded-2xl border border-line bg-panel p-6 text-copy"><QuoteForm sourcePage={path} /></div>
       </Container>
     </section>
   </>;

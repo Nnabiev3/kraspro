@@ -8,7 +8,7 @@ import { isConfirmed } from "@/data/site";
 export default async function CTABand({ title, description, children }: { title: string; description: string; children?: ReactNode }) {
   const { phone, email } = await readGeneral();
   return (
-    <section aria-labelledby="quote-title" className="dark-surface bg-[var(--brand-deep)] py-14 text-white md:py-24">
+    <section aria-labelledby="quote-title" className="bg-canvas py-14 text-white md:py-24">
       <Container className="grid items-start gap-8 md:grid-cols-2">
         <div>
           <h2 id="quote-title" className="font-heading text-3xl font-semibold leading-tight md:text-4xl">{title}</h2>
@@ -21,7 +21,7 @@ export default async function CTABand({ title, description, children }: { title:
           )}
         </div>
         {children ? (
-          <div className="rounded-2xl bg-white p-6 text-navy">{children}</div>
+          <div className="rounded-2xl border border-line bg-panel p-6 text-copy">{children}</div>
         ) : (
           <div className="md:justify-self-end">
             <Button href="/contact">Schedule a Visit</Button>

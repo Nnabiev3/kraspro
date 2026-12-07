@@ -11,15 +11,15 @@ type FeaturedService = Pick<Service, "slug" | "navLabel" | "heroImage"> & { desc
 /** Gives homeowners a direct route to the services highlighted on the homepage. */
 export default function FeaturedServices({ services }: { services: readonly FeaturedService[] }) {
   return (
-    <section id="services" aria-label="Featured remodeling services" className="scroll-mt-24 bg-surface py-12 md:py-16">
+    <section id="services" aria-label="Featured remodeling services" className="scroll-mt-24 bg-canvas py-12 md:py-16">
       <Container>
         <SectionHeading title="Explore Our Remodeling Services" />
         <ul className="grid gap-5 md:grid-cols-3">
           {services.map(({ slug, navLabel, description, heroImage }) => (
             <li key={slug} className="min-w-0">
-              <Link href={`/services/${slug}`} className="group flex h-full flex-col rounded-2xl border border-gray-200 bg-white transition-shadow hover:shadow-md">
+              <Link href={`/services/${slug}`} className="group flex h-full flex-col rounded-2xl border border-line bg-panel transition-shadow hover:shadow-md">
                 {!heroImage.isPlaceholder && (
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-surface">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-panel">
                     <Image
                       src={heroImage.src}
                       alt={heroImage.alt}
@@ -32,10 +32,10 @@ export default function FeaturedServices({ services }: { services: readonly Feat
                 )}
                 <div className="flex flex-1 items-start justify-between gap-3 p-5">
                   <div>
-                    <h3 className="font-heading text-xl font-semibold leading-tight text-navy group-hover:text-teal sm:text-2xl">{navLabel}</h3>
-                    <p className="mt-2 text-gray-600">{description}</p>
+                    <h3 className="font-heading text-xl font-semibold leading-tight text-white group-hover:text-accent sm:text-2xl">{navLabel}</h3>
+                    <p className="mt-2 text-copy">{description}</p>
                   </div>
-                  <ArrowUpRight aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-teal" />
+                  <ArrowUpRight aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
                 </div>
               </Link>
             </li>

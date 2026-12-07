@@ -8,11 +8,15 @@ const config: Config = {
     container: { center: true, padding: "1rem", screens: { "2xl": "1200px" } },
     extend: {
       colors: {
-        navy: "rgb(var(--brand-navy) / <alpha-value>)",
-        teal: { DEFAULT: "rgb(var(--brand-teal) / <alpha-value>)", light: "var(--brand-teal-light)", 50: "var(--brand-teal-50)" },
-        surface: "var(--brand-surface)",
-        white: "rgb(var(--white) / <alpha-value>)",
-        gray: { 900: "var(--gray-900)", 600: "var(--gray-600)", 200: "var(--gray-200)" }
+        canvas: "rgb(var(--site-canvas) / <alpha-value>)",
+        panel: "rgb(var(--site-panel) / <alpha-value>)",
+        wash: "rgb(var(--site-wash) / <alpha-value>)",
+        action: "rgb(var(--site-action) / <alpha-value>)",
+        accent: "rgb(var(--site-accent) / <alpha-value>)",
+        copy: "rgb(var(--site-copy) / <alpha-value>)",
+        muted: "rgb(var(--site-muted) / <alpha-value>)",
+        line: "rgb(var(--site-line) / <alpha-value>)",
+        control: "rgb(var(--site-control) / <alpha-value>)"
       },
       fontFamily: { sans, heading: sans, serif: sans, mono: sans },
       keyframes: { "area-menu-in": { from: { opacity: "0", transform: "translateY(-4px)" }, to: { opacity: "1", transform: "translateY(0)" } } },

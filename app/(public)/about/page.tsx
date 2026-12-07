@@ -20,19 +20,19 @@ export default async function AboutPage() {
   return (
     <>
       <Breadcrumbs current={{ label: "About", href: "/about" }} />
-      <section className="bg-white py-10 md:py-16">
+      <section className="bg-canvas py-10 md:py-16">
         <Container className="grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-12">
           <div>
-            <h1 className="font-heading text-4xl font-semibold tracking-tight text-navy md:text-6xl">{content.title}</h1>
-            <p className="mt-4 max-w-xl text-lg text-gray-600">
+            <h1 className="font-heading text-4xl font-semibold tracking-tight text-white md:text-6xl">{content.title}</h1>
+            <p className="mt-4 max-w-xl text-lg text-copy">
               {content.introduction.replaceAll("{location}", () => site.location)}
             </p>
-            <p className="mt-3 max-w-xl text-lg text-gray-600">
+            <p className="mt-3 max-w-xl text-lg text-copy">
               {content.approach}
             </p>
-            {isConfirmed(content.story) && <p className="mt-3 max-w-xl text-lg text-gray-600">{content.story}</p>}
+            {isConfirmed(content.story) && <p className="mt-3 max-w-xl text-lg text-copy">{content.story}</p>}
             {credentials.length > 0 && (
-              <ul aria-label="Credentials" className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-teal">
+              <ul aria-label="Credentials" className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-accent">
                 {credentials.map(credential => <li key={credential}>{credential}</li>)}
               </ul>
             )}
@@ -42,7 +42,7 @@ export default async function AboutPage() {
             </div>
           </div>
           <figure>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-panel">
               <Image
                 src={content.image.src}
                 alt={content.image.alt}
@@ -52,48 +52,48 @@ export default async function AboutPage() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="mt-2 text-sm text-gray-600">{content.caption}</figcaption>
+            <figcaption className="mt-2 text-sm text-copy">{content.caption}</figcaption>
           </figure>
         </Container>
       </section>
-      <section id="our-process" className="scroll-mt-24 bg-surface py-10 md:py-14">
+      <section id="our-process" className="scroll-mt-24 bg-canvas py-10 md:py-14">
         <Container className="grid gap-8 md:grid-cols-2 md:gap-12">
           <div>
-            <h2 className="font-heading text-3xl font-semibold text-navy">{content.processTitle}</h2>
-            <ol className="mt-3 divide-y divide-gray-200">
+            <h2 className="font-heading text-3xl font-semibold text-white">{content.processTitle}</h2>
+            <ol className="mt-3 divide-y divide-line">
               {content.process.map(({ title, description }) => (
                 <li key={title} className="py-3">
-                  <h3 className="font-semibold text-navy">{title}</h3>
-                  <p className="mt-1 text-gray-600">{description}</p>
+                  <h3 className="font-semibold text-white">{title}</h3>
+                  <p className="mt-1 text-copy">{description}</p>
                 </li>
               ))}
             </ol>
           </div>
           <div>
-            <h2 className="font-heading text-3xl font-semibold text-navy">{content.quoteTitle}</h2>
-            <p className="mt-3 text-gray-600">
+            <h2 className="font-heading text-3xl font-semibold text-white">{content.quoteTitle}</h2>
+            <p className="mt-3 text-copy">
               {content.quoteDescription}
               {site.trust.itemizedQuotes && " We break the quote into line items so you can see what is included."}
             </p>
             {content.commitments.length > 0 && (
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-gray-600">
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-copy">
                 {content.commitments.map((description, index) => (
                   <li key={index}>{description}</li>
                 ))}
               </ul>
             )}
-            <p className="mt-4 text-gray-600">
+            <p className="mt-4 text-copy">
               For an example of what goes into the scope, see how we review{" "}
-              <Link href="/services/deck-building" className="font-semibold text-teal underline underline-offset-4">deck repair and replacement</Link>.
+              <Link href="/services/deck-building" className="font-semibold text-accent underline underline-offset-4">deck repair and replacement</Link>.
             </p>
           </div>
         </Container>
       </section>
-      <section className="bg-white py-10">
+      <section className="bg-canvas py-10">
         <Container className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="font-heading text-3xl font-semibold text-navy">{content.areasTitle}</h2>
-            <p className="mt-2 max-w-xl text-gray-600">
+            <h2 className="font-heading text-3xl font-semibold text-white">{content.areasTitle}</h2>
+            <p className="mt-2 max-w-xl text-copy">
               {content.areasDescription.replaceAll("{company}", () => site.name)}
             </p>
           </div>

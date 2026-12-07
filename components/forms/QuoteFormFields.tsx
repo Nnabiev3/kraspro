@@ -9,7 +9,7 @@ type Props = {
   sourcePage: string;
 };
 
-const fieldClass = "mt-1 w-full rounded-lg border border-gray-600 bg-white px-3 py-2 text-navy";
+const fieldClass = "mt-1 w-full rounded-lg border border-control bg-canvas px-3 py-2 text-white placeholder:text-muted";
 const submissionError = "We could not submit your request. Please try again.";
 type FieldErrors = Record<string, string[] | undefined>;
 
@@ -55,7 +55,7 @@ export default function QuoteFormFields({ options, phone, sourcePage }: Props) {
 
   function error(name: string) {
     const message = errors[name]?.[0];
-    return message ? <p id={fieldId(`${name}-error`)} className="mt-1 text-sm font-semibold text-navy">{message}</p> : null;
+    return message ? <p id={fieldId(`${name}-error`)} className="mt-1 text-sm font-semibold text-white">{message}</p> : null;
   }
 
   function attributes(name: string) {

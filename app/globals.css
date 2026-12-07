@@ -3,94 +3,110 @@
 @tailwind utilities;
 
 :root {
-  --brand-navy: 5 22 26; /* #05161A */
-  --brand-deep: #072e33;
-  --brand-teal: 12 112 117; /* #0C7075 */
-  --brand-teal-light: #0f969c;
-  --brand-sky: #6da5c0;
-  --brand-slate: #294d61;
-  --brand-teal-50: color-mix(in srgb, var(--brand-teal-light) 10%, white);
-  --brand-surface: color-mix(in srgb, var(--brand-sky) 8%, white);
-  --white: 255 255 255;
-  --gray-900: rgb(var(--brand-navy));
-  --gray-600: var(--brand-slate);
-  --gray-200: color-mix(in srgb, var(--brand-slate) 17%, white);
-  --focus-color: rgb(var(--brand-teal));
+  --focus-color: #0c7075;
+}
+
+body:has(.public-site),
+.public-site {
+  --site-canvas: 19 28 54;
+  --site-panel: 28 40 70;
+  --site-wash: 38 53 89;
+  --site-action: 85 112 180;
+  --site-action-hover: 72 96 157;
+  --site-accent: 143 166 222;
+  --site-copy: 205 214 233;
+  --site-muted: 170 184 213;
+  --site-line: 54 68 101;
+  --site-control: 117 133 169;
+  --focus-color: rgb(var(--site-accent));
   --site-header-content-height: 4.5rem;
+  color-scheme: dark;
+  background: rgb(var(--site-canvas));
+  color: rgb(var(--site-copy));
+  min-height: 100svh;
+}
+
+.public-site :where(h1, h2, h3) { color: white; }
+
+.site-logo:is([src="/images/brand/logo-icon-transparent.svg"], [src="/images/brand/logo-full-transparent.svg"]) {
+  filter: brightness(0) invert(1);
+}
+
+.public-site .button-primary {
+  background: rgb(var(--site-action));
+  color: white;
+}
+
+.public-site .button-primary:hover:not(:disabled) {
+  background: rgb(var(--site-action-hover));
 }
 
 .hero-surface {
-  background: linear-gradient(120deg, rgb(var(--brand-navy)), var(--brand-deep));
-  color: rgb(var(--white));
+  background: rgb(var(--site-canvas));
+  color: white;
 }
 
 .home-hero {
-  /* The header adds a 1px bottom border outside its content row. */
-  min-height: calc(100vh - var(--site-header-content-height) - 1px);
-  min-height: calc(100svh - var(--site-header-content-height) - 1px);
+  position: relative;
+  isolation: isolate;
 }
 
 .home-hero-title {
-  font-size: clamp(2.625rem, 4.5vw, 4.25rem);
-  letter-spacing: -0.01em;
-  line-height: 1.04;
+  max-width: 20ch;
+  font-size: 2rem;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   text-wrap: balance;
+}
+
+.home-hero-photo {
+  position: relative;
+  aspect-ratio: 1.95;
+  overflow: hidden;
+}
+
+.home-hero-photo img { object-position: center 54%; }
+
+.home-hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(to bottom, rgb(var(--site-canvas)), transparent 23%),
+              linear-gradient(to top, rgb(var(--site-canvas) / .48), transparent 22%);
+}
+
+@media (min-width: 640px) {
+  .home-hero-title { font-size: clamp(2.25rem, 3.8vw, 3rem); }
+}
+
+@media (min-width: 1024px) {
+  .home-hero {
+    display: grid;
+    align-items: center;
+    min-height: clamp(28rem, 62svh, 38rem);
+  }
+  .home-hero-photo {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 max(33%, calc(50% - 15rem));
+    aspect-ratio: auto;
+  }
+  .home-hero-photo::after {
+    background: linear-gradient(to right, rgb(var(--site-canvas)) 0%, rgb(var(--site-canvas) / .94) 7%,
+                  rgb(var(--site-canvas) / .72) 18%, rgb(var(--site-canvas) / .25) 35%, transparent 52%),
+                linear-gradient(to top, rgb(var(--site-canvas) / .32), transparent 28%);
+  }
 }
 
 @media (max-width: 639px) {
   .hero-surface .button-primary,
-  .hero-surface .button-secondary {
-    padding-inline: 1rem;
-  }
-}
-
-.button-primary {
-  background: var(--button-primary-bg, rgb(var(--brand-teal)));
-  color: var(--button-primary-text, rgb(var(--white)));
-}
-
-.button-primary:hover:not(:disabled) {
-  background: var(--button-primary-hover, rgb(var(--brand-navy)));
-}
-
-.hero-surface .button-secondary {
-  border-color: rgb(255 255 255 / 48%);
-  color: rgb(var(--white));
-}
-
-.hero-surface .button-secondary:hover {
-  background: rgb(255 255 255 / 10%);
-}
-
-.dark-surface {
-  --focus-color: var(--brand-sky);
-  --button-primary-bg: var(--brand-teal-light);
-  --button-primary-text: rgb(var(--brand-navy));
-  --button-primary-hover: var(--brand-sky);
-}
-
-.dark-surface .bg-white {
-  --focus-color: rgb(var(--brand-teal));
-  --button-primary-bg: initial;
-  --button-primary-text: initial;
-  --button-primary-hover: initial;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-hero-image {
-    animation: settle-hero-image 850ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
-  }
-
-  @keyframes settle-hero-image {
-    from { transform: scale(1.045); }
-    to { transform: scale(1); }
-  }
+  .hero-surface .button-secondary { padding-inline: 1rem; }
 }
 
 body {
   margin: 0;
-  background: rgb(var(--white));
-  color: var(--gray-900);
+  background: white;
+  color: #05161a;
   @apply font-sans;
   font-weight: 400;
   line-height: 1.6;

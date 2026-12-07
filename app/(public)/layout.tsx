@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
+    <div className="public-site pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
       <LocalBusinessJsonLd />
       <SkipLink />
       <Header />

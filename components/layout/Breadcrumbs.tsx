@@ -17,18 +17,18 @@ export default function Breadcrumbs({ current, parents = [] }: BreadcrumbsProps)
       {current.href && (
         <BreadcrumbJsonLd items={[...ancestors, { label: current.label, href: current.href }]} />
       )}
-      <nav aria-label="Breadcrumb" className="border-b border-gray-200 bg-white py-3">
+      <nav aria-label="Breadcrumb" className="border-b border-line bg-canvas py-3">
         <Container>
           <ol className="flex flex-wrap items-center gap-2 text-sm">
             {ancestors.map(({ label, href }, index) => (
               <li key={href} className="flex items-center gap-2">
                 {index > 0 && <span aria-hidden="true">/</span>}
-                <Link href={href} className="font-semibold text-teal underline underline-offset-4">{label}</Link>
+                <Link href={href} className="font-semibold text-accent underline underline-offset-4">{label}</Link>
               </li>
             ))}
             <li className="flex items-center gap-2">
               <span aria-hidden="true">/</span>
-              <span aria-current="page" className="text-navy">{current.label}</span>
+              <span aria-current="page" className="text-white">{current.label}</span>
             </li>
           </ol>
         </Container>

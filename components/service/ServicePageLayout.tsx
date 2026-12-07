@@ -36,14 +36,14 @@ export default function ServicePageLayout({ service, quoteForm }: { service: Edi
         workHref={hasPhotos ? "#project-photos" : undefined}
       />
       {hasPhotos && <ProjectGallery id="project-photos" key={service.slug} photos={photos} title={`${service.navLabel} Photos`} />}
-      <section aria-label="About this service" className="bg-white py-10 md:py-14">
+      <section aria-label="About this service" className="bg-canvas py-10 md:py-14">
         <Container>
           <SectionHeading title={service.introTitle || `About Our ${service.navLabel} Service`} />
-          <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-gray-600">
+          <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-copy">
             {service.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           </div>
           <SubServiceList items={service.subServices} />
-          <Link href="/service-areas" className="mt-5 inline-block font-semibold text-teal underline underline-offset-4">
+          <Link href="/service-areas" className="mt-5 inline-block font-semibold text-accent underline underline-offset-4">
             See where we work in Maryland
           </Link>
         </Container>
