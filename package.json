@@ -10,12 +10,9 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "check:placeholders": "node scripts/check-placeholders.mjs",
-    "check:geo": "node scripts/uniqueness-audit.cjs --source --strict=kitchen-remodeling,basement-remodeling,bathroom-remodeling",
-		"preview": "npx @opennextjs/cloudflare build && npx @opennextjs/cloudflare preview",
-		"deploy": "npx @opennextjs/cloudflare build && npx @opennextjs/cloudflare deploy"
+    "check:geo": "node scripts/uniqueness-audit.cjs --source --strict=kitchen-remodeling,basement-remodeling,bathroom-remodeling"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "1.15.1",
     "lucide-react": "^0.468.0",
     "mysql2": "3.26.1",
     "next": "14.2.35",
@@ -32,7 +29,6 @@
     "eslint-config-next": "14.2.35",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.7.2",
-    "wrangler": "4.86.0"
+    "typescript": "^5.7.2"
   }
 }

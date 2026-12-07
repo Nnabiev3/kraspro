@@ -26,10 +26,4 @@ const nextConfig = {
   },
 };
 
-module.exports = async phase => {
-  if (phase === "phase-development-server" && process.env.STORAGE_DRIVER?.trim() !== "mysql") {
-    const { initOpenNextCloudflareForDev } = await import("@opennextjs/cloudflare");
-    await initOpenNextCloudflareForDev();
-  }
-  return nextConfig;
-};
+module.exports = nextConfig;

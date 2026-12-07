@@ -46,7 +46,7 @@ export async function save(csrf: string, id: string, revision: number, values?: 
     const saved = await publishDocument(storageId, parsed.value, revision, definition.defaults);
     if (saved) return { values: parsed.value, revision: revision + 1, hasPrevious: true } as const;
     const row = await readDocument(storageId);
-    return (row?.revision ?? 0) === revision && mediaIds(JSON.stringify(parsed.value)) !== "[]"
+    return (row?.revision ?? 0) === revision && mediaIds(JSON.stringify(parsed.value)).length > 0
       ? { error: ru.mediaConflict } as const
       : { error: ru.conflict, conflict: true } as const;
   } catch (error) {

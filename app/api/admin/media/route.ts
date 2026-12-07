@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     const query = new URL(request.url).searchParams;
     const offset = Number(query.get("offset") ?? 0);
     if (!Number.isSafeInteger(offset) || offset < 0) return json({ error: ru.loadError }, 400);
-    return json(await listMedia(offset, query.get("picker") === "1"));
+    return json(await listMedia(offset));
   } catch (error) {
     console.error("Photo list failed", error);
     return json({ error: ru.loadError }, 503);

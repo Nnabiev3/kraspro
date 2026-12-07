@@ -86,26 +86,8 @@ npx @opennextjs/cloudflare preview
 
 ### Локальный запуск
 
-Укажите отдельный пароль длиной от 24 символов в `.dev.vars` как `KRASPRO_ADMIN_PASSWORD`. Запустите миграции и сервер из корня проекта.
+Для запуска сайта из корня проекта выполните `npm run dev`. По умолчанию публичные страницы берут контент из репозитория.
 
-```sh
-npx wrangler d1 migrations apply KRASPRO_CONTENT --local
-npm run dev
-```
+Для работы админки укажите в `.env.local` переменные `STORAGE_DRIVER=mysql`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` и `KRASPRO_ADMIN_PASSWORD` (от 24 символов). Укажите те же переменные в окружении Node.js на GoDaddy. Приложение создаёт таблицы при запуске.
 
-### Публикация на Cloudflare
-
-Проект уже привязан к базе `kraspro-content` через `KRASPRO_CONTENT`. В GitHub Actions переменная `KRASPRO_CONTENT_DATABASE_ID` может указать UUID другой базы. Если для отдельного окружения нужна новая база, создайте её командой `npx wrangler d1 create kraspro-content-preview` и укажите её UUID в конфигурации этого окружения.
-
-Перед первым деплоем создайте хранилище фото `kraspro-media` и проверьте доступность Cloudflare Images. Биндинги `KRASPRO_MEDIA` и `KRASPRO_IMAGES` уже описаны в `wrangler.jsonc`. При ручном деплое выполните следующие команды из корня проекта.
-
-```sh
-npx wrangler r2 bucket create kraspro-media
-npx wrangler d1 migrations list KRASPRO_CONTENT --remote
-npx wrangler d1 migrations apply KRASPRO_CONTENT --remote
-npm run deploy
-```
-
-GitHub Actions применяет миграции автоматически перед публикацией. Если пароль Worker ещё не задан или его нужно сменить, выполните `npx wrangler secret put KRASPRO_ADMIN_PASSWORD`.
-
-Исходные тексты из репозитория заполняют новые записи D1. Правки на опубликованных страницах сохраняются при следующих сборках.
+Исходные тексты из репозитория заполняют новые записи MySQL. Изменения контента и загруженные через админку фотографии хранятся в MySQL.
