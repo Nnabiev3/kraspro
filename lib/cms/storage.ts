@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { updateHomeFinancingFaq } from "@/data/home";
 import { usesMysql } from "../storage/storageDriver";
 
 type Row = { content: string; previous_content: string | null; revision: number };
@@ -20,6 +21,9 @@ export function documentContent<T extends object>(row: Pick<Row, "content"> | nu
   const content = { ...defaults };
   for (const key of Object.keys(defaults) as (keyof T)[]) {
     if (Object.hasOwn(saved, key)) content[key] = saved[key] as T[keyof T];
+  }
+  if ("homeFinancing" in defaults && "faqs" in content && Array.isArray(content.faqs)) {
+    return { ...content, faqs: updateHomeFinancingFaq(content.faqs) };
   }
   return content;
 }

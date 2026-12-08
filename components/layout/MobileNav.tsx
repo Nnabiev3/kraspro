@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/data/site";
 import type { Service } from "@/data/services";
 import ServiceAreasDropdown from "./ServiceAreasDropdown";
+import QuoteLink from "./QuoteLink";
 /** Full-screen mobile navigation with focus management. */
 export default function MobileNav({ navigation, quote, services }: { navigation: NavItem[]; quote: NavItem; services: Pick<Service, "slug" | "navLabel">[] }) {
  const [open,setOpen] = useState(false); const trigger = useRef<HTMLButtonElement>(null); const panel = useRef<HTMLDivElement>(null);
@@ -19,8 +20,8 @@ export default function MobileNav({ navigation, quote, services }: { navigation:
        <div ref={panel} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation" className="fixed inset-0 z-50 overflow-y-auto bg-canvas p-6 text-ink" onKeyDown={event => {
          if (event.key === "Escape" && !event.defaultPrevented) close();
          if (event.key !== "Tab") return;
-         const items = panel.current?.querySelectorAll<HTMLElement>("a[href],button:not([disabled])");
-         if (!items?.length) return;
+         const items = Array.from(panel.current?.querySelectorAll<HTMLElement>("a[href],button:not([disabled]),summary") ?? []).filter(item => item.getClientRects().length > 0);
+         if (!items.length) return;
          const first = items[0];
          const last = items[items.length - 1];
          if (event.shiftKey && document.activeElement === first) {
@@ -40,12 +41,13 @@ export default function MobileNav({ navigation, quote, services }: { navigation:
            ) : (
              <Link key={index} href={item.href} onClick={close} className="flex min-h-11 items-center text-xl font-semibold">{item.label}</Link>
            ))}
-           {navigation.some(item => item.href === "/services") && <div className="mt-4 border-t border-line pt-3">
+           {quote.label && <QuoteLink href={quote.href} onClick={close} className="button-primary mt-5 flex min-h-12 items-center justify-center rounded-full px-6 py-3 text-center font-semibold transition-colors">{quote.label}</QuoteLink>}
+           {navigation.some(item => item.href === "/services") && services.length > 0 && <details className="group mt-5 border-t border-line pt-2">
+             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-semibold marker:content-none [&::-webkit-details-marker]:hidden">Browse Individual Services <ChevronDown aria-hidden="true" className="size-5 text-accent group-open:rotate-180" /></summary>
              {services.map(service => (
                <Link className="flex min-h-11 items-center" key={service.slug} href={`/services/${service.slug}`} onClick={close}>{service.navLabel}</Link>
              ))}
-           </div>}
-           {quote.label && <Link href={quote.href} onClick={close} className="button-primary mt-4 rounded-full px-6 py-3 text-center font-semibold transition-colors"> {quote.label}</Link>}
+           </details>}
          </nav>
        </div>
      )}

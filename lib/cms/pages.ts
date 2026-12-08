@@ -1,4 +1,4 @@
-import { homeFaqs, homeFeaturedServices, homeHero, homeProcess, valueProps } from "@/data/home";
+import { homeFaqs, homeFeaturedServices, homeFinancing, homeHero, homeProcess, valueProps } from "@/data/home";
 import { locationPath, type Location } from "@/data/locations";
 import { cityHubs, findCityHub, type CityHub } from "@/data/geo";
 import { deckCover, projects, servicePhotos, type Photo } from "@/data/projects";
@@ -17,6 +17,61 @@ const cta = (title: string, description: string) => ({ title, description });
 export const homeDefaults = {
   ...metadata(`Home Remodeling in Reisterstown, MD | ${site.name}`, "KrasPro is a home remodeling and restoration contractor in Reisterstown, Baltimore County. Explore decks, window and door renewal, exterior painting and more."),
   hero: { ...homeHero, image: image(homeHero.image) },
+  homeCredentials: {
+    since: "In business since 2008",
+    insurance: "$1,000,000 liability insurance",
+    financingLabel: "0% financing",
+  },
+  badgesTitle: "Credentials and Coverage",
+  homeBadges: [
+    { src: "/images/sertificates/epa.avif", alt: "EPA Lead-Safe Certified" },
+    { src: "/images/sertificates/fully-insured.avif", alt: "Fully Insured for Your Protection" },
+  ],
+  homeStandard: {
+    title: "The KrasPro Standard",
+    cards: valueProps.map(({ title, description }) => ({ title, description })),
+  },
+  homeConcerns: {
+    title: "Hiring a Contractor Shouldn't Feel Like a Gamble",
+    cards: [
+      { title: "A one-number quote", description: "A single total leaves you guessing about the work and materials it covers." },
+      { title: "Nobody inspected the work area", description: "Details like soft trim or loose deck boards are easy to miss without a closer look." },
+      { title: "Pressure to decide today", description: "You should have time to read the scope and ask questions before committing." },
+      { title: "A mess left behind", description: "It helps to agree upfront on how the crew will protect your home and clean up." },
+    ],
+  },
+  homeFinancing,
+  homeAreas: {
+    title: "Where We Work",
+    description: "Based in {location}. Ask us about your project and location.",
+    mapTitle: "Map of Maryland Service Areas",
+  },
+  homeWeather: {
+    title: "What Maryland Weather Does to Your Home’s Exterior",
+    weatherCards: [
+      {
+        title: "Freeze-thaw cycles",
+        description: "Water can freeze in small cracks and widen them as it expands. On decks, repeated wetting and drying can also split boards and wear the finish.",
+        link: { label: "Deck Building", href: "/services/deck-building" },
+      },
+      {
+        title: "Summer humidity",
+        description: "Wood trim and siding can swell as they take on moisture. Paint may peel or blister when moisture stays behind the finish.",
+        link: { label: "Exterior Painting & Carpentry", href: "/services/exterior-painting-carpentry" },
+      },
+      {
+        title: "Wind-driven rain",
+        description: "Storms can push rain through gaps around windows and where siding meets trim. Check for fresh water stains and peeling paint near window openings.",
+        link: { label: "Window & Door Renewal", href: "/services/window-door-renewal" },
+      },
+    ],
+  },
+  homeContact: {
+    title: "Get in Touch",
+    callLabel: "Call us",
+    formLabel: "Send project details",
+    emailLabel: "Email us",
+  },
   galleryTitle: "Exterior Projects",
   gallery: projects.map(({ title, src, alt }) => ({ title, src, alt })),
   featured: homeFeaturedServices.map(({ slug, description }) => ({ slug, description })),

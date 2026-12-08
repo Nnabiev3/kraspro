@@ -57,6 +57,7 @@ function fieldSchema(key: string, value: FieldValue, parent?: string): z.ZodType
   if (typeof value === "number") return z.number().int().min(1).max(5);
   if (typeof value === "boolean") return z.boolean();
   const optional = optionalFields.has(key) || key === "src" && parent === "shareImage" || (key === "description" && parent === undefined) ||
+    (key === "service" && parent === "reviews") ||
     (key === "label" && optionalLinkGroups.has(parent ?? ""));
   const text = z.string().trim().min(optional ? 0 : 1, ru.validation.required).max(8000, ru.validation.limit);
   const validate = (check: (value: string) => boolean, message: string) =>

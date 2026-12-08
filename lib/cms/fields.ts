@@ -27,7 +27,9 @@ export function itemTemplate(key: string): FieldValue {
     case "featured": return { slug: "", description: "" };
     case "faqs": return { question: "", answer: "" };
     case "hubFaqs": return { question: "", answer: "", reviewId: "" };
-    case "process": case "examples": case "benefits": case "subServices": return { title: "", description: "" };
+    case "process": case "examples": case "benefits": case "subServices": case "cards": return { title: "", description: "" };
+    case "homeBadges": return { src: "", alt: "" };
+    case "weatherCards": return { title: "", description: "", link: { label: "", href: "/" } };
     case "localNotes": return { title: "", description: "", sourceUrl: "" };
     case "neighborhoods": return { name: "", oneLineNote: "", sourceUrl: "" };
     case "hubIssues": return { title: "", text: "", reviewId: "" };

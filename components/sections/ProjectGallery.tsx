@@ -25,7 +25,7 @@ export default function ProjectGallery({ photos = projects, title = "Exterior Pr
   if (!activeProject) return null;
   const columns = publishedProjects.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
   const grid = home
-    ? "grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 lg:grid-cols-4"
+    ? "grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 lg:grid-cols-3"
     : `gap-5 sm:grid-cols-2 ${publishedProjects.length === 2 ? "max-w-3xl" : columns}`;
 
   function movePhoto(direction: number) {
@@ -33,7 +33,7 @@ export default function ProjectGallery({ photos = projects, title = "Exterior Pr
   }
 
   return (
-    <section id={id} aria-label={title} className="scroll-mt-24 bg-canvas py-10 md:py-16">
+    <section id={id} aria-label={title} className={`scroll-mt-24 py-10 md:py-16 ${home ? "bg-tint" : "bg-canvas"}`}>
       <Container>
         <SectionHeading title={title} />
         <ul className={`grid ${grid}`}>

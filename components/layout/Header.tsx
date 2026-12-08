@@ -5,6 +5,7 @@ import { readGeneral, readHeader, readServices } from "@/lib/cms/public";
 import Container from "@/components/ui/Container";
 import HeaderFrame from "./HeaderFrame";
 import MobileNav from "./MobileNav";
+import QuoteLink from "./QuoteLink";
 import ServicesDropdown from "./ServicesDropdown";
 import ServiceAreasDropdown from "./ServiceAreasDropdown";
 import { publicCityHubHref } from "@/data/geo";
@@ -36,9 +37,9 @@ export default async function Header() {
             {phone && <a href={`tel:${phone}`} className="whitespace-nowrap font-semibold hover:underline">{phone}</a>}
             {license && <span className="site-header-license whitespace-nowrap text-xs text-copy">MHIC #{general.licenseNumber}</span>}
           </div>}
-          {quote.label && <Link href={quote.href} className="button-primary inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-5 font-semibold transition-colors">
+          {quote.label && <QuoteLink href={quote.href} className="button-primary inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-5 font-semibold transition-colors">
             {quote.label} <ArrowUpRight aria-hidden="true" className="size-4" />
-          </Link>}
+          </QuoteLink>}
         </div>
         <MobileNav navigation={navigation} quote={quote} services={services} />
       </Container>

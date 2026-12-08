@@ -31,19 +31,24 @@ export default async function Hero({ eyebrow, title, description, image, imageSi
           <Image src={image.src} alt={image.alt} fill priority unoptimized sizes="100vw" className="object-cover" />
         </div>
         <Container className="flex flex-1 flex-col">
-          <div className="flex flex-1 items-start py-6 md:items-center md:py-8">
+          <div className="flex flex-1 items-start pb-16 pt-6 md:items-center md:py-8">
             <div className="w-full max-w-[31rem] md:max-w-[50%]">
               <p className="mb-4 flex items-center gap-2 text-sm font-medium text-copy">
                 <MapPin aria-hidden="true" className="size-4 shrink-0" />
                 {eyebrow}
               </p>
               <h1 id="hero-title" className="home-hero-title font-heading font-bold text-white">{title}</h1>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-copy sm:mt-5 sm:text-lg">{description}</p>
-              <div className="mt-5 flex flex-wrap gap-2.5 text-sm sm:mt-7 sm:gap-3 sm:text-base">
+              <p className="mt-4 max-w-md text-base leading-relaxed text-copy sm:mt-5 sm:text-lg">{description}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-sm sm:mt-7 sm:gap-3 sm:text-base">
                 <Button href={quoteHref}>Schedule a Visit <ArrowUpRight aria-hidden="true" className="size-4" /></Button>
-                <Button href={workHref ?? "#services"} variant="secondary">
+                <a href={workHref ?? "#services"} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-white underline underline-offset-4 md:hidden">
                   {workHref ? "See Our Work" : "Explore Services"} <ArrowDown aria-hidden="true" className="size-4" />
-                </Button>
+                </a>
+                <span className="hidden md:contents">
+                  <Button href={workHref ?? "#services"} variant="secondary">
+                  {workHref ? "See Our Work" : "Explore Services"} <ArrowDown aria-hidden="true" className="size-4" />
+                  </Button>
+                </span>
               </div>
             </div>
           </div>

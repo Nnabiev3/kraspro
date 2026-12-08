@@ -148,6 +148,42 @@
   .home-hero { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
 }
 
+@media (max-width: 767px) {
+  .public-site:has(.home-hero) {
+    --site-action: 62 87 153;
+  }
+
+  .home-hero {
+    min-height: auto;
+    padding-bottom: 1.5rem;
+  }
+
+  .home-hero-photo::after {
+    background: linear-gradient(180deg, rgb(var(--site-navy) / .98) 0%, rgb(var(--site-navy) / .91) 46%, rgb(var(--site-navy) / .40) 82%, rgb(var(--site-navy) / .48) 100%);
+  }
+
+  .home-hero .credential-bar {
+    margin-top: 0;
+  }
+
+  .public-site:has(.home-hero) > .site-header[data-at-top] ~ .site-mobile-actions,
+  .public-site:has(.home-quote-section form:focus-within) > .site-mobile-actions {
+    visibility: hidden;
+  }
+
+  .home-quote-card :is(input:not([type=hidden]), select) {
+    min-block-size: 2.75rem;
+  }
+
+  .home-quote-card button[type=submit] {
+    width: 100%;
+  }
+
+  .home-quote-section :is(input, select, textarea):not([aria-hidden]) {
+    scroll-margin-block: 6rem;
+  }
+}
+
 @media (max-width: 639px) {
   .home-hero .button-primary,
   .home-hero .button-secondary { padding-inline: .75rem; }

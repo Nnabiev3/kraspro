@@ -10,12 +10,33 @@ export const homeFeaturedServices = [
   return service ? [{ ...service, description }] : [];
 });
 
+export const homeFinancing = {
+  title: "0% Financing Available",
+  steps: ["Ask us about financing", "Apply with the lender", "Schedule the work"],
+  disclosure: "Subject to credit approval. Terms apply.",
+  linkLabel: "Explore Financing",
+};
+
+const financingQuestion = "Do you offer financing?";
+const priorFinancingAnswer = "Contact us to discuss financing availability. Financing is subject to credit approval.";
+const financingAnswer = `Yes, 0% financing is available. Ask us about financing, apply with the lender, and schedule the work. ${homeFinancing.disclosure}`;
+
+/** Refreshes the previous default while preserving edits made by the owner. */
+export function updateHomeFinancingFaq<T>(faqs: T[]): T[] {
+  return faqs.map(faq =>
+    faq && typeof faq === "object" && "question" in faq && "answer" in faq &&
+    faq.question === financingQuestion && faq.answer === priorFinancingAnswer
+      ? { ...faq, answer: financingAnswer }
+      : faq,
+  );
+}
+
 export const homeFaqs = [
  {question:"Are you licensed and insured in Maryland?",answer:[site.trust.licensed && "We are licensed in Maryland.",site.trust.insured && "We are insured."].filter(Boolean).join(" ") || "Contact us to discuss our credentials."},
  {question:"Do your salespeople work on commission?",answer:site.trust.noCommissionSales ? "Our salespeople do not work on commission." : "Contact us to ask about our sales process."},
  {question:"How does your quote process work?",answer:["Tell us about your project.",site.trust.photoEvidence && "We document the condition with photos.",site.trust.itemizedQuotes && "You receive an itemized written quote."].filter(Boolean).join(" ")},
  {question:"Which areas do you serve?",answer:`We serve ${site.serviceAreas.length} communities in Maryland. See the Service Areas page for the full list, or contact us to confirm your address.`},
- {question:"Do you offer financing?",answer:"Contact us to discuss financing availability. Financing is subject to credit approval."},
+ {question:financingQuestion,answer:financingAnswer},
  {question:"How soon can you start my project?",answer:"Timing depends on the project, scheduling and any required approvals. Contact us to discuss availability."}
 ];
 export const homeHero = {

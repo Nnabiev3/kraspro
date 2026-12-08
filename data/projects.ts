@@ -8,16 +8,27 @@ export const deckCover: Project = {
   tone: "daylight",
 };
 
+const deckOverview: Project = {
+  title: "Deck viewed from the yard",
+  src: "/images/projects/kraspro/deck-overview.jpg",
+  alt: "Two outdoor levels with black railings and a blue umbrella, seen from the yard",
+  position: "50% 52%",
+  tone: "daylight",
+};
+
+const bayWindowInstallation: Project = {
+  title: "Bay window installation in progress",
+  src: "/images/projects/kraspro/bay-window-installation.jpg",
+  alt: "White bay window with ladders on either side against beige siding",
+  portrait: true,
+  position: "50% 47%",
+  tone: "daylight",
+};
+
 export const servicePhotos: Partial<Record<string, readonly Project[]>> = {
   "deck-building": [
     deckCover,
-    {
-      title: "Deck viewed from the yard",
-      src: "/images/projects/kraspro/deck-overview.jpg",
-      alt: "Two outdoor levels with black railings and a blue umbrella, seen from the yard",
-      position: "50% 52%",
-      tone: "daylight",
-    },
+    deckOverview,
     {
       title: "Decking installation in progress",
       src: "/images/projects/kraspro/deck-installation.jpg",
@@ -33,14 +44,7 @@ export const servicePhotos: Partial<Record<string, readonly Project[]>> = {
       portrait: true,
       tone: "daylight",
     },
-    {
-      title: "Bay window installation in progress",
-      src: "/images/projects/kraspro/bay-window-installation.jpg",
-      alt: "White bay window with ladders on either side against beige siding",
-      portrait: true,
-      position: "50% 47%",
-      tone: "daylight",
-    },
+    bayWindowInstallation,
   ],
   "bathroom-remodeling": [
     {
@@ -82,4 +86,6 @@ export const projects: Project[] = [
     alt: "Wooden double entry doors with arched detailing",
     isPlaceholder: false,
   },
+  deckOverview,
+  bayWindowInstallation,
 ];

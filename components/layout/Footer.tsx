@@ -3,14 +3,15 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { isConfirmed } from "@/data/site";
 import { publicCityHubHref } from "@/data/geo";
-import { readFooter, readSite } from "@/lib/cms/public";
+import { readFooter, readHome, readSite } from "@/lib/cms/public";
 import Container from "@/components/ui/Container";
+import QuoteLink from "./QuoteLink";
 
 const footerLink = "inline-flex min-h-9 items-center rounded underline-offset-4 hover:text-ink hover:underline";
 const actionLink = `${footerLink} gap-1.5 font-semibold text-accent`;
 
 export default async function Footer() {
-  const [site, footer] = await Promise.all([readSite(), readFooter()]);
+  const [site, footer, home] = await Promise.all([readSite(), readFooter(), readHome()]);
   return (
     <footer className="contrast-block bg-navy py-10 md:py-16">
       <Container>
@@ -31,12 +32,19 @@ export default async function Footer() {
                 {isConfirmed(site.phone) && (
                   <a className={actionLink} href={`tel:${site.phone}`}>Call {site.phone}<ArrowRight aria-hidden="true" className="size-4" /></a>
                 )}
-                {footer.quote.label && <Link className={actionLink} href={publicCityHubHref(footer.quote.href)}>{footer.quote.label}<ArrowRight aria-hidden="true" className="size-4" /></Link>}
+                {footer.quote.label && <QuoteLink className={actionLink} href={publicCityHubHref(footer.quote.href)}>{footer.quote.label}<ArrowRight aria-hidden="true" className="size-4" /></QuoteLink>}
               </div>
               {isConfirmed(site.email) && <a className={`${footerLink} break-all text-copy`} href={`mailto:${site.email}`}>{site.email}</a>}
               {isConfirmed(site.streetAddress) && <p className="text-sm text-copy">{site.streetAddress}</p>}
               {isConfirmed(site.hours) && <p className="text-sm text-copy">{site.hours}</p>}
             </address>}
+            {home.homeBadges.length > 0 && <ul aria-label={home.badgesTitle} className="mt-4 grid max-w-72 grid-cols-2 gap-3">
+              {home.homeBadges.map(({ src, alt }, index) => (
+                <li key={`${src}-${index}`} className="relative h-[72px]">
+                  <Image src={src} alt={alt} fill unoptimized className="object-contain" />
+                </li>
+              ))}
+            </ul>}
             {site.sameAs.length > 0 && <ul className="mt-3 flex flex-wrap gap-x-4">
               {site.sameAs.map((href, index) => <li key={index}><a href={href} className={footerLink}>{new URL(href).hostname.replace(/^www\./, "")}</a></li>)}
             </ul>}

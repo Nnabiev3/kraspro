@@ -20,6 +20,7 @@ export const generalDefaults = {
   hours: optional(site.hours),
   responseTime: optional(site.responseTime),
   licenseNumber: optional(site.licenseNumber),
+  insuranceAmountConfirmed: false,
   googleRating: "5.0",
   googleProfileUrl: "https://www.google.com/maps/place/?q=place_id:ChIJu4UHzk0PyIkRGC68_v7UHoA",
   epaCertification: optional(site.epaCertification),

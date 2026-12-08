@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 import { services, type Service } from "@/data/services";
 import { servicePhotos, projects, type Project } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
-import { pageDocumentId, serviceDefaults } from "./pages";
+import { homeDefaults, pageDocumentId, serviceDefaults } from "./pages";
 import { footerDefaults, generalDefaults, headerDefaults, publicQuoteLabel } from "./settings";
 import { loadContent } from "./storage";
 
@@ -30,6 +30,8 @@ export async function readSite() {
 export function readPage<T extends object>(path: string, defaults: T) {
   return loadContent(pageDocumentId(path), defaults);
 }
+
+export const readHome = cache(() => readPage("/", homeDefaults));
 
 export async function editedMetadata(path: string, defaults: { metaTitle: string; metaDescription: string }) {
   const [content, general] = await Promise.all([readPage(path, defaults), readGeneral()]);

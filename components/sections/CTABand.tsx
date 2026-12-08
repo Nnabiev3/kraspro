@@ -5,7 +5,7 @@ import { readGeneral } from "@/lib/cms/public";
 import { isConfirmed } from "@/data/site";
 
 /** Prompts the visitor to get a quote and can also host an inline form. */
-export default async function CTABand({ title, description, children, home = false }: { title: string; description: string; children?: ReactNode; home?: boolean }) {
+export default async function CTABand({ title, description, children }: { title: string; description: string; children?: ReactNode }) {
   const { phone, email } = await readGeneral();
   const content = (
     <>
@@ -28,21 +28,9 @@ export default async function CTABand({ title, description, children, home = fal
       )}
     </>
   );
-  const grid = "grid gap-8 md:grid-cols-2";
-
-  if (home) {
-    return (
-      <div className="bg-canvas pb-10 md:pb-16">
-        <section aria-labelledby="quote-title" className="contrast-block bg-navy py-10 md:py-16">
-          <Container className={`${grid} items-center`}>{content}</Container>
-        </section>
-      </div>
-    );
-  }
-
   return (
     <Container className="pb-10 md:pb-16">
-      <section aria-labelledby="quote-title" className={`contrast-block ${grid} items-start rounded-3xl bg-navy px-6 py-10 md:px-12 md:py-16`}>
+      <section aria-labelledby="quote-title" className="contrast-block grid items-start gap-8 rounded-3xl bg-navy px-6 py-10 md:grid-cols-2 md:px-12 md:py-16">
         {content}
       </section>
     </Container>
