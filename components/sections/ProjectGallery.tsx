@@ -11,10 +11,11 @@ type ProjectGalleryProps = {
   photos?: readonly Project[];
   title?: string;
   id?: string;
+  home?: boolean;
 };
 
 /** Shows published projects and opens a larger view of each photo. */
-export default function ProjectGallery({ photos = projects, title = "Exterior Projects", id }: ProjectGalleryProps) {
+export default function ProjectGallery({ photos = projects, title = "Exterior Projects", id, home = false }: ProjectGalleryProps) {
   const publishedProjects = photos.filter(project => !project.isPlaceholder);
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogTitleId = useId();
@@ -23,6 +24,9 @@ export default function ProjectGallery({ photos = projects, title = "Exterior Pr
 
   if (!activeProject) return null;
   const columns = publishedProjects.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  const grid = home
+    ? "grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 lg:grid-cols-4"
+    : `gap-5 sm:grid-cols-2 ${publishedProjects.length === 2 ? "max-w-3xl" : columns}`;
 
   function movePhoto(direction: number) {
     setActiveIndex(index => (index + direction + publishedProjects.length) % publishedProjects.length);
@@ -32,7 +36,7 @@ export default function ProjectGallery({ photos = projects, title = "Exterior Pr
     <section id={id} aria-label={title} className="scroll-mt-24 bg-canvas py-10 md:py-16">
       <Container>
         <SectionHeading title={title} />
-        <ul className={`grid gap-5 sm:grid-cols-2 ${publishedProjects.length === 2 ? "max-w-3xl" : columns}`}>
+        <ul className={`grid ${grid}`}>
           {publishedProjects.map((project, index) => (
             <li key={project.title}>
               <button
@@ -45,7 +49,7 @@ export default function ProjectGallery({ photos = projects, title = "Exterior Pr
                   dialog.current?.showModal();
                 }}
               >
-                <span className={`relative block overflow-hidden rounded-2xl bg-panel ${project.portrait ? "aspect-[4/5]" : "aspect-[5/4]"}`}>
+                <span className={`relative block overflow-hidden rounded-2xl bg-panel ${home ? "aspect-[4/3]" : project.portrait ? "aspect-[4/5]" : "aspect-[5/4]"}`}>
                   <Image
                     src={project.src}
                     alt={project.alt}
@@ -59,7 +63,7 @@ export default function ProjectGallery({ photos = projects, title = "Exterior Pr
                     <Maximize2 aria-hidden="true" className="size-4" />
                   </span>
                 </span>
-                <span className="mt-3 block text-xl font-semibold text-ink">{project.title}</span>
+                <span className={`mt-3 block font-semibold text-ink ${home ? "text-base leading-snug sm:text-lg" : "text-xl"}`}>{project.title}</span>
               </button>
             </li>
           ))}

@@ -24,7 +24,7 @@ export default async function Footer() {
               {footer.description.replaceAll("{location}", () => site.location)}
             </p>
             {isConfirmed(site.licenseNumber) && (
-              <p className="mt-2 text-sm text-copy">Licensed &amp; insured in Maryland · MHIC #{site.licenseNumber}</p>
+              <p className="footer-credentials mt-2 text-sm text-copy">Licensed &amp; insured in Maryland · MHIC #{site.licenseNumber}</p>
             )}
             {footer.showContacts && <address className="mt-3 not-italic">
               <div className="flex flex-wrap items-center gap-x-5">

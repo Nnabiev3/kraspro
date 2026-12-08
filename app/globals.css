@@ -182,6 +182,10 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
+.public-site:has(.home-hero) .footer-credentials {
+  display: none;
+}
+
 .project-photo[data-tone="daylight"] {
   filter: brightness(1.07) contrast(0.96) saturate(0.95);
 }

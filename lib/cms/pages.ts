@@ -20,6 +20,10 @@ export const homeDefaults = {
   galleryTitle: "Exterior Projects",
   gallery: projects.map(({ title, src, alt }) => ({ title, src, alt })),
   featured: homeFeaturedServices.map(({ slug, description }) => ({ slug, description })),
+  windowCardImage: {
+    src: "/images/services/window-card.webp",
+    alt: "White-framed windows and a dark front door on a house with gray siding.",
+  },
   processTitle: "How Your Project Works",
   process: homeProcess,
   faqTitle: "Frequently Asked Questions",

@@ -65,6 +65,7 @@ export const fieldLabels: Record<string, string> = {
   metaTitle: "SEO-заголовок", metaDescription: "SEO-описание", title: "Заголовок", introduction: "Вступительный текст",
   hero: "Первый экран", eyebrow: "Подпись над заголовком", description: "Описание", image: "Изображение", heroImage: "Фото первого экрана",
   src: "Адрес изображения", alt: "Описание изображения", label: "Название ссылки", href: "Адрес ссылки", featured: "Выбранные услуги",
+  windowCardImage: "Фото карточки Window & Door на главной",
   slug: "Услуга", galleryTitle: "Заголовок галереи", gallery: "Фотографии", processTitle: "Заголовок раздела этапов", process: "Этапы работы",
   faqTitle: "Заголовок вопросов", faqs: "Вопросы и ответы", question: "Вопрос", answer: "Ответ", cta: "Заключительный блок с заявкой",
   approach: "Как мы работаем", story: "История компании", caption: "Подпись к фото", quoteTitle: "Заголовок раздела о смете",

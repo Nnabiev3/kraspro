@@ -19,18 +19,25 @@ export default async function HomePage() {
   ]);
   const featured = content.featured.flatMap(item => {
     const service = catalog.find(entry => entry.slug === item.slug);
-    return service ? [{ ...service, description: item.description }] : [];
+    if (!service) return [];
+    return [{
+      slug: service.slug,
+      navLabel: service.navLabel,
+      description: item.description,
+      image: service.slug === "window-door-renewal" ? content.windowCardImage : service.heroImage,
+    }];
   });
   return <>
     <FaqJsonLd faqs={content.faqs} />
     <Hero {...content.hero} home workHref={content.gallery.length ? "#project-photos" : undefined} />
     <FeaturedServices services={featured} />
-    <ProjectGallery id="project-photos" title={content.galleryTitle} photos={preservePhotoDetails(content.gallery)} />
-    <ProcessSteps title={content.processTitle} steps={content.process} />
-    <TrustBar reviews={reviews.reviews} />
+    <ProjectGallery id="project-photos" title={content.galleryTitle} photos={preservePhotoDetails(content.gallery)} home />
+    <ProcessSteps title={content.processTitle} steps={content.process} home>
+      <TrustBar reviews={reviews.reviews} />
+    </ProcessSteps>
     <ServiceAreas />
     <ReviewsStrip reviews={reviews.reviews} />
-    <FAQAccordion title={content.faqTitle} faqs={content.faqs} />
-    <CTABand {...content.cta} />
+    <FAQAccordion title={content.faqTitle} faqs={content.faqs} home />
+    <CTABand {...content.cta} home />
   </>;
 }
