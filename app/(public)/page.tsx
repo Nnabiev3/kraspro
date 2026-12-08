@@ -10,7 +10,6 @@ import ServiceAreas from "@/components/sections/ServiceAreas";
 import TrustBar from "@/components/sections/TrustBar";
 import { homeDefaults, reviewsDefaults } from "@/lib/cms/pages";
 import { editedMetadata, preservePhotoDetails, readPage, readServices } from "@/lib/cms/public";
-import { deckCover } from "@/data/projects";
 
 export const generateMetadata = () => editedMetadata("/", homeDefaults);
 
@@ -24,7 +23,7 @@ export default async function HomePage() {
   });
   return <>
     <FaqJsonLd faqs={content.faqs} />
-    <Hero {...content.hero} image={{ ...deckCover, ...content.hero.image }} home workHref={content.gallery.length ? "#project-photos" : undefined} />
+    <Hero {...content.hero} home workHref={content.gallery.length ? "#project-photos" : undefined} />
     <FeaturedServices services={featured} />
     <ProjectGallery id="project-photos" title={content.galleryTitle} photos={preservePhotoDetails(content.gallery)} />
     <ProcessSteps title={content.processTitle} steps={content.process} />

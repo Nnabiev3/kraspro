@@ -36,7 +36,7 @@ export default function ServicePageLayout({ service, quoteForm }: { service: Edi
         workHref={hasPhotos ? "#project-photos" : undefined}
       />
       {hasPhotos && <ProjectGallery id="project-photos" key={service.slug} photos={photos} title={`${service.navLabel} Photos`} />}
-      <section aria-label="About this service" className="bg-canvas py-10 md:py-14">
+      <section aria-label="About this service" className="bg-canvas py-10 md:py-16">
         <Container>
           <SectionHeading title={service.introTitle || `About Our ${service.navLabel} Service`} />
           <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-copy">

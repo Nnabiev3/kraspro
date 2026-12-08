@@ -8,8 +8,8 @@ import { isConfirmed } from "@/data/site";
 export default async function CTABand({ title, description, children }: { title: string; description: string; children?: ReactNode }) {
   const { phone, email } = await readGeneral();
   return (
-    <section aria-labelledby="quote-title" className="bg-canvas py-14 text-white md:py-24">
-      <Container className="grid items-start gap-8 md:grid-cols-2">
+    <Container className="pb-10 md:pb-16">
+      <section aria-labelledby="quote-title" className="contrast-block grid items-start gap-8 rounded-3xl bg-navy px-6 py-10 md:grid-cols-2 md:px-12 md:py-16">
         <div>
           <h2 id="quote-title" className="font-heading text-3xl font-semibold leading-tight md:text-4xl">{title}</h2>
           <p className="mt-4 max-w-lg text-lg">{description}</p>
@@ -21,13 +21,13 @@ export default async function CTABand({ title, description, children }: { title:
           )}
         </div>
         {children ? (
-          <div className="rounded-2xl border border-line bg-panel p-6 text-copy">{children}</div>
+          <div className="light-surface rounded-2xl border border-line bg-panel p-6 text-copy">{children}</div>
         ) : (
           <div className="md:justify-self-end">
             <Button href="/contact">Schedule a Visit</Button>
           </div>
         )}
-      </Container>
-    </section>
+      </section>
+    </Container>
   );
 }

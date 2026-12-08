@@ -7,13 +7,13 @@ import type { Faq } from "@/data/services";
 export default function FAQAccordion({ title, faqs }: { title: string; faqs: readonly Faq[] }) {
   if (!faqs.length) return null;
   return (
-    <section aria-label={title} className="bg-canvas py-14 md:py-24">
+    <section aria-label={title} className="bg-canvas py-10 md:py-16">
       <Container>
         <SectionHeading title={title} />
         <div className="max-w-3xl divide-y divide-line border-y border-line">
           {faqs.map(faq => (
             <details key={faq.question} className="group open:bg-panel">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-lg font-semibold text-white transition-colors hover:bg-wash [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-lg font-semibold text-ink transition-colors hover:bg-wash [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-accent group-open:rotate-180 motion-safe:transition-transform" />
               </summary>

@@ -1,5 +1,4 @@
 import { ArrowUpRight, BadgeCheck, FileText, ShieldCheck, Star } from "lucide-react";
-import Container from "@/components/ui/Container";
 import { isConfirmed, type TrustFlags, type TrustText } from "@/data/site";
 import { isGoogleRating, safeWebUrl } from "@/lib/cms/fields";
 
@@ -18,40 +17,38 @@ function confirmedCredentials({ licenseNumber, googleRating, googleProfileUrl }:
   return { rating, license };
 }
 
-type CardsProps = BusinessCredentialsProps & { trust: TrustFlags; trustText: TrustText };
+type BarProps = BusinessCredentialsProps & { trust: TrustFlags; trustText: TrustText };
 
-const cardStyle = "flex h-full flex-col items-start justify-between gap-2.5 rounded-xl border border-line bg-panel px-4 py-3.5 text-sm font-semibold leading-tight text-white sm:px-5 sm:py-4 sm:text-lg";
+const itemStyle = "flex h-full min-h-12 items-center justify-start gap-2.5 px-3 py-2.5 text-xs font-semibold leading-tight sm:px-5 sm:text-sm md:min-h-16 md:justify-center md:text-base";
 
-export function CredentialCards(props: CardsProps) {
+export function CredentialBar(props: BarProps) {
   const { rating, license } = confirmedCredentials(props);
   const { trust, trustText, googleProfileUrl } = props;
-  const cards = [
+  const items = [
     { key: "license", label: trust.licensed && license && `MHIC #${license}`, Icon: BadgeCheck },
     { key: "rating", label: rating && `${rating} on Google`, Icon: Star, href: googleProfileUrl },
     { key: "insurance", label: trust.insured && trustText.insured, Icon: ShieldCheck },
     { key: "quotes", label: trust.itemizedQuotes && trustText.itemizedQuotes, Icon: FileText },
-  ].filter(card => card.label);
-  if (!cards.length) return null;
+  ].filter(item => item.label);
+  if (!items.length) return null;
 
   return (
-    <Container className="pt-4 sm:pt-6">
-      <ul aria-label="KrasPro credentials and commitments" className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:flex">
-        {cards.map(({ key, Icon, label, href }) => {
-          const content = <>
-            <Icon aria-hidden="true" strokeWidth={1.6} className="size-5 shrink-0 text-accent" />
-            <span>{label}</span>
-          </>;
-          return <li key={key} className="min-w-0 flex-1">
-            {href ? (
-              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Rated ${rating} out of 5 on Google`}
-                 className={`relative transition-colors hover:border-accent hover:bg-wash ${cardStyle}`}>
-                {content}<ArrowUpRight aria-hidden="true" className="absolute right-4 top-4 size-4 text-accent" />
-              </a>
-            ) : <div className={cardStyle}>{content}</div>}
-          </li>;
-        })}
-      </ul>
-    </Container>
+    <ul aria-label="KrasPro credentials and commitments" className="credential-bar light-surface mt-4 grid grid-cols-2 overflow-hidden rounded-2xl bg-panel text-ink shadow-lg md:flex">
+      {items.map(({ key, Icon, label, href }) => {
+        const content = <>
+          <Icon aria-hidden="true" strokeWidth={1.6} className="size-[1.125rem] shrink-0 text-accent sm:size-5" />
+          <span>{label}</span>
+        </>;
+        return <li key={key} className="min-w-0 flex-1">
+          {href ? (
+            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Rated ${rating} out of 5 on Google`}
+               className={`transition-colors hover:bg-wash focus-visible:outline-offset-[-4px] ${itemStyle}`}>
+              {content}<ArrowUpRight aria-hidden="true" className="hidden size-4 shrink-0 text-accent sm:block" />
+            </a>
+          ) : <div className={itemStyle}>{content}</div>}
+        </li>;
+      })}
+    </ul>
   );
 }
 

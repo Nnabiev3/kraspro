@@ -17,12 +17,12 @@ type GuideDetails = {
 export default function LocationProjectGuide({ city, examples, guide }: GuideProps & { guide: GuideDetails }) {
   return <>
     <ProcessSteps title={guide.processTitle} steps={guide.steps} />
-    <section className="bg-canvas py-14 md:py-20">
+    <section className="bg-tint py-10 md:py-16">
       <Container>
         <SectionHeading title={`${guide.service} Examples for ${city} Homes`} description={guide.exampleDisclosure} />
         <div className="grid gap-4 sm:grid-cols-2">
           {examples.map(({ title, description }) => <article key={title} className="rounded-xl border border-line bg-panel p-6">
-            <h3 className="text-xl font-semibold text-white">{title}</h3><p className="mt-3 leading-relaxed text-copy">{description}</p>
+            <h3 className="text-xl font-semibold text-ink">{title}</h3><p className="mt-3 leading-relaxed text-copy">{description}</p>
           </article>)}
         </div>
       </Container>

@@ -27,9 +27,9 @@ export default async function ServiceAreasPage() {
     <>
       <Breadcrumbs current={{ label: "Service Areas", href: "/service-areas" }} />
       <FaqJsonLd faqs={content.faqs} />
-      <section className="bg-canvas py-16 md:py-24">
+      <section className="bg-canvas py-10 md:py-16">
         <Container>
-          <h1 className="font-heading text-4xl font-semibold leading-tight text-white md:text-5xl">
+          <h1 className="font-heading text-4xl font-semibold leading-tight text-ink md:text-5xl">
             {content.title}
           </h1>
           <p className="mt-5 max-w-3xl text-lg text-copy">
@@ -42,19 +42,19 @@ export default async function ServiceAreasPage() {
           </ul>
         </Container>
       </section>
-      <section className="bg-canvas py-14 md:py-20"><Container>
+      <section className="bg-canvas py-10 md:py-16"><Container>
         <SectionHeading title={content.listTitle} description={content.listDescription} />
         {counties.map(county => <div key={county} className="mb-8 last:mb-0">
           <h3 className="mb-5 text-xl font-semibold text-accent">{county}</h3>
           <ul className="grid gap-5 md:grid-cols-3">{locations.filter(location => location.county === county).map(location => <li id={serviceAreaId(location.name)} key={location.slug} className="scroll-mt-24 rounded-2xl border border-line bg-panel p-6">
-            <Link href={locationPath(location)} className="flex items-center justify-between gap-3 text-2xl font-semibold text-white hover:text-accent">{location.name}<ArrowUpRight className="size-5 shrink-0" aria-hidden="true" /></Link>
+            <Link href={locationPath(location)} className="flex items-center justify-between gap-3 text-2xl font-semibold text-ink hover:text-accent">{location.name}<ArrowUpRight className="size-5 shrink-0" aria-hidden="true" /></Link>
             <p className="mb-5 mt-2 text-sm text-copy">Home remodeling in {location.name}, MD</p>
             <ul className="space-y-3 border-t border-line pt-5">{entries.filter(entry => entry.locationSlug === location.slug).map(entry => <li key={entry.serviceSlug}><Link href={serviceLocationPath(entry)} className="font-semibold text-accent underline underline-offset-4">{services.find(service => service.slug === entry.serviceSlug)!.navLabel}</Link></li>)}</ul>
           </li>)}{coveredHubs.filter(city => city.county.text === county).map(city => (
             <li id={city.slug} key={city.slug} className="scroll-mt-24 rounded-2xl border border-line bg-panel p-6">
               {isHubIndexable(city)
-                ? <Link href={locationPath(city)} className="text-2xl font-semibold text-white underline-offset-4 hover:text-accent hover:underline">{city.name}</Link>
-                : <span className="text-2xl font-semibold text-white">{city.name}</span>}
+                ? <Link href={locationPath(city)} className="text-2xl font-semibold text-ink underline-offset-4 hover:text-accent hover:underline">{city.name}</Link>
+                : <span className="text-2xl font-semibold text-ink">{city.name}</span>}
               <p className="mt-2 text-sm text-copy">{isHubIndexable(city) ? "Home remodeling in Maryland" : "Ask about your address"}</p>
               {entries.filter(entry => entry.locationSlug === city.slug && entry.localGuide).map(entry => (
                 <Link key={entry.serviceSlug} href={serviceLocationPath(entry)} className="mt-2 block text-sm font-semibold text-accent underline underline-offset-4">{entry.service.navLabel}</Link>
@@ -63,14 +63,14 @@ export default async function ServiceAreasPage() {
           ))}</ul>
         </div>)}
       </Container></section>
-      <section className="bg-canvas py-14 md:py-24">
+      <section className="bg-canvas py-10 md:py-16">
         <Container>
           <SectionHeading title={content.communitiesTitle} />
           <ul aria-label="Maryland communities" className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
             {site.serviceAreas.filter(area => !locations.some(location => location.name === area) && !coveredHubs.some(city => city.name === area)).map(area => {
               const localServices = entries.filter(entry => entry.location.name === area);
               return (
-                <li key={area} id={serviceAreaId(area)} className="scroll-mt-24 rounded-xl border border-line bg-panel px-4 py-3 font-semibold text-white target:border-accent target:bg-action target:text-white">
+                <li key={area} id={serviceAreaId(area)} className="scroll-mt-24 rounded-xl border border-line bg-panel px-4 py-3 font-semibold text-ink target:border-accent target:bg-action target:text-white">
                   {area}
                   {localServices.map(entry => (
                     <Link key={entry.serviceSlug} href={serviceLocationPath(entry)} className="mt-1 block text-sm underline underline-offset-4">
@@ -85,7 +85,7 @@ export default async function ServiceAreasPage() {
           <p className="mt-6 text-copy">{content.coverageNote}</p>
         </Container>
       </section>
-      <section className="bg-canvas py-14 md:py-24">
+      <section className="bg-canvas py-10 md:py-16">
         <Container>
           <SectionHeading title={content.limitsTitle} />
           <p className="max-w-3xl text-lg text-copy">

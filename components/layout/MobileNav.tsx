@@ -12,11 +12,11 @@ export default function MobileNav({ navigation, quote, services }: { navigation:
  function close() { setOpen(false); trigger.current?.focus(); }
  return (
    <div className="lg:hidden">
-     <button ref={trigger} type="button" aria-expanded={open} aria-controls={open ? "mobile-menu" : undefined} onClick={() => setOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 font-semibold text-white">
+     <button ref={trigger} type="button" aria-expanded={open} aria-controls={open ? "mobile-menu" : undefined} onClick={() => setOpen(true)} className="site-header-menu inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 font-semibold text-ink">
        Menu <Menu aria-hidden="true" className="size-4" />
      </button>
      {open && (
-       <div ref={panel} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation" className="fixed inset-0 z-50 overflow-y-auto bg-canvas p-6 text-white" onKeyDown={event => {
+       <div ref={panel} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation" className="fixed inset-0 z-50 overflow-y-auto bg-canvas p-6 text-ink" onKeyDown={event => {
          if (event.key === "Escape" && !event.defaultPrevented) close();
          if (event.key !== "Tab") return;
          const items = panel.current?.querySelectorAll<HTMLElement>("a[href],button:not([disabled])");
@@ -31,7 +31,7 @@ export default function MobileNav({ navigation, quote, services }: { navigation:
            first.focus();
          }
        }}>
-         <button type="button" onClick={close} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 px-4 font-semibold">
+         <button type="button" onClick={close} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-control px-4 font-semibold">
            Close menu <X aria-hidden="true" className="size-4" />
          </button>
          <nav aria-label="Mobile navigation" className="mt-6 flex flex-col">
@@ -40,7 +40,7 @@ export default function MobileNav({ navigation, quote, services }: { navigation:
            ) : (
              <Link key={index} href={item.href} onClick={close} className="flex min-h-11 items-center text-xl font-semibold">{item.label}</Link>
            ))}
-           {navigation.some(item => item.href === "/services") && <div className="mt-4 border-t border-white/20 pt-3">
+           {navigation.some(item => item.href === "/services") && <div className="mt-4 border-t border-line pt-3">
              {services.map(service => (
                <Link className="flex min-h-11 items-center" key={service.slug} href={`/services/${service.slug}`} onClick={close}>{service.navLabel}</Link>
              ))}

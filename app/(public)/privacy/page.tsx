@@ -9,8 +9,8 @@ export default async function PrivacyPage() {
   const content = await readPage("/privacy", privacyDefaults);
   return <>
     <Breadcrumbs current={{ label: "Privacy", href: "/privacy" }} />
-    <section className="py-16"><Container>
-      <h1 className="font-heading text-4xl font-semibold text-white">{content.title}</h1>
+    <section className=" py-10 md:py-16"><Container>
+      <h1 className="font-heading text-4xl font-semibold text-ink">{content.title}</h1>
       <div className="mt-5 space-y-4">{content.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
     </Container></section>
   </>;

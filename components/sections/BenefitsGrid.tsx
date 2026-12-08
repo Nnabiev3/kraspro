@@ -7,7 +7,7 @@ import type { Service } from "@/data/services";
 export default function BenefitsGrid({ title, benefits }: { title: string; benefits: readonly Service["benefits"][number][] }) {
   if (!benefits.length) return null;
   return (
-    <section aria-label={title} className="bg-canvas py-14 md:py-24">
+    <section aria-label={title} className="bg-tint py-10 md:py-16">
       <Container>
         <SectionHeading title={title} />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -16,7 +16,7 @@ export default function BenefitsGrid({ title, benefits }: { title: string; benef
               <span className="mb-4 grid size-10 place-items-center rounded-full bg-wash text-accent">
                 <Check aria-hidden="true" className="size-5" />
               </span>
-              <h3 className="font-heading text-xl font-semibold text-white">{benefit.title}</h3>
+              <h3 className="font-heading text-xl font-semibold text-ink">{benefit.title}</h3>
               <p className="mt-3 text-copy">{benefit.description}</p>
             </li>
           ))}

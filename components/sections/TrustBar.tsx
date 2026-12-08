@@ -21,7 +21,7 @@ export default async function TrustBar({ reviews }: { reviews: Review[] }) {
       <Container>
         <ul className="flex flex-wrap gap-x-8 gap-y-3">
           {labels.map(label => (
-            <li key={label} className="flex items-center gap-2 text-sm font-semibold text-white sm:text-base">
+            <li key={label} className="flex items-center gap-2 text-sm font-semibold text-ink sm:text-base">
               <CheckCircle2 aria-hidden="true" className="size-5 shrink-0 text-accent" />
               {label}
             </li>

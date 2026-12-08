@@ -28,7 +28,7 @@ export default function Breadcrumbs({ current, parents = [] }: BreadcrumbsProps)
             ))}
             <li className="flex items-center gap-2">
               <span aria-hidden="true">/</span>
-              <span aria-current="page" className="text-white">{current.label}</span>
+              <span aria-current="page" className="text-ink">{current.label}</span>
             </li>
           </ol>
         </Container>

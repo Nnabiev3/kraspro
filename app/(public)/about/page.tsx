@@ -23,7 +23,7 @@ export default async function AboutPage() {
       <section className="bg-canvas py-10 md:py-16">
         <Container className="grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-12">
           <div>
-            <h1 className="font-heading text-4xl font-semibold tracking-tight text-white md:text-6xl">{content.title}</h1>
+            <h1 className="font-heading text-4xl font-semibold tracking-tight text-ink md:text-6xl">{content.title}</h1>
             <p className="mt-4 max-w-xl text-lg text-copy">
               {content.introduction.replaceAll("{location}", () => site.location)}
             </p>
@@ -56,21 +56,21 @@ export default async function AboutPage() {
           </figure>
         </Container>
       </section>
-      <section id="our-process" className="scroll-mt-24 bg-canvas py-10 md:py-14">
+      <section id="our-process" className="scroll-mt-24 contrast-block bg-navy py-10 md:py-16">
         <Container className="grid gap-8 md:grid-cols-2 md:gap-12">
           <div>
-            <h2 className="font-heading text-3xl font-semibold text-white">{content.processTitle}</h2>
+            <h2 className="font-heading text-3xl font-semibold text-ink">{content.processTitle}</h2>
             <ol className="mt-3 divide-y divide-line">
               {content.process.map(({ title, description }) => (
                 <li key={title} className="py-3">
-                  <h3 className="font-semibold text-white">{title}</h3>
+                  <h3 className="font-semibold text-ink">{title}</h3>
                   <p className="mt-1 text-copy">{description}</p>
                 </li>
               ))}
             </ol>
           </div>
           <div>
-            <h2 className="font-heading text-3xl font-semibold text-white">{content.quoteTitle}</h2>
+            <h2 className="font-heading text-3xl font-semibold text-ink">{content.quoteTitle}</h2>
             <p className="mt-3 text-copy">
               {content.quoteDescription}
               {site.trust.itemizedQuotes && " We break the quote into line items so you can see what is included."}
@@ -89,10 +89,10 @@ export default async function AboutPage() {
           </div>
         </Container>
       </section>
-      <section className="bg-canvas py-10">
+      <section className="bg-canvas py-10 md:py-16">
         <Container className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="font-heading text-3xl font-semibold text-white">{content.areasTitle}</h2>
+            <h2 className="font-heading text-3xl font-semibold text-ink">{content.areasTitle}</h2>
             <p className="mt-2 max-w-xl text-copy">
               {content.areasDescription.replaceAll("{company}", () => site.name)}
             </p>

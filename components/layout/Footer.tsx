@@ -6,25 +6,25 @@ import { publicCityHubHref } from "@/data/geo";
 import { readFooter, readSite } from "@/lib/cms/public";
 import Container from "@/components/ui/Container";
 
-const footerLink = "inline-flex min-h-9 items-center rounded underline-offset-4 hover:text-white hover:underline";
+const footerLink = "inline-flex min-h-9 items-center rounded underline-offset-4 hover:text-ink hover:underline";
 const actionLink = `${footerLink} gap-1.5 font-semibold text-accent`;
 
 export default async function Footer() {
   const [site, footer] = await Promise.all([readSite(), readFooter()]);
   return (
-    <footer className="border-t border-line bg-canvas pb-8 pt-12 text-white sm:pt-16">
+    <footer className="contrast-block bg-navy py-10 md:py-16">
       <Container>
         <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-10 lg:grid-cols-[1.3fr_1fr_0.9fr]">
           <div className="col-span-2 lg:col-span-1">
-            <Link href="/" aria-label={`${site.name} Home`} className="inline-flex items-center gap-2 text-white">
-              <Image src={site.logo} alt="" width={58} height={49} unoptimized className="site-logo h-auto max-h-14 w-auto max-w-40" />
+            <Link href="/" aria-label={`${site.name} Home`} className="inline-flex items-center gap-2 text-ink">
+              <Image src={site.logo} alt="" width={58} height={49} unoptimized className="site-logo site-logo--light h-auto max-h-14 w-auto max-w-40" />
               <span className="font-heading text-lg font-bold leading-tight">{site.name}</span>
             </Link>
-            <p className="mt-4 max-w-sm text-white/80">
+            <p className="mt-4 max-w-sm text-copy">
               {footer.description.replaceAll("{location}", () => site.location)}
             </p>
             {isConfirmed(site.licenseNumber) && (
-              <p className="mt-2 text-sm text-white/80">Licensed &amp; insured in Maryland · MHIC #{site.licenseNumber}</p>
+              <p className="mt-2 text-sm text-copy">Licensed &amp; insured in Maryland · MHIC #{site.licenseNumber}</p>
             )}
             {footer.showContacts && <address className="mt-3 not-italic">
               <div className="flex flex-wrap items-center gap-x-5">
@@ -33,9 +33,9 @@ export default async function Footer() {
                 )}
                 {footer.quote.label && <Link className={actionLink} href={publicCityHubHref(footer.quote.href)}>{footer.quote.label}<ArrowRight aria-hidden="true" className="size-4" /></Link>}
               </div>
-              {isConfirmed(site.email) && <a className={`${footerLink} break-all text-white/80`} href={`mailto:${site.email}`}>{site.email}</a>}
-              {isConfirmed(site.streetAddress) && <p className="text-sm text-white/80">{site.streetAddress}</p>}
-              {isConfirmed(site.hours) && <p className="text-sm text-white/80">{site.hours}</p>}
+              {isConfirmed(site.email) && <a className={`${footerLink} break-all text-copy`} href={`mailto:${site.email}`}>{site.email}</a>}
+              {isConfirmed(site.streetAddress) && <p className="text-sm text-copy">{site.streetAddress}</p>}
+              {isConfirmed(site.hours) && <p className="text-sm text-copy">{site.hours}</p>}
             </address>}
             {site.sameAs.length > 0 && <ul className="mt-3 flex flex-wrap gap-x-4">
               {site.sameAs.map((href, index) => <li key={index}><a href={href} className={footerLink}>{new URL(href).hostname.replace(/^www\./, "")}</a></li>)}
@@ -43,7 +43,7 @@ export default async function Footer() {
           </div>
           <nav aria-labelledby="footer-services" className="min-w-0">
             <h2 id="footer-services" className="font-heading text-xl font-semibold">{footer.servicesTitle}</h2>
-            <ul className="mt-3 space-y-1 text-white/80">
+            <ul className="mt-3 space-y-1 text-copy">
               {footer.serviceLinks.map(({ href, label }, index) => (
                 <li key={index}><Link className={footerLink} href={publicCityHubHref(href)}>{label}</Link></li>
               ))}
@@ -52,14 +52,14 @@ export default async function Footer() {
           </nav>
           <nav aria-labelledby="footer-company" className="min-w-0">
             <h2 id="footer-company" className="font-heading text-xl font-semibold">{footer.companyTitle}</h2>
-            <ul className="mt-3 space-y-1 text-white/80">
+            <ul className="mt-3 space-y-1 text-copy">
               {footer.companyLinks.map(({ href, label }, index) => (
                 <li key={index}><Link className={footerLink} href={publicCityHubHref(href)}>{label}</Link></li>
               ))}
             </ul>
           </nav>
         </div>
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/20 pt-4 text-sm text-white/70 sm:mt-12">
+        <div className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/20 pt-4 text-sm text-muted sm:mt-12">
           <p>
             © {new Date().getFullYear()} {site.name}
             {isConfirmed(site.epaCertification) && ` · ${site.epaCertification}`}

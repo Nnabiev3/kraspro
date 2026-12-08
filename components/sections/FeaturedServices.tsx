@@ -11,7 +11,7 @@ type FeaturedService = Pick<Service, "slug" | "navLabel" | "heroImage"> & { desc
 /** Gives homeowners a direct route to the services highlighted on the homepage. */
 export default function FeaturedServices({ services }: { services: readonly FeaturedService[] }) {
   return (
-    <section id="services" aria-label="Featured remodeling services" className="scroll-mt-24 bg-canvas py-12 md:py-16">
+    <section id="services" aria-label="Featured remodeling services" className="scroll-mt-24 bg-tint py-10 md:py-16">
       <Container>
         <SectionHeading title="Explore Our Remodeling Services" />
         <ul className="grid gap-5 md:grid-cols-3">
@@ -32,7 +32,7 @@ export default function FeaturedServices({ services }: { services: readonly Feat
                 )}
                 <div className="flex flex-1 items-start justify-between gap-3 p-5">
                   <div>
-                    <h3 className="font-heading text-xl font-semibold leading-tight text-white group-hover:text-accent sm:text-2xl">{navLabel}</h3>
+                    <h3 className="font-heading text-xl font-semibold leading-tight text-ink group-hover:text-accent sm:text-2xl">{navLabel}</h3>
                     <p className="mt-2 text-copy">{description}</p>
                   </div>
                   <ArrowUpRight aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />

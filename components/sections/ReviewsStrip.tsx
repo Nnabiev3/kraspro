@@ -7,7 +7,7 @@ import type { Review } from "@/data/reviews";
 export default function ReviewsStrip({ reviews }: { reviews: Review[] }) {
   if (!reviews.length) return null;
   return (
-    <section aria-label="Homeowner reviews" className="bg-canvas py-14 md:py-24">
+    <section aria-label="Homeowner reviews" className="bg-tint py-10 md:py-16">
       <Container>
         <SectionHeading title="Homeowner Reviews" />
         <ul className="mb-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -15,7 +15,7 @@ export default function ReviewsStrip({ reviews }: { reviews: Review[] }) {
             <li key={`${review.date}-${review.name}-${index}`} className="rounded-2xl border border-line bg-panel p-6 shadow-sm">
               <p className="font-semibold text-accent">{review.rating} out of 5</p>
               <blockquote className="my-3 text-copy">{review.text}</blockquote>
-              <p className="font-semibold text-white">{review.name}</p>
+              <p className="font-semibold text-ink">{review.name}</p>
             </li>
           ))}
         </ul>

@@ -22,7 +22,7 @@ export default async function LocationPageLayout({ location, content }: { locati
     <Breadcrumbs parents={[{ label: "Service Areas", href: "/service-areas" }]} current={{ label: location.name, href: locationPath(location) }} />
     <FaqJsonLd faqs={content.faqs} />
     <Hero eyebrow={`${location.county}, Maryland`} title={content.title} description={content.introduction} image={content.heroImage} workHref="#local-services" quoteHref="#request-quote" />
-    <section id="local-services" className="scroll-mt-24 bg-canvas py-14 md:py-24">
+    <section id="local-services" className="scroll-mt-24 bg-canvas py-10 md:py-16">
       <Container>
         <SectionHeading title={content.listTitle} description={content.listDescription} />
         <ul className="grid gap-6 md:grid-cols-3">
@@ -31,7 +31,7 @@ export default async function LocationPageLayout({ location, content }: { locati
             return <li key={entry.serviceSlug}>
               <Link href={serviceLocationPath(entry)} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel transition-colors hover:border-accent">
                 <div className="relative aspect-[4/3] overflow-hidden"><Image src={service.heroImage.src} alt={service.heroImage.alt} fill unoptimized className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105" /></div>
-                <div className="flex flex-1 flex-col p-6"><h3 className="text-2xl font-semibold leading-tight text-white">{service.navLabel}</h3><p className="mt-3 flex-1 leading-relaxed text-copy">{entry.introduction}</p><span className="mt-6 inline-flex items-center gap-2 font-semibold text-accent">Explore in {location.name}<ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></span></div>
+                <div className="flex flex-1 flex-col p-6"><h3 className="text-2xl font-semibold leading-tight text-ink">{service.navLabel}</h3><p className="mt-3 flex-1 leading-relaxed text-copy">{entry.introduction}</p><span className="mt-6 inline-flex items-center gap-2 font-semibold text-accent">Explore in {location.name}<ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></span></div>
               </Link>
             </li>;
           })}
@@ -39,9 +39,9 @@ export default async function LocationPageLayout({ location, content }: { locati
         <Link href="/services" className="mt-7 inline-block font-semibold text-accent underline underline-offset-4">Explore all KrasPro services</Link>
       </Container>
     </section>
-    <section className="bg-canvas py-14 md:py-20"><Container className="grid gap-8 md:grid-cols-[1.2fr_0.8fr]">
+    <section className="bg-canvas py-10 md:py-16"><Container className="grid gap-8 md:grid-cols-[1.2fr_0.8fr]">
       <div><SectionHeading title={content.planningTitle} /><p className="max-w-2xl text-lg leading-relaxed text-copy">{content.planningText}</p></div>
-      <aside className="rounded-2xl border border-line bg-panel p-7"><MapPin aria-hidden="true" className="mb-4 size-6 text-accent" /><h2 className="text-2xl font-semibold text-white">Your project address matters</h2><p className="mt-3 leading-relaxed text-copy">{location.name} is in {location.county}. Share the property address so availability and the requirements relevant to your proposed work can be checked.</p><a href={location.source.url} target="_blank" rel="noreferrer" className="mt-5 inline-block font-semibold text-accent underline underline-offset-4">County community planning information</a></aside>
+      <aside className="rounded-2xl border border-line bg-panel p-7"><MapPin aria-hidden="true" className="mb-4 size-6 text-accent" /><h2 className="text-2xl font-semibold text-ink">Your project address matters</h2><p className="mt-3 leading-relaxed text-copy">{location.name} is in {location.county}. Share the property address so availability and the requirements relevant to your proposed work can be checked.</p><a href={location.source.url} target="_blank" rel="noreferrer" className="mt-5 inline-block font-semibold text-accent underline underline-offset-4">County community planning information</a></aside>
     </Container></section>
     <FAQAccordion title={content.faqTitle} faqs={content.faqs} />
     <LocationLinks excludeLocation={location.slug} />

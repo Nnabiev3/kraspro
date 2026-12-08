@@ -14,7 +14,7 @@ type ServiceGridProps = {
 export default function ServiceGrid({ services, title }: ServiceGridProps) {
   const featuredImage = services.find(service => !service.heroImage.isPlaceholder)?.heroImage;
   return (
-    <section id="services" aria-label={title} className="scroll-mt-24 bg-canvas py-14 md:py-24">
+    <section id="services" aria-label={title} className="scroll-mt-24 bg-tint py-10 md:py-16">
       <Container className="grid items-start gap-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
           <SectionHeading title={title} />
@@ -34,7 +34,7 @@ export default function ServiceGrid({ services, title }: ServiceGridProps) {
             <li key={service.slug}>
               <Link href={`/services/${service.slug}`} className="group flex items-center justify-between gap-4 px-2 py-4 transition-colors hover:bg-wash focus-visible:outline-offset-[-3px] sm:px-4">
                 <div>
-                  <h3 className="font-heading text-xl font-semibold leading-snug text-white sm:text-2xl">{service.navLabel}</h3>
+                  <h3 className="font-heading text-xl font-semibold leading-snug text-ink sm:text-2xl">{service.navLabel}</h3>
                   <p className="mt-1 text-copy">{service.heroSubhead}</p>
                 </div>
                 <span className="grid size-10 shrink-0 place-items-center rounded-full border border-accent/30 text-accent transition-colors group-hover:bg-action group-hover:text-white group-focus-visible:bg-action group-focus-visible:text-white">

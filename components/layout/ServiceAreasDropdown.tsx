@@ -31,8 +31,8 @@ export default function ServiceAreasDropdown({ variant, label = "Service areas",
   }
 
   const linkClass = desktop
-    ? "inline-flex min-h-11 items-center rounded text-white underline-offset-4 hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline"
-    : "flex min-h-11 items-center rounded text-white underline-offset-4 hover:underline focus-visible:underline";
+    ? "inline-flex min-h-11 items-center rounded text-ink underline-offset-4 hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline"
+    : "flex min-h-11 items-center rounded text-ink underline-offset-4 hover:underline focus-visible:underline";
 
   return (
     <div ref={menu.root} className={className} onKeyDown={menu.onKeyDown} onBlur={menu.onBlur} onPointerEnter={menu.onPointerEnter} onPointerLeave={menu.onPointerLeave}>
@@ -44,7 +44,7 @@ export default function ServiceAreasDropdown({ variant, label = "Service areas",
           </button>
         </div>
       ) : (
-        <button ref={menu.trigger} type="button" aria-expanded={menu.open} aria-haspopup="true" aria-controls={panelId} onClick={menu.toggle} className="flex min-h-11 w-full items-center justify-between text-left text-white">
+        <button ref={menu.trigger} type="button" aria-expanded={menu.open} aria-haspopup="true" aria-controls={panelId} onClick={menu.toggle} className="flex min-h-11 w-full items-center justify-between text-left text-ink">
           {label}
           <DropdownChevron open={menu.open} />
         </button>
@@ -61,7 +61,7 @@ export default function ServiceAreasDropdown({ variant, label = "Service areas",
               ))}
             </ul>
             <div className={desktop ? "mt-5 border-t border-line pt-4" : "mt-2 border-t border-control pt-2"}>
-              <Link href="/service-areas" onClick={navigate} className={`group inline-flex min-h-11 items-center gap-2 rounded font-semibold underline-offset-4 hover:underline ${desktop ? "text-accent" : "text-white"}`}>
+              <Link href="/service-areas" onClick={navigate} className={`group inline-flex min-h-11 items-center gap-2 rounded font-semibold underline-offset-4 hover:underline ${desktop ? "text-accent" : "text-ink"}`}>
                 See every area we cover
                 <ArrowRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
               </Link>

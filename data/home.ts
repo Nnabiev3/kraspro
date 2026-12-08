@@ -1,5 +1,4 @@
 import { site } from "./site";
-import { deckCover } from "./projects";
 import { services } from "./services";
 
 export const homeFeaturedServices = [
@@ -28,7 +27,10 @@ export const homeHero = {
       ? "See what needs work and what the written quote includes before you decide."
       : site.trust.photoEvidence && "See what needs work before you decide.",
   ].filter(Boolean).join(" "),
-  image: deckCover,
+  image: {
+    src: "/images/maryland-house-deck-hero.webp",
+    alt: "Illustration of a suburban house with white trim and a wooden deck with black railings.",
+  },
 };
 
 export const homeProcess = [

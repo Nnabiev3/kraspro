@@ -20,7 +20,7 @@ export default function ServicesDropdown({ label, services }: { label: string; s
       </div>
       {menu.open && (
         <div id={panelId} className="absolute left-0 top-full z-50 w-80 pt-4">
-          <div className="rounded-b-lg border border-line bg-panel p-6 text-white shadow-lg motion-safe:animate-area-menu-in">
+          <div className="rounded-b-lg border border-line bg-panel p-6 text-ink shadow-lg motion-safe:animate-area-menu-in">
             <ul>
               {services.map((service, index) => (
                 <li key={service.slug}><Link ref={index === 0 ? menu.firstLink : undefined} className="flex min-h-11 items-center rounded underline-offset-4 hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline" href={`/services/${service.slug}`} onClick={menu.close}>{service.navLabel}</Link></li>
