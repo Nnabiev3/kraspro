@@ -31,7 +31,8 @@ function LocalNote({ title, note }: { title: string; note: SourcedText | null })
 export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[number] }) {
   const path = locationPath(city);
   const localServices = new Map(getActiveServiceLocations()
-    .filter(entry => entry.locationSlug === city.slug && entry.localGuide)
+    .filter(entry => entry.locationSlug === city.slug
+      && (entry.localGuide || (city.slug === "pikesville" && entry.status === "published")))
     .map(entry => [entry.serviceSlug, serviceLocationPath(entry)]));
   const [services, content, general] = await Promise.all([readServices(), readPage(path, cityHubDefaults(city)), readGeneral()]);
   const { cta } = content;
@@ -64,9 +65,8 @@ export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[
           </div>
           <BusinessCredentials {...general} className="mt-4 text-copy" />
         </div>
-        <div className="rounded-2xl border border-line bg-panel p-6 shadow-sm md:p-8">
-          <h2 className="mb-5 font-heading text-2xl font-semibold text-ink">Request a quote</h2>
-          <QuoteForm sourcePage={path} />
+        <div id="request-quote" className="scroll-mt-24">
+          <QuoteForm sourcePage={path} title="Request a quote" />
         </div>
       </Container>
     </section>
@@ -155,7 +155,7 @@ export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[
           <p className="mt-4 max-w-md text-lg">{cta.description}</p>
           {general.phone && <a className="mt-4 inline-block underline underline-offset-4" href={`tel:${general.phone}`}>{general.phone}</a>}
         </div>
-        <div className="light-surface rounded-2xl border border-line bg-panel p-6 text-copy"><QuoteForm sourcePage={path} /></div>
+        <QuoteForm sourcePage={path} />
       </section>
     </Container>
   </>;

@@ -17,13 +17,13 @@ function confirmedCredentials({ licenseNumber, googleRating, googleProfileUrl }:
   return { rating, license };
 }
 
-type BarProps = BusinessCredentialsProps & { trust: TrustFlags; trustText: TrustText };
+type BarProps = BusinessCredentialsProps & { trust: TrustFlags; trustText: TrustText; reviewsHref?: string };
 
 const itemStyle = "flex h-full min-h-12 items-center justify-start gap-2.5 px-3 py-2.5 text-xs font-semibold leading-tight sm:px-5 sm:text-sm md:min-h-16 md:justify-center md:text-base";
 
 export function CredentialBar(props: BarProps) {
   const { rating, license } = confirmedCredentials(props);
-  const { trust, trustText, googleProfileUrl } = props;
+  const { trust, trustText, googleProfileUrl, reviewsHref } = props;
   const items = [
     { key: "license", label: trust.licensed && license && `MHIC #${license}`, Icon: BadgeCheck },
     { key: "rating", label: rating && `${rating} on Google`, Icon: Star, href: googleProfileUrl },
@@ -39,12 +39,15 @@ export function CredentialBar(props: BarProps) {
           <Icon aria-hidden="true" strokeWidth={1.6} className="size-[1.125rem] shrink-0 text-accent sm:size-5" />
           <span>{label}</span>
         </>;
-        return <li key={key} className="min-w-0 flex-1">
+        return <li key={key} data-credential={key} className="min-w-0 flex-1">
           {href ? (
-            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Rated ${rating} out of 5 on Google`}
-               className={`transition-colors hover:bg-wash focus-visible:outline-offset-[-4px] ${itemStyle}`}>
-              {content}<ArrowUpRight aria-hidden="true" className="hidden size-4 shrink-0 text-accent sm:block" />
-            </a>
+            <>
+              {reviewsHref && <a href={reviewsHref} className={`md:hidden ${itemStyle}`}>{content}</a>}
+              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${rating} on Google, out of 5`}
+                 className={`transition-colors hover:bg-wash focus-visible:outline-offset-[-4px] ${itemStyle} ${reviewsHref ? "max-md:hidden" : ""}`}>
+                {content}<ArrowUpRight aria-hidden="true" className="hidden size-4 shrink-0 text-accent sm:block" />
+              </a>
+            </>
           ) : <div className={itemStyle}>{content}</div>}
         </li>;
       })}
@@ -64,7 +67,7 @@ export default function BusinessCredentials(props: BusinessCredentialsProps) {
           href={googleProfileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Rated ${rating} out of 5 on Google`}
+          aria-label={`${rating} on Google, out of 5`}
           className="inline-flex items-center gap-1.5 whitespace-nowrap underline-offset-4 hover:underline"
         >
           <span aria-hidden="true" className="flex items-center gap-px">

@@ -22,6 +22,16 @@ export function documentContent<T extends object>(row: Pick<Row, "content"> | nu
   for (const key of Object.keys(defaults) as (keyof T)[]) {
     if (Object.hasOwn(saved, key)) content[key] = saved[key] as T[keyof T];
   }
+  if ("homeCredentials" in defaults && "homeCredentials" in saved && "homeCredentials" in content) {
+    content.homeCredentials = Object.assign({}, defaults.homeCredentials, saved.homeCredentials);
+  }
+  if ("homeBadges" in defaults && Array.isArray(defaults.homeBadges) && "homeBadges" in content && Array.isArray(content.homeBadges)) {
+    const epa = defaults.homeBadges.find(badge => badge.mobileEpaBadge);
+    content.homeBadges = content.homeBadges.map(badge => ({
+      ...badge,
+      mobileEpaBadge: badge.mobileEpaBadge ?? Boolean(epa && (badge.src === epa.src || badge.alt === epa.alt)),
+    }));
+  }
   if ("homeFinancing" in defaults && "faqs" in content && Array.isArray(content.faqs)) {
     return { ...content, faqs: updateHomeFinancingFaq(content.faqs) };
   }

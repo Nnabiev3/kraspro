@@ -20,7 +20,8 @@ type LeafletMarker = MapLayer & {
 };
 
 type Leaflet = {
-  map(element: HTMLElement, options: { scrollWheelZoom: boolean }): LeafletMap;
+  Browser: { mobile: boolean };
+  map(element: HTMLElement, options: { scrollWheelZoom: boolean; dragging?: boolean; tap?: boolean; tapHold?: boolean; touchZoom?: boolean }): LeafletMap;
   tileLayer(url: string, options: { attribution: string; maxZoom: number }): MapLayer;
   divIcon(options: { html: string; className: string; iconSize: Coordinates; iconAnchor: Coordinates }): object;
   marker(coordinates: Coordinates, options: { icon: object; title: string }): LeafletMarker;
@@ -55,7 +56,10 @@ export default function ServiceAreaMap({ title, markers }: { title: string; mark
     stylesheet.onload = () => setStyleReady(true);
     stylesheet.onerror = () => setFailed(true);
     document.head.append(stylesheet);
-    return () => stylesheet.remove();
+    return () => {
+      stylesheet.remove();
+      setStyleReady(false);
+    };
   }, [visible]);
 
   useEffect(() => {
@@ -66,17 +70,21 @@ export default function ServiceAreaMap({ title, markers }: { title: string; mark
       return;
     }
 
-    const map = leaflet.map(container.current, { scrollWheelZoom: false });
+    const map = leaflet.map(container.current, {
+      scrollWheelZoom: false,
+      ...(!desktop && { dragging: !leaflet.Browser.mobile, tap: false, tapHold: false, touchZoom: !leaflet.Browser.mobile }),
+    });
     leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }).addTo(map);
 
+    const size = desktop ? 16 : 44;
     const icon = leaflet.divIcon({
       html: '<span class="block size-4 rounded-full border-2 border-white bg-[#5570B4] shadow"></span>',
-      className: "",
-      iconSize: [16, 16],
-      iconAnchor: [8, 8],
+      className: desktop ? "" : "home-service-map-marker",
+      iconSize: [size, size],
+      iconAnchor: [size / 2, size / 2],
     });
     for (const { name, coordinates, href } of markers) {
       const tooltip = document.createElement("span");
@@ -97,7 +105,7 @@ export default function ServiceAreaMap({ title, markers }: { title: string; mark
 
     map.fitBounds(markers.map(marker => marker.coordinates), { padding: [24, 24], maxZoom: 13 });
     return () => map.remove();
-  }, [failed, markers, scriptReady, styleReady, visible]);
+  }, [desktop, failed, markers, scriptReady, styleReady, visible]);
 
   return (
     <div className="mt-5 md:mt-8">
@@ -106,7 +114,7 @@ export default function ServiceAreaMap({ title, markers }: { title: string; mark
         {expanded ? "Hide Service Area Map" : "Show Service Area Map"}
         <ChevronDown aria-hidden="true" className={`${expanded ? "rotate-180" : ""} ml-auto size-5 shrink-0 text-accent`} />
       </button>
-      <div id="home-service-map" className={`${!visible ? "hidden md:block " : ""}relative isolate mt-3 h-72 overflow-hidden rounded-2xl border border-line bg-tint md:mt-0 md:h-[480px]`}>
+      <div id="home-service-map" className={`${!visible ? "hidden md:block " : ""}relative isolate mt-3 h-[280px] overflow-hidden rounded-2xl border border-line bg-tint md:mt-0 md:h-[480px]`}>
       {visible && <Script
         src={`${leafletAssets}/leaflet.js`}
         strategy="afterInteractive"

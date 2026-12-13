@@ -3,6 +3,10 @@ import { additionalLabels, fieldLabels } from "./strings.ru";
 export type FieldValue = string | number | boolean | FieldValue[] | { [key: string]: FieldValue };
 export type Fields = Record<string, FieldValue>;
 
+export const homeCredentialIconNames = ["calendar", "clock", "shield-check"] as const;
+export type HomeCredentialIcon = typeof homeCredentialIconNames[number];
+export const homeCredentialIconFields = new Set(["sinceIcon", "insuranceIcon"]);
+
 export function labelFor(key: string, parent?: string) {
   if (key === "name" && parent === "reviews") return fieldLabels.author;
   if (key === "name" && parent === "neighborhoods") return additionalLabels.neighborhoodName;
@@ -16,7 +20,7 @@ export const longFields = new Set([
 
 export const optionalFields = new Set([
   "brand", "mobileQuote", "phone", "email", "streetAddress", "postalCode", "hours", "responseTime", "sourceUrl", "historicText", "addressText", "logoAlt", "licenseNumber",
-  "epaCertification", "reviewUrl", "googleRating", "googleProfileUrl", "story", "introTitle", "alt", "reviewId",
+  "epaCertification", "reviewUrl", "googleRating", "googleProfileUrl", "story", "introTitle", "alt", "reviewId", "homeHeroMobileImage",
 ]);
 
 export const optionalLinkGroups = new Set(["quote", "privacy", "allServices"]);
@@ -28,7 +32,7 @@ export function itemTemplate(key: string): FieldValue {
     case "faqs": return { question: "", answer: "" };
     case "hubFaqs": return { question: "", answer: "", reviewId: "" };
     case "process": case "examples": case "benefits": case "subServices": case "cards": return { title: "", description: "" };
-    case "homeBadges": return { src: "", alt: "" };
+    case "homeBadges": return { src: "", alt: "", mobileEpaBadge: false };
     case "weatherCards": return { title: "", description: "", link: { label: "", href: "/" } };
     case "localNotes": return { title: "", description: "", sourceUrl: "" };
     case "neighborhoods": return { name: "", oneLineNote: "", sourceUrl: "" };

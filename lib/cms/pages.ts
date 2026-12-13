@@ -1,9 +1,10 @@
-import { homeFaqs, homeFeaturedServices, homeFinancing, homeHero, homeProcess, valueProps } from "@/data/home";
+import { homeFaqs, homeFeaturedServices, homeFinancing, homeHero, homeHeroMobile, homeHeroMobilePhoto, homeProcess, valueProps } from "@/data/home";
 import { locationPath, type Location } from "@/data/locations";
 import { cityHubs, findCityHub, type CityHub } from "@/data/geo";
 import { deckCover, projects, servicePhotos, type Photo } from "@/data/projects";
 import { projectGuides } from "@/data/geo-guide-defaults";
 import { ru } from "./strings.ru";
+import type { HomeCredentialIcon } from "./fields";
 import { reviews } from "@/data/reviews";
 import { getGeoRoutes, type ServiceLocation, type ServiceLocationArea } from "@/data/service-locations";
 import { services, type Service } from "@/data/services";
@@ -17,15 +18,19 @@ const cta = (title: string, description: string) => ({ title, description });
 export const homeDefaults = {
   ...metadata(`Home Remodeling in Reisterstown, MD | ${site.name}`, "KrasPro is a home remodeling and restoration contractor in Reisterstown, Baltimore County. Explore decks, window and door renewal, exterior painting and more."),
   hero: { ...homeHero, image: image(homeHero.image) },
+  homeHeroMobile,
+  homeHeroMobileImage: homeHeroMobilePhoto.src,
   homeCredentials: {
     since: "In business since 2008",
+    sinceIcon: "calendar" as HomeCredentialIcon,
     insurance: "$1,000,000 liability insurance",
+    insuranceIcon: "shield-check" as HomeCredentialIcon,
     financingLabel: "0% financing",
   },
   badgesTitle: "Credentials and Coverage",
   homeBadges: [
-    { src: "/images/sertificates/epa.avif", alt: "EPA Lead-Safe Certified" },
-    { src: "/images/sertificates/fully-insured.avif", alt: "Fully Insured for Your Protection" },
+    { src: "/images/sertificates/epa.avif", alt: "EPA Lead-Safe Certified", mobileEpaBadge: true },
+    { src: "/images/sertificates/fully-insured.avif", alt: "Fully Insured for Your Protection", mobileEpaBadge: false },
   ],
   homeStandard: {
     title: "The KrasPro Standard",

@@ -1,3 +1,4 @@
+import ServiceAreaList from "@/components/service/ServiceAreaList";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import Container from "@/components/ui/Container";
@@ -7,7 +8,7 @@ import { findCityHub, isHubIndexable } from "@/data/geo";
 import { getActiveLocations, getActiveServiceLocations, serviceLocationPath } from "@/data/service-locations";
 import { getServiceAreaLinks } from "@/data/site";
 
-export default function LocationLinks({ serviceSlug, excludeLocation, nearby }: { serviceSlug?: string; excludeLocation?: string; nearby?: readonly string[] }) {
+export default function LocationLinks({ serviceSlug, excludeLocation, nearby, servicePresentation = false }: { serviceSlug?: string; excludeLocation?: string; nearby?: readonly string[]; servicePresentation?: boolean }) {
   const locations = getActiveLocations();
   const serviceAreas = new Map((serviceSlug ? getActiveServiceLocations(serviceSlug) : []).map(entry => [entry.location.name, entry]));
   const areas = getServiceAreaLinks().flatMap(area => {
@@ -26,6 +27,14 @@ export default function LocationLinks({ serviceSlug, excludeLocation, nearby }: 
   });
 
   if (!areas.length) return null;
+  if (servicePresentation) return <section id={serviceSlug && !excludeLocation ? "service-cities" : undefined} className="service-anchor service-section bg-tint">
+    <Container>
+      <SectionHeading title={serviceSlug === "deck-building" ? "Deck Building Service Areas" : excludeLocation ? "Explore nearby communities" : "Find this service near you"} description="Choose your community to explore the work and plan your next step." />
+      <ServiceAreaList count={areas.length}>
+        {areas.map(area => <li key={area.name}><Link href={area.href} className="service-area-link text-ink hover:text-accent">{area.name}</Link></li>)}
+      </ServiceAreaList>
+    </Container>
+  </section>;
   return <section id={serviceSlug && !excludeLocation ? "service-cities" : undefined} className="scroll-mt-24 bg-tint py-10 md:py-16">
     <Container>
       <SectionHeading title={serviceSlug === "deck-building" ? "Deck Building Service Areas" : excludeLocation ? "Explore nearby communities" : "Find this service near you"} description="Choose your community to explore the work and plan your next step." />

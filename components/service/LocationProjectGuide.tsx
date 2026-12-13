@@ -16,8 +16,8 @@ type GuideDetails = {
 
 export default function LocationProjectGuide({ city, examples, guide }: GuideProps & { guide: GuideDetails }) {
   return <>
-    <ProcessSteps title={guide.processTitle} steps={guide.steps} />
-    <section className="bg-tint py-10 md:py-16">
+    <ProcessSteps title={guide.processTitle} steps={guide.steps} servicePresentation />
+    <section className="service-section bg-tint">
       <Container>
         <SectionHeading title={`${guide.service} Examples for ${city} Homes`} description={guide.exampleDisclosure} />
         <div className="grid gap-4 sm:grid-cols-2">

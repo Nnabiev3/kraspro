@@ -3,7 +3,7 @@ import { z } from "zod";
 import { services } from "@/data/services";
 import { cityPages, geoServicePages, pageDocumentId, servicePages, standardPages } from "./pages";
 import { footerDefaults, generalDefaults, headerDefaults } from "./settings";
-import { labelFor, itemTemplate, safeLocalPath, safeWebUrl, isGoogleRating, isImageSource, optionalFields, optionalLinkGroups, type FieldValue, type Fields } from "./fields";
+import { homeCredentialIconFields, homeCredentialIconNames, labelFor, itemTemplate, safeLocalPath, safeWebUrl, isGoogleRating, isImageSource, optionalFields, optionalLinkGroups, type FieldValue, type Fields } from "./fields";
 import { ru } from "./strings.ru";
 import { contentDocument, documentContent } from "./storage";
 
@@ -56,13 +56,14 @@ function fieldSchema(key: string, value: FieldValue, parent?: string): z.ZodType
   });
   if (typeof value === "number") return z.number().int().min(1).max(5);
   if (typeof value === "boolean") return z.boolean();
+  if (homeCredentialIconFields.has(key)) return z.enum(homeCredentialIconNames);
   const optional = optionalFields.has(key) || key === "src" && parent === "shareImage" || (key === "description" && parent === undefined) ||
     (key === "service" && parent === "reviews") ||
     (key === "label" && optionalLinkGroups.has(parent ?? ""));
   const text = z.string().trim().min(optional ? 0 : 1, ru.validation.required).max(8000, ru.validation.limit);
   const validate = (check: (value: string) => boolean, message: string) =>
     text.refine(input => (optional && !input) || check(input), message);
-  if (key === "logo" || key === "src") return validate(isImageSource, ru.validation.image);
+  if (key === "logo" || key === "src" || key === "homeHeroMobileImage") return validate(isImageSource, ru.validation.image);
   if (key === "sameAs" || key === "reviewUrl" || key === "googleProfileUrl" || key === "sourceUrl") return validate(safeWebUrl, ru.validation.url);
   if (key === "googleRating") return validate(isGoogleRating, ru.validation.googleRating);
   if (key === "href" || key === "brandHref") return validate(

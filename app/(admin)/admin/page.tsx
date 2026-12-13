@@ -23,7 +23,7 @@ const sections = [
 ] as const;
 
 const pagePanels: Panel[] = [
-  { title: ru.hero, keys: ["hero", "title", "h1", "heroSubhead", "introduction", "heroImage"], hint: ru.heroHint },
+  { title: ru.hero, keys: ["hero", "homeHeroMobileImage", "homeHeroMobile", "title", "h1", "heroSubhead", "introduction", "heroImage"], hint: ru.heroHint },
   { title: ru.content, keys: ["introduction", "approach", "story", "contactsTitle", "nextTitle", "nextDescription", "coverageLink", "disclosure", "emptyText", "reviews", "navLabel", "introTitle", "intro", "subServices", "benefitsTitle", "benefits", "related", "featured", "quoteTitle", "quoteDescription", "commitments", "areasTitle", "areasDescription", "listTitle", "listDescription", "communitiesTitle", "coverageNote", "limitsTitle", "limits", "planningTitle", "planningText", "focusTitle", "paragraphs", "checklist", "examples", "sampleReviews", "housingText", "permitText", "historicText", "addressText", "issues", "neighborhoods", "localHomes", "localNotes"] },
   { title: ru.gallery, keys: ["galleryTitle", "gallery", "image", "caption"] },
   { title: ru.process, keys: ["processTitle", "process"] },

@@ -14,6 +14,8 @@ import { isConfirmed, serviceAreaId } from "@/data/site";
 import { areasDefaults } from "@/lib/cms/pages";
 import { editedMetadata, readPage, readServices, readSite } from "@/lib/cms/public";
 
+const additionalLocalServiceCities = new Set(["pikesville", "catonsville", "towson"]);
+
 export const generateMetadata = () => editedMetadata("/service-areas", areasDefaults);
 
 export default async function ServiceAreasPage() {
@@ -56,7 +58,8 @@ export default async function ServiceAreasPage() {
                 ? <Link href={locationPath(city)} className="text-2xl font-semibold text-ink underline-offset-4 hover:text-accent hover:underline">{city.name}</Link>
                 : <span className="text-2xl font-semibold text-ink">{city.name}</span>}
               <p className="mt-2 text-sm text-copy">{isHubIndexable(city) ? "Home remodeling in Maryland" : "Ask about your address"}</p>
-              {entries.filter(entry => entry.locationSlug === city.slug && entry.localGuide).map(entry => (
+              {entries.filter(entry => entry.locationSlug === city.slug
+                && (entry.localGuide || (additionalLocalServiceCities.has(city.slug) && entry.status === "published"))).map(entry => (
                 <Link key={entry.serviceSlug} href={serviceLocationPath(entry)} className="mt-2 block text-sm font-semibold text-accent underline underline-offset-4">{entry.service.navLabel}</Link>
               ))}
             </li>

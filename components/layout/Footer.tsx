@@ -7,17 +7,18 @@ import { readFooter, readHome, readSite } from "@/lib/cms/public";
 import Container from "@/components/ui/Container";
 import QuoteLink from "./QuoteLink";
 
-const footerLink = "inline-flex min-h-9 items-center rounded underline-offset-4 hover:text-ink hover:underline";
+const footerLink = "inline-flex min-h-11 items-center rounded py-0.5 leading-5 underline-offset-4 hover:text-ink hover:underline";
 const actionLink = `${footerLink} gap-1.5 font-semibold text-accent`;
+const contactLink = actionLink;
 
 export default async function Footer() {
   const [site, footer, home] = await Promise.all([readSite(), readFooter(), readHome()]);
   return (
-    <footer className="contrast-block bg-navy py-10 md:py-16">
-      <Container>
+    <footer className="site-footer contrast-block bg-navy py-10 md:py-16">
+      <Container className="site-footer-inner">
         <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-10 lg:grid-cols-[1.3fr_1fr_0.9fr]">
           <div className="col-span-2 lg:col-span-1">
-            <Link href="/" aria-label={`${site.name} Home`} className="inline-flex items-center gap-2 text-ink">
+            <Link href="/" aria-label={`${site.name} Home`} className="inline-flex min-h-11 items-center gap-2 text-ink">
               <Image src={site.logo} alt="" width={58} height={49} unoptimized className="site-logo site-logo--light h-auto max-h-14 w-auto max-w-40" />
               <span className="font-heading text-lg font-bold leading-tight">{site.name}</span>
             </Link>
@@ -28,20 +29,20 @@ export default async function Footer() {
               <p className="footer-credentials mt-2 text-sm text-copy">Licensed &amp; insured in Maryland · MHIC #{site.licenseNumber}</p>
             )}
             {footer.showContacts && <address className="mt-3 not-italic">
-              <div className="flex flex-wrap items-center gap-x-5">
+              <div className="flex flex-col items-start md:flex-row md:flex-wrap md:items-center md:gap-x-5">
                 {isConfirmed(site.phone) && (
-                  <a className={actionLink} href={`tel:${site.phone}`}>Call {site.phone}<ArrowRight aria-hidden="true" className="size-4" /></a>
+                  <a className={contactLink} href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>Call {site.phone}<ArrowRight aria-hidden="true" className="size-4 shrink-0" /></a>
                 )}
-                {footer.quote.label && <QuoteLink className={actionLink} href={publicCityHubHref(footer.quote.href)}>{footer.quote.label}<ArrowRight aria-hidden="true" className="size-4" /></QuoteLink>}
+                {footer.quote.label && <QuoteLink className={contactLink} href={publicCityHubHref(footer.quote.href)}>{footer.quote.label}<ArrowRight aria-hidden="true" className="size-4 shrink-0" /></QuoteLink>}
               </div>
               {isConfirmed(site.email) && <a className={`${footerLink} break-all text-copy`} href={`mailto:${site.email}`}>{site.email}</a>}
               {isConfirmed(site.streetAddress) && <p className="text-sm text-copy">{site.streetAddress}</p>}
               {isConfirmed(site.hours) && <p className="text-sm text-copy">{site.hours}</p>}
             </address>}
-            {home.homeBadges.length > 0 && <ul aria-label={home.badgesTitle} className="mt-4 grid max-w-72 grid-cols-2 gap-3">
+            {home.homeBadges.length > 0 && <ul aria-label={home.badgesTitle} className="mt-4 flex flex-wrap items-center gap-4 md:grid md:max-w-72 md:grid-cols-2 md:gap-3">
               {home.homeBadges.map(({ src, alt }, index) => (
-                <li key={`${src}-${index}`} className="relative h-[72px]">
-                  <Image src={src} alt={alt} fill unoptimized className="object-contain" />
+                <li key={`${src}-${index}`} className="h-12 min-w-0 md:relative md:h-[72px]">
+                  <Image src={src} alt={alt} width={160} height={96} unoptimized className="h-full w-auto max-w-[10rem] object-contain object-left md:absolute md:inset-0 md:w-full md:max-w-none" />
                 </li>
               ))}
             </ul>}
@@ -51,7 +52,7 @@ export default async function Footer() {
           </div>
           <nav aria-labelledby="footer-services" className="min-w-0">
             <h2 id="footer-services" className="font-heading text-xl font-semibold">{footer.servicesTitle}</h2>
-            <ul className="mt-3 space-y-1 text-copy">
+            <ul className="mt-3 grid gap-1 text-copy">
               {footer.serviceLinks.map(({ href, label }, index) => (
                 <li key={index}><Link className={footerLink} href={publicCityHubHref(href)}>{label}</Link></li>
               ))}
@@ -60,7 +61,7 @@ export default async function Footer() {
           </nav>
           <nav aria-labelledby="footer-company" className="min-w-0">
             <h2 id="footer-company" className="font-heading text-xl font-semibold">{footer.companyTitle}</h2>
-            <ul className="mt-3 space-y-1 text-copy">
+            <ul className="mt-3 grid gap-1 text-copy">
               {footer.companyLinks.map(({ href, label }, index) => (
                 <li key={index}><Link className={footerLink} href={publicCityHubHref(href)}>{label}</Link></li>
               ))}

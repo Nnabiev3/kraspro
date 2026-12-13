@@ -13,6 +13,7 @@ const pageSources = {
   "/service-areas": ["app/service-areas/page.tsx"],
   "/about": ["app/about/page.tsx", "data/home.ts"],
   "/financing": ["app/financing/page.tsx"],
+  "/gallery": ["app/(public)/gallery/page.tsx", "components/sections/ProjectGallery.tsx", "data/projects.ts"],
   "/reviews": ["app/reviews/page.tsx", "data/reviews.ts"],
   "/contact": ["app/contact/page.tsx", "components/forms/QuoteForm.tsx", "data/services.ts"],
   "/privacy": ["app/privacy/page.tsx"],

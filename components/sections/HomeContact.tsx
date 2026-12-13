@@ -13,7 +13,7 @@ export default function HomeContact({ title, callLabel, formLabel, emailLabel, p
   ];
 
   return (
-    <section aria-label={title} className="contrast-block bg-navy py-10 md:py-16">
+    <section aria-label={title} className="contrast-block hidden bg-navy py-10 md:block md:py-16">
       <Container>
         <SectionHeading title={title} />
         <ul className="grid gap-4 sm:flex">

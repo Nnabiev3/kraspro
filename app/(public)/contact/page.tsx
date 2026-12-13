@@ -19,7 +19,7 @@ export default async function ContactPage() {
       <Container>
         <h1 className="font-heading text-4xl font-semibold text-ink">{content.title}</h1>
         <div className="mt-8 grid gap-10 lg:grid-cols-2">
-          <div className="rounded-2xl border border-line bg-panel p-6"><QuoteForm /></div>
+          <QuoteForm />
           <div>
             <h2 className="font-heading text-2xl font-semibold text-ink">{content.contactsTitle}</h2>
             <address className="mt-4 space-y-2 not-italic">

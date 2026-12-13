@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, Minus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Minus } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import type { NavItem } from "@/data/site";
@@ -15,10 +15,28 @@ export default function HomeInfoSection({ title, cards, variant }: { title: stri
   const Icon = dark ? Minus : Check;
 
   return (
-    <section aria-label={title} className={`py-9 md:py-16 ${background}`}>
+    <section aria-label={title} className={`py-9 md:py-16 ${dark ? "hidden md:block " : ""}${background}`}>
       <Container>
         <SectionHeading title={title} />
-        <ul className={`grid divide-y divide-line md:gap-4 md:divide-y-0 md:grid-cols-2 lg:gap-6 ${columns}`}>
+        {variant === "weather" && (
+          <div className="divide-y divide-line border-y border-line md:hidden">
+            {cards.map(({ title, description, link }, index) => (
+              <details key={`${title}-${index}`} className="group" open={index === 0}>
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-2 text-lg font-semibold leading-tight text-ink [&::-webkit-details-marker]:hidden">
+                  {title}
+                  <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-accent group-open:rotate-180" />
+                </summary>
+                <div className="pb-3">
+                  <p className="leading-relaxed text-copy">{description}</p>
+                  {link && <Link href={link.href} className="inline-flex min-h-11 items-center gap-2 font-semibold text-accent underline underline-offset-4">
+                    {link.label} <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                  </Link>}
+                </div>
+              </details>
+            ))}
+          </div>
+        )}
+        <ul className={`${variant === "weather" ? "hidden md:grid" : "grid"} divide-y divide-line md:gap-4 md:divide-y-0 md:grid-cols-2 lg:gap-6 ${columns}`}>
           {cards.map(({ title, description, link }, index) => (
             <li key={`${title}-${index}`} className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-x-3 py-4 first:pt-0 last:pb-0 md:flex md:flex-col md:rounded-2xl md:border md:border-line md:bg-panel md:p-6 md:first:pt-6 md:last:pb-6">
               {variant !== "weather" && <Icon aria-hidden="true" className="row-span-3 mt-0.5 size-5 shrink-0 text-accent md:mb-3 md:mt-0" />}

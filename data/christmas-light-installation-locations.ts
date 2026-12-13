@@ -65,7 +65,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Bethesda, MD for private entries, balconies and association access. Request a free, itemized written quote from KrasPro.",
     introduction: "At a Bethesda townhome or condo, the first useful detail can be who controls the exterior. A front landing, balcony or courtyard may be shared even when it feels like yours. On a detached home, a restrained line at the entry can work when a deeper setback puts upper eaves outside the main sightline.",
     focusTitle: "Set the boundaries before lighting a Bethesda entry",
-    paragraphs: ["We ask about access hours, association rules where applicable, and any shared spaces the setup must leave available. Around Montgomery County homes with finished wood or metal trim, we also discuss how the display comes down when the season is over and which areas can be reached from private ground."],
+    paragraphs: ["We ask about access hours, association rules where applicable, and any shared spaces the setup must leave available. Around Montgomery County homes with finished wood or metal trim, we also discuss how the display comes down when the season is over and which areas can be reached from private ground.", "If the entrance is shared, mark the portion you can decorate on a ground-level photo. Include any written approval and tell us who can provide access for removal."],
     checklist: ["Photos showing private entries", "Access near association access", "Preferred dates and removal scope"],
     faqs: [
       { question: "Will you need the building rules?", answer: "Share the applicable rules and approved areas before we set an installation scope." },
@@ -91,7 +91,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Catonsville, MD for deep porches, older trim and shaded front yards. Request a free, itemized written quote from KrasPro.",
     introduction: "A deep porch can make a Catonsville home's doorway disappear at dusk, particularly where the eaves sit under mature trees. Think about whether you want a bright outline from the sidewalk or a gentle glow closer to the door. Each goal puts the lights in a different part of the facade.",
     focusTitle: "Work with the depth of a Catonsville porch",
-    paragraphs: ["For an older Baltimore County house, we discuss the condition of painted wood, gutter edges and any decorative brackets before settling on a layout. A close photo can reveal features a street view hides. We also ask where leaves collect during late fall and which steps see the most foot traffic."],
+    paragraphs: ["For an older Baltimore County house, we discuss the condition of painted wood, gutter edges and any decorative brackets before settling on a layout. A close photo can reveal features a street view hides. We also ask where leaves collect during late fall and which steps see the most foot traffic.", "Send one photo from the sidewalk and another from under the porch. That helps us compare what visitors see with what will actually fit around the door."],
     checklist: ["Photos showing deep porches", "Access near shaded front yards", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can you work around painted porch trim?", answer: "Send close photos. We review its condition and what mounting options suit the surface." },
@@ -117,7 +117,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in College Park, MD for shared houses, private entries and rental access. Request a free, itemized written quote from KrasPro.",
     introduction: "In College Park, a house near the University of Maryland can be a primary home or a rental shared by several people. Either way, plan the display around the route people take after dark. The entrance, driveway and bins may all be in use even while the rest of the exterior can be set aside for the job.",
     focusTitle: "Plan seasonal lighting around occupancy and access",
-    paragraphs: ["We discuss who can approve the setup and who will be available to show the outdoor power and access points. For a Prince George's County rental, one point of contact for installation and takedown makes it easier to confirm that gates, walkways and parking stay usable throughout the season."],
+    paragraphs: ["We discuss who can approve the setup and who will be available to show the outdoor power and access points. For a Prince George's County rental, one point of contact for installation and takedown makes it easier to confirm that gates, walkways and parking stay usable throughout the season.", "If several people share the property, identify one person to confirm the layout. Note any dates when tenants will be away or the driveway must stay open."],
     checklist: ["Photos showing shared houses", "Access near rental access", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can a tenant request a quote?", answer: "Yes. Tell us who owns the property and who can approve exterior attachments and access." },
@@ -143,7 +143,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Columbia, MD for townhome courtyards, walks and village guidance. Request a free, itemized written quote from KrasPro.",
     introduction: "A Columbia townhome can face a courtyard that you approach on foot, so the display may be seen close up long before it is visible from a road. Look at the entry from both directions. In a planned neighborhood, a compact display can give the doorway definition without drawing attention across the whole cluster.",
     focusTitle: "Choose lighting that fits the courtyard and connected walks",
-    paragraphs: ["If your Howard County property is covered by a village covenant or an association, tell us what applies to seasonal decorations. We discuss attachment surfaces, timing and the boundary of the display, including whether a route crosses a shared path or approaches an adjoining front step."],
+    paragraphs: ["If your Howard County property is covered by a village covenant or an association, tell us what applies to seasonal decorations. We discuss attachment surfaces, timing and the boundary of the display, including whether a route crosses a shared path or approaches an adjoining front step.", "On a photo of the courtyard, mark which path leads to your door and which paths are shared. Circle any area where decorations should stop before a neighbor's entry."],
     checklist: ["Photos showing townhome courtyards", "Access near village guidance", "Preferred dates and removal scope"],
     faqs: [
       { question: "Does village guidance matter for seasonal lights?", answer: "Share the current guidance for your property. Different ownership and association arrangements can affect coverage and timing." },
@@ -169,7 +169,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Dundalk, MD for attached homes, porch edges and narrow front steps. Request a free, itemized written quote from KrasPro.",
     introduction: "On a Dundalk row or semi-detached house, the front steps may handle the mail, visitors and trips to the car within a very small footprint. Give the front door room to do its everyday job before deciding whether to light the railings, the porch edge or the eave. The display can feel bright without using all three.",
     focusTitle: "Keep the front steps usable on a compact Dundalk lot",
-    paragraphs: ["We look for mounting points within your side of an attached facade and account for yard gates and narrow setbacks. On exposed parts of eastern Baltimore County, a weather delay can affect work windows. Tell us if the front concrete stays damp or if the lawn is your only alternative approach."],
+    paragraphs: ["We look for mounting points within your side of an attached facade and account for yard gates and narrow setbacks. On exposed parts of eastern Baltimore County, a weather delay can affect work windows. Tell us if the front concrete stays damp or if the lawn is your only alternative approach.", "Take a photo from the bottom of the steps that shows the landing, handrail and both sides of the doorway. Tell us which side people use to carry groceries."],
     checklist: ["Photos showing attached homes", "Access near narrow front steps", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can the decoration stay off a shared rail?", answer: "Yes. Tell us which surfaces are available on your side so we can design within them." },
@@ -195,7 +195,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Ellicott City, MD for sloping approaches, stone facades and porch trim. Request a free, itemized written quote from KrasPro.",
     introduction: "On a sloping Ellicott City property, a roof edge can appear lower from the drive and much higher from the garden. Take both views before choosing which accents to include. On an older home, stone, wood and porch trim can call for different approaches even on one short section of the facade.",
     focusTitle: "Use the slope to decide what to light first",
-    paragraphs: ["We start with the grade, likely access and the points people look toward when walking to the door. In the historic district, share any applicable exterior guidance. We can discuss a reversible layout that follows simple lines and keeps the emphasis on the house and the approach."],
+    paragraphs: ["We start with the grade, likely access and the points people look toward when walking to the door. In the historic district, share any applicable exterior guidance. We can discuss a reversible layout that follows simple lines and keeps the emphasis on the house and the approach.", "Send one photo from the street and one from the point where visitors turn toward the door. If the route changes height, show the steps and landing so we can compare the views."],
     checklist: ["Photos showing sloping approaches", "Access near porch trim", "Preferred dates and removal scope"],
     faqs: [
       { question: "Do you estimate from a photo taken below the house?", answer: "It helps. Add a side photo showing the grade, plus a front image showing the desired run." },
@@ -221,7 +221,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Essex, MD for open frontages, side entries and exposed roof edges. Request a free, itemized written quote from KrasPro.",
     introduction: "A display that faces an open yard in Essex needs to make sense from more than one direction. A bright front eave can look balanced from the street while a side entrance disappears from the driveway. Decide which view matters on an ordinary winter evening, then use the second view to decide where the lights should end.",
     focusTitle: "Give an exposed Essex frontage a clear outline",
-    paragraphs: ["On more exposed sites near the waterways of eastern Baltimore County, we ask how the front feels when winds pick up and whether the side approach stays usable after rain. Show the available mounting surfaces and outlet locations. That gives the estimate more substance than a distant photo taken on a dry afternoon."],
+    paragraphs: ["On more exposed sites near the waterways of eastern Baltimore County, we ask how the front feels when winds pick up and whether the side approach stays usable after rain. Show the available mounting surfaces and outlet locations. That gives the estimate more substance than a distant photo taken on a dry afternoon.", "If rain changes how you reach the front door, show us the route you use instead. Take the photo from dry, level ground and note where access becomes difficult."],
     checklist: ["Photos showing open frontages", "Access near exposed roof edges", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can you plan around weather at a waterfront house?", answer: "Tell us what areas are especially exposed. We discuss how the forecast and site conditions affect scheduling." },
@@ -247,7 +247,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Finksburg, MD for long driveways, broad eaves and evergreen accents. Request a free, itemized written quote from KrasPro.",
     introduction: "A house set back from the road in Finksburg can look very different from the end of the driveway than it does at the front steps. Long, clear lines read well from a distance, while detail around every small window can blend together. Think about what you want the display to do as you approach the house.",
     focusTitle: "Make lighting visible from a longer Finksburg driveway",
-    paragraphs: ["For Carroll County sites with wider lots and mature evergreens, we compare the roofline with one or two closer focal points. We review accessible ground, power location and whether the driveway has room to stay open during installation. Features far from the house belong in the quote discussion early."],
+    paragraphs: ["For Carroll County sites with wider lots and mature evergreens, we compare the roofline with one or two closer focal points. We review accessible ground, power location and whether the driveway has room to stay open during installation. Features far from the house belong in the quote discussion early.", "If you want an accent away from the house, photograph it from the driveway bend. Note which elements matter most so the quote can separate essential work from optional accents."],
     checklist: ["Photos showing long driveways", "Access near evergreen accents", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can I leave lawn decorations out of the quote?", answer: "Yes. Tell us which permanent features you want the eye to follow from the end of the drive." },
@@ -273,7 +273,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Frederick, MD for historic facades, porches and garage-forward homes. Request a free, itemized written quote from KrasPro.",
     introduction: "A townhouse in historic Frederick might show mostly vertical brick and trim, while a detached home farther from downtown can present a wide garage and several roof levels. Photograph your house from the opposite side of the street when feasible. That gives a better sense of which proportions the seasonal lights can reinforce.",
     focusTitle: "Match the display to a Frederick facade and its surroundings",
-    paragraphs: ["In the older part of Frederick, ask what guidance applies if you have sensitive features or shared exterior surfaces. In other settings, check how a wide garage face competes with the front door. The plan should reflect the route visitors actually take, with mounting surfaces and access discussed before the work is booked."],
+    paragraphs: ["In the older part of Frederick, ask what guidance applies if you have sensitive features or shared exterior surfaces. In other settings, check how a wide garage face competes with the front door. The plan should reflect the route visitors actually take, with mounting surfaces and access discussed before the work is booked.", "If you are choosing between the garage and the entry, mark both on a single photo. Tell us which doorway you want visitors to notice first."],
     checklist: ["Photos showing historic facades", "Access near garage-forward homes", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can the garage be left out?", answer: "Yes. Use the first estimate to see whether emphasizing the door gives the balance you want." },
@@ -325,7 +325,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Hanover, MD for townhome entries, garages and shared approaches. Request a free, itemized written quote from KrasPro.",
     introduction: "In a Hanover townhome with a narrow driveway and front-loaded garage, the familiar evening view may be from inside the car, a few yards from the door. That makes the garage and entry compete for attention. We can discuss putting a quieter roof line above a more defined entrance people can see from the neighboring walk.",
     focusTitle: "Plan a Hanover display across a compact frontage",
-    paragraphs: ["Hanover addresses can fall in Anne Arundel or Howard County. Tell us which community your house is in, whether the drive is shared and if any association guidance applies. We use those details to discuss work access and how the seasonal display can stay inside the area you control."],
+    paragraphs: ["Hanover addresses can fall in Anne Arundel or Howard County. Tell us which community your house is in, whether the drive is shared and if any association guidance applies. We use those details to discuss work access and how the seasonal display can stay inside the area you control.", "For a shared driveway, mark the space that has to stay clear when another car arrives. Include any gate or parking restrictions when you request a visit."],
     checklist: ["Photos showing townhome entries", "Access near shared approaches", "Preferred dates and removal scope"],
     faqs: [
       { question: "Does the street address help identify association rules?", answer: "Include it along with any current guidance you already have for your phase or building." },
@@ -351,7 +351,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Laurel, MD for private porches, short eaves and shared walks. Request a free, itemized written quote from KrasPro.",
     introduction: "A Laurel mailing address can cover more than one county. Start your request with the street address and a photo of the entrance, especially if a community association controls the exterior. A short display on the private porch can look finished while you are still deciding whether to include the roof or part of the front yard.",
     focusTitle: "Start with the Laurel mailing address and the entrance",
-    paragraphs: ["We discuss the working area and the layout together. For an older home, point out trim, porch railings and any irregular steps. For an attached home, show the property boundary and the wall or walk you share. Those details help define a scope your household and neighbors can understand."],
+    paragraphs: ["We discuss the working area and the layout together. For an older home, point out trim, porch railings and any irregular steps. For an attached home, show the property boundary and the wall or walk you share. Those details help define a scope your household and neighbors can understand.", "Show the entrance you use most, even if it is not the front door. Include a wider photo so we can see how the walk connects to the driveway."],
     checklist: ["Photos showing private porches", "Access near shared walks", "Preferred dates and removal scope"],
     faqs: [
       { question: "Why ask for the address early?", answer: "It helps identify the right property and start a discussion about applicable access restrictions or approvals." },
@@ -377,7 +377,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Lutherville-Timonium, MD for mature trees, split-level entries and long eaves. Get a free, itemized written KrasPro quote.",
     introduction: "On an established Lutherville-Timonium street, mature trees can hide the upper edge of a house and leave the entrance unexpectedly dark. A porch or walkway accent can be more useful than an uninterrupted line that disappears behind branches. Walk the route from the curb before deciding which feature to light.",
     focusTitle: "Give an established Lutherville-Timonium frontage some depth",
-    paragraphs: ["We review tree locations, porch heights and the condition of visible mounting surfaces around the front of your Baltimore County home. A branch may make access awkward even when the house itself is low. We can compare the visible effect of leaving an upper section out with the work required to reach it."],
+    paragraphs: ["We review tree locations, porch heights and the condition of visible mounting surfaces around the front of your Baltimore County home. A branch may make access awkward even when the house itself is low. We can compare the visible effect of leaving an upper section out with the work required to reach it.", "Use a wide photo to show where branches cross the view of the roof. Mark the section you want to emphasize without climbing or moving any limbs."],
     checklist: ["Photos showing mature trees", "Access near long eaves", "Preferred dates and removal scope"],
     faqs: [
       { question: "Do mature branches change the estimate?", answer: "They can affect visibility and access. Include a photo showing how close they come to the roof." },
@@ -481,7 +481,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Phoenix, MD for wooded drives, low tree accents and shaded porches. Request a free, itemized written quote from KrasPro.",
     introduction: "When trees frame a Phoenix home, a winter display can come into view in stages as you round the drive. Look for the first place the house is visible and a second spot where visitors pause. Focus the outline or accent there rather than filling every gap left by bare branches.",
     focusTitle: "Work with the view through a wooded Phoenix lot",
-    paragraphs: ["For wooded properties in northern Baltimore County, we review the roof approach, overhanging limbs and where the ground stays shaded. A wrap or porch outline near the door can be easier to see and reach than accents deep in the yard. We look at each proposed feature with the outlet and vehicle access in mind."],
+    paragraphs: ["For wooded properties in northern Baltimore County, we review the roof approach, overhanging limbs and where the ground stays shaded. A wrap or porch outline near the door can be easier to see and reach than accents deep in the yard. We look at each proposed feature with the outlet and vehicle access in mind.", "If trees block the view from the road, take a second photo from the point where the house comes into view. Tell us which approach matters more to you."],
     checklist: ["Photos showing wooded drives", "Access near shaded porches", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can we light a smaller tree near the door?", answer: "Yes. Show its shape and size, plus the approach and the nearest available power." },
@@ -559,7 +559,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Rockville, MD for split-level roofs, townhomes and street-facing entries. Request a free, itemized written quote from KrasPro.",
     introduction: "On a Rockville block with a driveway in front, there may be three everyday views of the house, from the curb, the garage and the sidewalk. Walk each one before choosing an upper roof outline. A balanced display often uses one clear line and an entry accent that makes sense from more than one angle.",
     focusTitle: "Plan Rockville lights for the view people use every evening",
-    paragraphs: ["For homes around Montgomery County, we ask about parking, exterior power and the working boundary of any attached unit. A detached split-level can need a different approach from a row of townhomes. We compare those practical differences early, along with how your doors and garage are used after sunset."],
+    paragraphs: ["For homes around Montgomery County, we ask about parking, exterior power and the working boundary of any attached unit. A detached split-level can need a different approach from a row of townhomes. We compare those practical differences early, along with how your doors and garage are used after sunset.", "Start with a street-level photo that shows both levels. Mark which roof edge you want to highlight and which part of the driveway must stay clear."],
     checklist: ["Photos showing split-level roofs", "Access near street-facing entries", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can we leave one elevation completely dark?", answer: "Yes. The first quote can cover only the most visible face and leave returns as optional work." },
@@ -585,7 +585,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Severn, MD for short drives, busy entrances and garage trim. Request a free, itemized written quote from KrasPro.",
     introduction: "A Severn home with a busy drive may need an installation plan that works around school runs, commuters and deliveries. Pick the time the entry should feel most inviting, then consider where the lighting can sit while cars and people still move easily. A short front outline gives you a starting point for that conversation.",
     focusTitle: "Allow for vehicles and foot traffic at a Severn entrance",
-    paragraphs: ["In this part of Anne Arundel County, townhome and detached layouts can put garage doors, steps and walks close together. We ask which entrance you use in wet weather and how vehicles enter the drive. Share any association guidance that affects visible fixtures or the timing of holiday displays."],
+    paragraphs: ["In this part of Anne Arundel County, townhome and detached layouts can put garage doors, steps and walks close together. We ask which entrance you use in wet weather and how vehicles enter the drive. Share any association guidance that affects visible fixtures or the timing of holiday displays.", "If deliveries use the garage while guests use the front walk, show both paths in one photo. Note the times when keeping the approach clear matters most."],
     checklist: ["Photos showing short drives", "Access near garage trim", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can the work fit around when I leave for work?", answer: "Share typical departure and arrival windows so we can discuss when the area would be available." },
@@ -663,7 +663,7 @@ export const christmasLightLocations: ServiceLocation[] = [
     metaDescription: "Plan Christmas light installation in Towson, MD for walkable streets, front porches and side-drive views. Request a free, itemized written quote from KrasPro.",
     introduction: "A Towson home on a walkable block may give neighbors a close view of the porch before they see the entire house. On a detached home with a larger setback, the main roof may be more visible. Use your everyday sidewalk trip to choose a leading feature and check whether the display has a clear endpoint.",
     focusTitle: "Make the most of a Towson porch and sidewalk view",
-    paragraphs: ["We compare the different surfaces along the Baltimore County frontage and review room for access beside steps or planting beds. For a home with older trim, show its condition and tell us which parts should remain clear. For attached housing, we discuss the limits of the display and access from the start."],
+    paragraphs: ["We compare the different surfaces along the Baltimore County frontage and review room for access beside steps or planting beds. For a home with older trim, show its condition and tell us which parts should remain clear. For attached housing, we discuss the limits of the display and access from the start.", "Send a photo from across the sidewalk and a close view of the trim you want left untouched. If you have an earlier display photo, include it and mark what you would change."],
     checklist: ["Photos showing walkable streets", "Access near side-drive views", "Preferred dates and removal scope"],
     faqs: [
       { question: "Can we plan access without blocking the sidewalk?", answer: "Show the frontage and typical pedestrian route. The available access affects what can be included in the plan." },

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowUp, ExternalLink, Plus, Trash2 } from "lucide-react";
-import { isImageSource, itemTemplate, labelFor, longFields, type FieldValue, type Fields } from "@/lib/cms/fields";
+import { homeCredentialIconFields, homeCredentialIconNames, isImageSource, itemTemplate, labelFor, longFields, type FieldValue, type Fields } from "@/lib/cms/fields";
 import { ru } from "@/lib/cms/strings.ru";
 import MediaLibrary, { mediaPath, PhotoUpload } from "./MediaLibrary";
 import { save } from "./actions";
@@ -16,25 +16,25 @@ type Shared = { services: Options; csrf: string; uploadBusy: (busy: boolean) => 
 type FieldProps = Shared & { name: string; value: FieldValue; update: (value: FieldValue) => void; fieldPath: string; parent?: string; item?: boolean };
 
 function PhotoField({ src, alt, label, csrf, uploadBusy, onChange, optional }: {
-  src: string; alt: string; label: string; csrf: string; uploadBusy: (busy: boolean) => void;
+  src: string; alt?: string; label: string; csrf: string; uploadBusy: (busy: boolean) => void;
   onChange: (src: string, alt: string) => void; optional?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [library, setLibrary] = useState(false);
   return <fieldset className="cms-photo">
     <legend>{label}</legend>
-    {isImageSource(src) ? <Image className="cms-thumbnail" src={src} alt={alt} width={280} height={165} unoptimized /> : <p className="cms-hint">{ru.noPhoto}</p>}
-    <PhotoUpload csrf={csrf} onBusy={uploadBusy} label={src ? ru.replacePhoto : ru.upload} onUpload={item => onChange(mediaPath(item.id), alt)} />
+    {isImageSource(src) ? <Image className="cms-thumbnail" src={src} alt={alt ?? ""} width={280} height={165} unoptimized /> : <p className="cms-hint">{ru.noPhoto}</p>}
+    <PhotoUpload csrf={csrf} onBusy={uploadBusy} label={src ? ru.replacePhoto : ru.upload} onUpload={item => onChange(mediaPath(item.id), alt ?? "")} />
     <div className="cms-row">
       <button type="button" className="cms-secondary" onClick={() => { setLibrary(true); dialog.current?.showModal(); }}>{ru.choosePhoto}</button>
       {optional && src && <button type="button" className="cms-text-button" onClick={() => onChange("", "")}>{ru.clear}</button>}
     </div>
     <dialog ref={dialog} className="cms-dialog" aria-label={ru.media} onClose={() => setLibrary(false)}>
       <div className="cms-row cms-dialog-heading"><strong>{ru.media}</strong><button className="cms-secondary" type="button" onClick={() => dialog.current?.close()}>{ru.close}</button></div>
-      {library && <MediaLibrary csrf={csrf} select={value => { onChange(value, alt); dialog.current?.close(); }} />}
+      {library && <MediaLibrary csrf={csrf} select={value => { onChange(value, alt ?? ""); dialog.current?.close(); }} />}
     </dialog>
-    <label className="cms-field"><span>{labelFor("alt")}</span><input value={alt} onChange={event => onChange(src, event.target.value)} />
-      <small className="cms-hint">{ru.altHint}</small></label>
+    {alt !== undefined && <label className="cms-field"><span>{labelFor("alt")}</span><input value={alt} onChange={event => onChange(src, event.target.value)} />
+      <small className="cms-hint">{ru.altHint}</small></label>}
   </fieldset>;
 }
 
@@ -74,6 +74,10 @@ function Field({ name, value, update, fieldPath, parent, item, ...shared }: Fiel
         {typeof value.title === "string" && <Field {...shared} name="title" value={value.title} update={next => update({ ...value, title: next })} fieldPath={fieldPath + ".title"} />}
         <PhotoField src={value.src} alt={value.alt} label={label} csrf={shared.csrf} uploadBusy={shared.uploadBusy}
           onChange={(src, alt) => update({ ...value, src, alt })} optional={name === "shareImage"} />
+        {name === "homeBadges" && typeof value.mobileEpaBadge === "boolean" && (
+          <Field {...shared} name="mobileEpaBadge" value={value.mobileEpaBadge} fieldPath={fieldPath + ".mobileEpaBadge"}
+            update={next => update({ ...value, mobileEpaBadge: next })} />
+        )}
         {shared.feedback?.field?.startsWith(fieldPath + ".") && <small className="cms-error">{shared.feedback.text}</small>}
       </div>;
     }
@@ -83,6 +87,17 @@ function Field({ name, value, update, fieldPath, parent, item, ...shared }: Fiel
   }
   if (typeof value === "boolean") return <label className="cms-check"><input type="checkbox" checked={value} onChange={event => update(event.target.checked)} />{label}</label>;
   if (typeof value === "number") return <label className="cms-field"><span>{label}</span><select value={value} onChange={event => update(Number(event.target.value))}>{[1, 2, 3, 4, 5].map(rating => <option key={rating}>{rating}</option>)}</select></label>;
+  if (homeCredentialIconFields.has(name)) return <label className="cms-field" data-field={fieldPath}>
+    <span>{label}</span>
+    <select value={value} aria-invalid={Boolean(error)} onChange={event => update(event.target.value)}>
+      {homeCredentialIconNames.map(icon => <option key={icon} value={icon}>{labelFor(icon)}</option>)}
+    </select>
+    {error && <small className="cms-error">{error}</small>}
+  </label>;
+  if (name === "homeHeroMobileImage") return <div data-field={fieldPath} className="cms-stack">
+    <PhotoField src={value} label={label} csrf={shared.csrf} uploadBusy={shared.uploadBusy} onChange={update} optional />
+    {error && <small className="cms-error">{error}</small>}
+  </div>;
 
   const seoHint = name === "metaTitle" ? ru.seoTitleHint : name === "metaDescription" ? ru.seoDescriptionHint : "";
   return <label className="cms-field" data-field={fieldPath}>

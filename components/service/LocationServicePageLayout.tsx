@@ -1,10 +1,7 @@
+import ServicePageFrame from "./ServicePageFrame";
+import ServiceRelatedGrid from "./ServiceRelatedGrid";
 import Link from "next/link";
-import { Check, ArrowUpRight } from "lucide-react";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import Hero from "@/components/sections/Hero";
-import ProjectGallery from "@/components/sections/ProjectGallery";
-import FAQAccordion from "@/components/sections/FAQAccordion";
-import CTABand from "@/components/sections/CTABand";
+import { Check } from "lucide-react";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import JsonLd from "@/components/seo/JsonLd";
 import QuoteForm from "@/components/forms/QuoteForm";
@@ -38,7 +35,9 @@ export default async function LocationServicePageLayout({ entry, location, servi
     && (!local || local.relatedServices.includes(item.serviceSlug)));
   const hub = location.hub;
   const cityPath = locationPath(location);
-  const cityHref = hub || findCityHub(cityPath) ? publicCityHubHref(cityPath) : local ? `/service-areas#${location.slug}` : undefined;
+  const linkToPikesvilleHub = location.slug === "pikesville" && entry.status === "published";
+  const cityHref = linkToPikesvilleHub ? cityPath
+    : hub || findCityHub(cityPath) ? publicCityHubHref(cityPath) : local ? `/service-areas#${location.slug}` : undefined;
   const isBathroom = service.slug === "bathroom-remodeling";
   const isChristmasLighting = service.slug === "christmas-light-installation";
   const projectGuide = projectGuides[service.slug];
@@ -56,30 +55,38 @@ export default async function LocationServicePageLayout({ entry, location, servi
     city: location.name,
     examples: content.examples ?? [],
   };
-  return <>
-    <Breadcrumbs parents={[{ label: service.navLabel, href: `/services/${service.slug}` }]} current={{ label: location.name, href: path }} />
-    {site && <JsonLd data={{ ...localBusinessSchema(site, site.logo), areaServed }} />}
-    <JsonLd data={{ ...serviceSchema(service), name: content.title, description: content.introduction, url: absoluteUrl(path), areaServed }} />
-    <FaqJsonLd faqs={content.faqs} />
-    <Hero eyebrow={`${location.name}, ${hub?.county ?? "Maryland"}`} title={content.title} description={content.introduction} image={{ ...heroImage, isPlaceholder: heroImage.src === service.heroImage.src && service.heroImage.isPlaceholder }} imageSize={ownImage} imageCaption={imageCaption} workHref={photos.length ? "#project-photos" : undefined} quoteHref="#request-quote" />
-    <nav aria-label="Explore this service and area" className="border-b border-line bg-canvas py-5"><Container className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-accent"><Link href={`/services/${service.slug}`} className="underline underline-offset-4">{service.navLabel} across Maryland</Link>{cityHref && <Link href={cityHref} className="underline underline-offset-4">All services in {location.name}</Link>}<Link href="/service-areas" className="underline underline-offset-4">All service areas</Link></Container></nav>
-    <section className="bg-canvas py-10 md:py-16"><Container className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+
+  return <ServicePageFrame
+    breadcrumb={{ parents: [{ label: service.navLabel, href: "/services/" + service.slug }], current: { label: location.name, href: path } }}
+    structuredData={<>
+      {site && <JsonLd data={{ ...localBusinessSchema(site, site.logo), areaServed }} />}
+      <JsonLd data={{ ...serviceSchema(service), name: content.title, description: content.introduction, url: absoluteUrl(path), areaServed }} />
+      <FaqJsonLd faqs={content.faqs} />
+    </>}
+    hero={{
+      eyebrow: location.name + ", " + (hub?.county ?? "Maryland"), title: content.title, description: content.introduction,
+      image: { ...heroImage, isPlaceholder: heroImage.src === service.heroImage.src && service.heroImage.isPlaceholder },
+      imageSize: ownImage, imageCaption, workHref: photos.length ? "#project-photos" : undefined, quoteHref: "#request-quote",
+    }}
+    gallery={{ photos, title: "A closer look at our " + service.navLabel.toLowerCase() + " work" }}
+    galleryNote={<Container className="service-gallery-note"><p className="service-prose text-sm text-copy">Examples of KrasPro work. Project towns have not been confirmed for these photographs; they are not presented as completed jobs in {location.name}.</p></Container>}
+    intro={<><nav aria-label="Explore this service and area" className="bg-canvas pt-5"><Container className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-accent"><Link href={`/services/${service.slug}`} className="underline underline-offset-4">{service.navLabel} across Maryland</Link>{cityHref && <Link href={cityHref} className="underline underline-offset-4">All services in {location.name}</Link>}<Link href="/service-areas" className="underline underline-offset-4">All service areas</Link></Container></nav>
+    <section className="service-section bg-canvas"><Container className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
         {(isBathroom || isChristmasLighting) && <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-accent">Why Work With KrasPro</p>}
         <SectionHeading title={content.focusTitle} />
-        <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-copy">{content.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+        <div className="service-prose space-y-4 text-copy">{content.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       </div>
-      <aside className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
+      <aside className="rounded-xl border border-line bg-panel p-4 sm:p-6">
         <h2 className="text-2xl font-semibold text-ink">What to discuss before the quote</h2>
-        <ul className="mt-6 space-y-5">{content.checklist.map(item => <li key={item} className="flex gap-3 text-ink"><Check className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />{item}</li>)}</ul>
+        <ul className="mt-4 space-y-3">{content.checklist.map(item => <li key={item} className="flex gap-3 text-ink"><Check className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />{item}</li>)}</ul>
         {hub && !local && <><p className="mt-7 border-t border-line pt-5 text-sm leading-relaxed text-copy">In {hub.county}, use your exact property address when checking which local requirements apply. The proposed scope matters as well as the location.</p><a href={hub.source.url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-semibold text-accent underline underline-offset-4">County community information</a></>}
       </aside>
-    </Container></section>
-    {photos.length > 0 && <><ProjectGallery id="project-photos" photos={photos} title={`A closer look at our ${service.navLabel.toLowerCase()} work`} /><Container className="pb-10"><p className="max-w-3xl text-sm leading-relaxed text-copy">Examples of KrasPro work. Project towns have not been confirmed for these photographs; they are not presented as completed jobs in {location.name}.</p></Container></>}
-    {local && <section className="bg-canvas py-10 md:py-16"><Container className="grid gap-10 lg:grid-cols-2">
+    </Container></section></>}
+    checks={local && <section className="service-section bg-canvas"><Container className="grid gap-10 lg:grid-cols-2">
       <div>
         <SectionHeading title={`Homes and neighborhoods we work with in ${location.name}`} />
-        <p className="max-w-2xl text-lg leading-relaxed text-copy">{content.localHomes}</p>
+        <p className="service-prose text-copy">{content.localHomes}</p>
       </div>
       <div>
         <SectionHeading title="Local things to know" />
@@ -89,13 +96,17 @@ export default async function LocationServicePageLayout({ entry, location, servi
         </div>)}</dl>
       </div>
     </Container></section>}
-    {guideProps && content.processTitle && content.process && <LocationProjectGuide {...guideProps} guide={{
+    process={guideProps && content.processTitle && content.process && <LocationProjectGuide {...guideProps} guide={{
       service: local ? service.navLabel : projectGuide?.service ?? service.navLabel, processTitle: content.processTitle, steps: content.process,
       exampleDisclosure: local ? "Illustrative project scenarios." : projectGuide?.exampleDisclosure ?? "",
     }} />}
-    <FAQAccordion title={content.faqTitle} faqs={content.faqs} />
-    {related.length > 0 && <section className="bg-canvas py-10 md:py-16"><Container><SectionHeading title={`More for your ${location.name} home`} /><ul className="grid gap-4 sm:grid-cols-2">{related.map(item => <li key={item.serviceSlug}><Link href={serviceLocationPath(item)} className="flex items-center justify-between gap-4 rounded-xl border border-line bg-panel p-6 text-xl font-semibold text-ink hover:border-accent">{services.find(value => value.slug === item.serviceSlug)!.navLabel}<ArrowUpRight className="size-5 shrink-0 text-accent" aria-hidden="true" /></Link></li>)}</ul></Container></section>}
-    <LocationLinks serviceSlug={service.slug} excludeLocation={location.slug} nearby={local?.nearby ?? entry.guide?.nearby} />
-    <div id="request-quote" className="scroll-mt-24"><CTABand {...content.cta}><QuoteForm sourcePage={path} /></CTABand></div>
-  </>;
+    faq={{ title: content.faqTitle, faqs: content.faqs }}
+    quote={{ ...content.cta, children: <QuoteForm sourcePage={path} defaultService={service.slug} /> }}
+    legacyQuoteAnchor
+    related={<ServiceRelatedGrid title={"More for your " + location.name + " home"} items={related.flatMap(item => {
+      const match = services.find(value => value.slug === item.serviceSlug);
+      return match ? [{ service: match, href: serviceLocationPath(item) }] : [];
+    })} />}
+    areas={<LocationLinks serviceSlug={service.slug} excludeLocation={location.slug} nearby={local?.nearby ?? entry.guide?.nearby} servicePresentation />}
+  />;
 }

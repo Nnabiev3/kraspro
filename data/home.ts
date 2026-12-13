@@ -54,6 +54,19 @@ export const homeHero = {
   },
 };
 
+export const homeHeroMobile = {
+  mobileDescription: "Decks, windows, doors, painting and carpentry for Maryland homeowners.",
+  mobileWorkLabel: "See our work",
+  mobileServicesLabel: "Explore services",
+};
+
+export const homeHeroMobilePhoto = {
+  src: "/images/hero-home-mobile.webp",
+  avif: "/images/hero-home-mobile.avif",
+  width: 860,
+  height: 1528,
+};
+
 export const homeProcess = [
   { title: "Tell us about your project", description: "Share what needs attention and what you want to change." },
   {
