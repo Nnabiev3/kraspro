@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
-import { configuredOrigin, isPreview, requireReleaseOrigin } from "./site-origin.cjs";
+import { configuredOrigin, isPreview, releaseOrigin, requireReleaseOrigin } from "./site-origin.cjs";
 
 export function siteBaseUrl(): URL | undefined {
   const configured = configuredOrigin(process.env.NEXT_PUBLIC_SITE_URL);
   if (process.env.NODE_ENV === "production" && !siteIsPreview()) {
     requireReleaseOrigin(process.env.NEXT_PUBLIC_SITE_URL);
   }
-  return configured ?? new URL("http://localhost:3485");
+  return configured ?? new URL(process.env.NODE_ENV === "production" ? releaseOrigin : "http://localhost:3485");
 }
 
 export function siteIsPreview() {
