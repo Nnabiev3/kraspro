@@ -4,6 +4,7 @@ import { site } from "@/data/site";
 import { heroPhotoForSharing } from "@/data/hero-photos";
 import { services, type Service } from "@/data/services";
 import { servicePhotos, projects, type Project } from "@/data/projects";
+import { reviewsForDisplay } from "@/data/reviews";
 import { pageMetadata } from "@/lib/seo";
 import { applyEditorialDefaults, homeDefaults, pageDocumentId, reviewsDefaults, serviceDefaults } from "./pages";
 import { footerDefaults, generalDefaults, headerDefaults, publicQuoteLabel } from "./settings";
@@ -34,7 +35,10 @@ export async function readPage<T extends object>(path: string, defaults: T) {
 }
 
 export const readHome = cache(() => readPage("/", homeDefaults));
-export const readReviews = cache(() => readPage("/reviews", reviewsDefaults));
+export const readReviews = cache(async () => {
+  const content = await readPage("/reviews", reviewsDefaults);
+  return { ...content, reviews: reviewsForDisplay(content.reviews, content.reviewBlockEnabled) };
+});
 
 export async function editedMetadata(path: string, defaults: { metaTitle: string; metaDescription: string }) {
   const [content, general] = await Promise.all([readPage(path, defaults), readGeneral()]);

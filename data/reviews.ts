@@ -44,3 +44,9 @@ export const reviews: Review[] = [
     text: "I have been using this company for my property projects for the last 10 years. For every project I’ve done, I have always hired them…",
   },
 ];
+
+/** Older CMS snapshots can contain an empty list that predates the curated reviews. */
+export function reviewsForDisplay(saved: Review[] | null | undefined, blockEnabled: boolean): Review[] {
+  if (Array.isArray(saved) && saved.length > 0) return saved;
+  return blockEnabled === true ? reviews : [];
+}
