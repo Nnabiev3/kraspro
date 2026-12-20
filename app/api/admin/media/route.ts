@@ -12,8 +12,8 @@ export async function GET(request: Request) {
     const offset = Number(query.get("offset") ?? 0);
     if (!Number.isSafeInteger(offset) || offset < 0) return json({ error: ru.loadError }, 400);
     return json(await listMedia(offset));
-  } catch (error) {
-    console.error("Photo list failed", error);
+  } catch {
+    console.error("Photo list failed");
     return json({ error: ru.loadError }, 503);
   }
 }
@@ -25,8 +25,8 @@ export async function POST(request: Request) {
     if ("item" in result) return json(result, 201);
     if (result.error === "invalid") return json({ error: ru.fileError }, 400);
     return json({ error: result.error === "unavailable" ? ru.mediaUnavailable : ru.uploadError }, 503);
-  } catch (error) {
-    console.error("Photo upload failed", error);
+  } catch {
+    console.error("Photo upload failed");
     return json({ error: ru.uploadError }, 503);
   }
 }
@@ -40,8 +40,8 @@ export async function DELETE(request: Request) {
     if (result === "used") return json({ error: ru.used }, 409);
     if (result === "unavailable") return json({ error: ru.mediaUnavailable }, 503);
     return json({ deleted: true });
-  } catch (error) {
-    console.error("Photo delete failed", error);
+  } catch {
+    console.error("Photo delete failed");
     return json({ error: ru.deleteError }, 503);
   }
 }

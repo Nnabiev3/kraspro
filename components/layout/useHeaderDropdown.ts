@@ -9,7 +9,7 @@ export function useHeaderDropdown(name: string, desktop: boolean) {
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const firstLink = useRef<HTMLAnchorElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const focusFirst = useRef(false);
   const pathname = usePathname();
 

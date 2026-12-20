@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { ru } from "@/lib/cms/strings.ru";
 import { login } from "./actions";
 
@@ -10,7 +11,7 @@ function LoginButton() {
 }
 
 export default function Login() {
-  const [message, action] = useFormState(login, "");
+  const [message, action] = useActionState(login, "");
   return <form action={action} className="cms-stack">
     <label className="cms-field"><span>{ru.password}</span><input type="password" name="password" autoComplete="current-password" required maxLength={1024} /></label>
     {message && <p role="alert" className="cms-error">{message}</p>}

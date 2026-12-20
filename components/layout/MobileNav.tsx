@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPhoneDisplay, phoneHref } from "@/lib/phone";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -95,8 +96,8 @@ export default function MobileNav({ navigation, quote, services, brand, phone }:
             {quote.label && <QuoteLink href={quote.href} onClick={close} className="button-primary flex min-h-14 w-full items-center justify-center gap-2 rounded-full px-5 text-center font-semibold">
               {quote.label} <ArrowDown aria-hidden="true" className="size-4" />
             </QuoteLink>}
-            {phone && <a href={"tel:" + phone.replace(/[^+\d]/g, "")} onClick={close} className="flex min-h-11 w-full items-center justify-center gap-2 font-semibold text-accent">
-              <Phone aria-hidden="true" className="size-[22px]" strokeWidth={1.75} /> Call {phone}
+            {phone && <a href={phoneHref(phone)} onClick={close} className="flex min-h-11 w-full items-center justify-center gap-2 font-semibold text-accent">
+              <Phone aria-hidden="true" className="size-[22px]" strokeWidth={1.75} /> Call {formatPhoneDisplay(phone)}
             </a>}
           </div>
         )}

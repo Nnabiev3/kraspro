@@ -1,3 +1,4 @@
+import { formatPhoneDisplay, phoneHref } from "@/lib/phone";
 import Image from "next/image";
 import Link from "next/link";
 import { Phone } from "lucide-react";
@@ -37,7 +38,7 @@ export default async function Header() {
         </nav>
         <div className="hidden shrink-0 items-center gap-3 min-[1200px]:flex min-[1301px]:gap-5">
           {(phone || license) && <div className="flex flex-col items-end leading-tight">
-            {phone && <a href={`tel:${phone}`} className="whitespace-nowrap font-semibold hover:underline">{phone}</a>}
+            {phone && <a href={phoneHref(phone)} className="whitespace-nowrap font-semibold hover:underline">{formatPhoneDisplay(phone)}</a>}
             {license && <span className="site-header-license whitespace-nowrap text-xs text-copy">MHIC #{general.licenseNumber}</span>}
           </div>}
           {quote.label && <QuoteLink href={quote.href} className="button-primary inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 font-semibold transition-colors min-[1301px]:px-5">
@@ -46,8 +47,8 @@ export default async function Header() {
         </div>
         {phone && isConfirmed(phone) && (
           <a
-            href={`tel:${phone.replace(/[^+\d]/g, "")}`}
-            aria-label={`Call ${header.brand || general.name}`}
+            href={phoneHref(phone)}
+            aria-label={`Call ${header.brand || general.name} at ${formatPhoneDisplay(phone)}`}
             className="site-header-call ml-auto inline-flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-wash/20 min-[1200px]:hidden"
           >
             <Phone aria-hidden="true" className="size-[22px]" strokeWidth={1.75} />

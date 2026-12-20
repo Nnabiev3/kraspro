@@ -49,8 +49,8 @@ export async function save(csrf: string, id: string, revision: number, values?: 
     return (row?.revision ?? 0) === revision && mediaIds(JSON.stringify(parsed.value)).length > 0
       ? { error: ru.mediaConflict } as const
       : { error: ru.conflict, conflict: true } as const;
-  } catch (error) {
-    console.error("Admin write failed", error);
+  } catch {
+    console.error("Admin write failed");
     return { error: ru.saveError } as const;
   }
 }

@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
+import { trustedClientAddress } from "../requestPolicy";
 import { storageReady } from "./storage";
 import { usesMysql } from "../storage/storageDriver";
 
@@ -26,8 +27,8 @@ async function passwordHash(password: string, token: string) {
   return hex(await crypto.subtle.sign("HMAC", key, encoder.encode(token)));
 }
 
-export function sameOrigin() {
-  const request = headers();
+export async function sameOrigin() {
+  const request = await headers();
   const origin = request.get("origin");
   const host = request.get("host");
   if (!origin || !host) return false;
@@ -43,7 +44,7 @@ export function sameOrigin() {
 }
 
 export async function editorSession() {
-  const token = cookies().get(cookie)?.value;
+  const token = (await cookies()).get(cookie)?.value;
   const password = editorPassword();
   if (!token || !password || !storageReady() || !/^[0-9a-f]{64}$/.test(token)) return null;
   const session = await passwordHash(password, token);
@@ -53,18 +54,18 @@ export async function editorSession() {
 }
 
 export async function validMutation(csrf: unknown) {
-  return sameOrigin() && typeof csrf === "string" && csrf === (await editorSession())?.csrf;
+  return await sameOrigin() && typeof csrf === "string" && csrf === (await editorSession())?.csrf;
 }
 
 async function claimLoginAttempt() {
-  const address = headers().get("x-forwarded-for")?.split(",").at(-1)?.trim() || "local";
+  const address = trustedClientAddress(await headers()) ?? "shared";
   const { claimMysqlLoginAttempt } = await import("../storage/mysqlAuth");
   return claimMysqlLoginAttempt(await hash(address));
 }
 
 export async function signIn(attempt: string) {
   const password = editorPassword();
-  if (!sameOrigin() || !password || !storageReady() || attempt.length > 1024) return "invalid";
+  if (!await sameOrigin() || !password || !storageReady() || attempt.length > 1024) return "invalid";
   const time = now();
   if (!await claimLoginAttempt()) return "limited";
 
@@ -78,17 +79,17 @@ export async function signIn(attempt: string) {
   const digest = await passwordHash(password, token);
   const { mysqlCreateSession } = await import("../storage/mysqlAuth");
   await mysqlCreateSession(digest, time, time + duration);
-  cookies().set(cookie, token, {
+  (await cookies()).set(cookie, token, {
     httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", maxAge: duration,
   });
   return "success";
 }
 
 export async function signOut(csrf: FormDataEntryValue | null) {
-  if (!sameOrigin() || typeof csrf !== "string") return;
+  if (!await sameOrigin() || typeof csrf !== "string") return;
   const auth = await editorSession();
   if (!auth || csrf !== auth.csrf) return;
   const { mysqlDeleteSession } = await import("../storage/mysqlAuth");
   await mysqlDeleteSession(auth.session);
-  cookies().delete(cookie);
+  (await cookies()).delete(cookie);
 }

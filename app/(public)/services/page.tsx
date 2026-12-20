@@ -1,7 +1,10 @@
+import HomeownerReviews from "@/components/sections/HomeownerReviews";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import ServiceGrid from "@/components/sections/ServiceGrid";
 import CTABand from "@/components/sections/CTABand";
-import Container from "@/components/ui/Container";
+import Hero from "@/components/sections/Hero";
+import { generatedHeroPhoto } from "@/data/hero-photos";
+import { deckCover } from "@/data/projects";
 import { servicesDefaults } from "@/lib/cms/pages";
 import { editedMetadata, readPage, readServices } from "@/lib/cms/public";
 
@@ -9,13 +12,14 @@ export const generateMetadata = () => editedMetadata("/services", servicesDefaul
 
 export default async function ServicesPage() {
   const [content, services] = await Promise.all([readPage("/services", servicesDefaults), readServices()]);
+  const background = generatedHeroPhoto("services");
   return <>
-    <Breadcrumbs current={{ label: "Services", href: "/services" }} />
-    <section className="bg-canvas py-10 md:py-16"><Container>
-      <h1 className="font-heading text-4xl font-semibold text-ink">{content.title}</h1>
-      <p className="mt-5 max-w-2xl text-lg text-copy">{content.introduction}</p>
-    </Container></section>
+    <Hero fullViewport eyebrow="KrasPro LLC · Maryland" title={content.title} description={content.introduction}
+      image={background ?? deckCover}
+      breadcrumb={<Breadcrumbs current={{ label: "Services", href: "/services" }} inline />}
+      workHref="#services" workLabel="Explore Services" />
     <ServiceGrid services={services} title={content.listTitle} />
+    <HomeownerReviews />
     <CTABand {...content.cta} />
   </>;
 }

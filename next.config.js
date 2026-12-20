@@ -1,8 +1,10 @@
+const { PHASE_PRODUCTION_SERVER } = require("next/constants");
+const { isPreview, requireReleaseOrigin } = require("./lib/site-origin.cjs");
+
 const cloudflare = process.env.KRASPRO_TARGET === "cloudflare";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: { instrumentationHook: !cloudflare },
   webpack(config, { webpack }) {
     config.module.rules.push({ test: /mysql-schema\.sql$/, type: "asset/source" });
     if (cloudflare) {
@@ -13,7 +15,35 @@ const nextConfig = {
     return config;
   },
   // Keep the review build separate from the existing development cache.
-  distDir: process.env.KRASPRO_PREVIEW === "1" ? "preview-build" : ".next",
+  distDir: isPreview(process.env) || process.env.KRASPRO_VERIFY_BUILD === "1" ? "preview-build" : ".next",
+  outputFileTracingRoot: __dirname,
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          ...(isPreview(process.env) ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; form-action 'self'" },
+        ],
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?:.+[.]workers[.]dev|.+[.]airoapp[.]ai)" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      ...["/admin/:path*", "/api/:path*"].map(source => ({
+        source,
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
+      })),
+    ];
+  },
   async redirects() {
     return [
       { source: "/services/decks-siding-fence", destination: "/services/deck-building", permanent: true },
@@ -26,4 +56,9 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+module.exports = phase => {
+  if (!isPreview(process.env) && phase === PHASE_PRODUCTION_SERVER) {
+    requireReleaseOrigin(process.env.NEXT_PUBLIC_SITE_URL);
+  }
+  return nextConfig;
+};

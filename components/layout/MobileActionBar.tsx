@@ -14,12 +14,14 @@ export default function MobileActionBar({ children }: { children: ReactNode }) {
     const actionBar = bar.current;
     const site = actionBar?.closest(".public-site");
     if (!actionBar || !site) return;
-    const hero = pathname === "/" ? site.querySelector(".home-hero") : null;
+    const hero = site.querySelector(".home-hero, .page-photo-hero--viewport");
+    const header = site.querySelector(".site-header");
     const targets = site.querySelectorAll(".quote-card, .service-page #quote, .site-footer");
 
+    const headerOffset = pathname === "/" ? 60 : (header?.getBoundingClientRect().height ?? 0);
     const heroObserver = hero && new IntersectionObserver(([entry]) => {
-      setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 60);
-    }, { rootMargin: "-60px 0px 0px" });
+      setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= headerOffset);
+    }, { rootMargin: `-${headerOffset}px 0px 0px` });
     if (hero && heroObserver) heroObserver.observe(hero);
 
     const intersections = new Map<Element, boolean>();
@@ -49,7 +51,7 @@ export default function MobileActionBar({ children }: { children: ReactNode }) {
   return (
     <div
       ref={bar}
-      data-home-actions-visible={pathname === "/" && pastHero ? "" : undefined}
+      data-hero-actions-visible={pastHero ? "" : undefined}
       data-content-near={contentNear ? "" : undefined}
       className="site-mobile-actions fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-line bg-panel px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden"
     >

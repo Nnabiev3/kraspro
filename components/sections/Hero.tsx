@@ -1,14 +1,15 @@
+import { phoneHref } from "@/lib/phone";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import ServiceJumpLink from "@/components/service/ServiceJumpLink";
-import { ArrowDown, ArrowUpRight, Check, MapPin, Phone } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin, Phone } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import { readSite } from "@/lib/cms/public";
 import { homeHero, homeHeroMobilePhoto } from "@/data/home";
 import { isConfirmed } from "@/data/site";
 import type { Service } from "@/data/services";
-import BusinessCredentials, { CredentialBar } from "./BusinessCredentials";
+import { CredentialBar } from "./BusinessCredentials";
 
 type HeroProps = {
   eyebrow: string;
@@ -16,26 +17,31 @@ type HeroProps = {
   description: string;
   image: Service["heroImage"];
   imageSize?: { width: number; height: number };
-  imageCaption?: string;
+  imageNote?: string;
   home?: boolean;
   workHref?: string;
+  workLabel?: string;
   quoteHref?: string;
+  quoteLabel?: string;
   mobileImage?: string;
   mobileDescription?: string;
   mobileQuoteLabel?: string;
   mobileWorkLabel?: string;
   reviewsHref?: string;
+  showCredentials?: boolean;
   servicePresentation?: boolean;
+  fullViewport?: boolean;
   breadcrumb?: ReactNode;
 };
 
-const trustKeys = ["licensed", "insured", "itemizedQuotes", "noCommissionSales"] as const;
 const mobileHeroMedia = "(width < 768px)";
 
 /** Introduces the page and its quote action, with a phone link when configured. */
 export default async function Hero({
-  eyebrow, title, description, image, imageSize, imageCaption, home = false, workHref, quoteHref = "/contact",
-  mobileImage, mobileDescription, mobileQuoteLabel, mobileWorkLabel, reviewsHref, servicePresentation = false, breadcrumb,
+  eyebrow, title, description, image, imageSize, imageNote, home = false,
+  workHref, workLabel = "See Our Work", quoteHref = "/contact", quoteLabel = "Schedule a Visit",
+  mobileImage, mobileDescription, mobileQuoteLabel, mobileWorkLabel, reviewsHref, showCredentials = true,
+  servicePresentation = false, fullViewport = servicePresentation, breadcrumb,
 }: HeroProps) {
   const site = await readSite();
   if (home) {
@@ -93,45 +99,37 @@ export default async function Hero({
   }
 
   return (
-    <section aria-labelledby="hero-title" className={servicePresentation ? "hero-surface service-hero" : "hero-surface py-10 md:py-16"}>
+    <section aria-labelledby="hero-title" className={`page-photo-hero contrast-block relative isolate flex flex-col overflow-hidden bg-navy${fullViewport ? " page-photo-hero--viewport" : ""}`}>
+      {!image.isPlaceholder && <figure className="page-photo-hero-backdrop absolute inset-0 -z-10">
+        <Image src={image.src} alt={image.alt} {...(imageSize ?? { fill: true })}
+          priority unoptimized={!/^\/images\/[\w./-]+\.(?:png|jpe?g|webp|avif)$/i.test(image.src)}
+          sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
+      </figure>}
       {breadcrumb}
-      <Container className={servicePresentation ? "service-hero-grid" : `grid items-center gap-10 lg:gap-16 ${image.isPlaceholder ? "" : "lg:grid-cols-2"}`}>
-        <div className={image.isPlaceholder ? "max-w-3xl" : undefined}>
-          <p className={servicePresentation ? "sr-only" : "mb-4 text-sm font-semibold uppercase tracking-widest text-accent"}>{eyebrow}</p>
-          <h1 id="hero-title" className={servicePresentation ? "service-title text-balance font-heading font-semibold" : "text-balance font-heading text-4xl font-semibold leading-tight sm:text-5xl xl:text-6xl"}>{title}</h1>
-          <p className={servicePresentation ? "service-hero-intro text-copy" : "mt-6 max-w-lg text-lg leading-relaxed text-copy"}>{description}</p>
-          <div className={servicePresentation ? "service-hero-actions" : "mt-8 flex flex-wrap gap-3"}>
-            {servicePresentation ? <ServiceJumpLink href={quoteHref} targetId="quote" className="button-primary inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 font-semibold">Schedule a Visit</ServiceJumpLink> : <Button href={quoteHref}>Schedule a Visit</Button>}
-            {workHref && <span className={servicePresentation ? "service-hero-secondary" : "contents"}><Button href={workHref} variant="secondary">See Our Work</Button></span>}
+      <Container className="page-photo-hero-main flex flex-1 items-center py-10 sm:py-14 lg:py-16">
+        <div className="w-full max-w-[42rem]">
+          <p className="page-photo-hero-eyebrow mb-4 flex items-center gap-2 text-sm font-semibold text-accent">
+            <MapPin aria-hidden="true" className="size-4 shrink-0" />{eyebrow}
+          </p>
+          <h1 id="hero-title" className="page-photo-hero-title text-balance font-heading font-bold text-white">{title}</h1>
+          <p className="page-photo-hero-description mt-4 max-w-xl text-pretty leading-relaxed text-copy sm:text-lg">{description}</p>
+          {imageNote && <p className="mt-3 text-xs leading-relaxed text-copy">{imageNote}</p>}
+          <div className="page-photo-hero-actions mt-6 flex flex-wrap gap-3">
+            {servicePresentation
+              ? <ServiceJumpLink href={quoteHref} targetId="quote" className="button-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 font-semibold">{quoteLabel}<ArrowUpRight aria-hidden="true" className="size-4" /></ServiceJumpLink>
+              : <Button href={quoteHref}>{quoteLabel}<ArrowUpRight aria-hidden="true" className="size-4" /></Button>}
+            {workHref && <Button href={workHref} variant="secondary">{workLabel}</Button>}
             {isConfirmed(site.phone) && (
-              <span className={servicePresentation ? "service-hero-secondary" : "contents"}><Button href={`tel:${site.phone}`} variant="secondary">
+              <Button href={phoneHref(site.phone)} variant="secondary">
                 <Phone aria-hidden="true" className="size-4" /> Call Us
-              </Button></span>
+              </Button>
             )}
           </div>
-          <BusinessCredentials {...site} className={servicePresentation ? "service-hero-credentials text-copy" : "mt-4 text-copy"} />
-          <ul className={"flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-copy " + (servicePresentation ? "mt-4 service-hero-secondary" : "mt-7")} aria-label="What you can expect">
-            {trustKeys.filter(key => site.trust[key]).map(key => (
-              <li key={key} className="flex items-center gap-1.5">
-                <Check aria-hidden="true" className="size-4 shrink-0 text-accent" />
-                {site.trustText[key]}
-              </li>
-            ))}
-          </ul>
         </div>
-        {!image.isPlaceholder && <figure className={servicePresentation ? "service-hero-photo relative overflow-hidden rounded-2xl bg-panel" : "relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-panel ring-1 ring-line"}>
-          <Image
-            src={image.src}
-            alt={image.alt}
-            {...(imageSize ?? { fill: true })}
-            priority
-            unoptimized
-            data-tone={image.tone}
-            className={`project-photo object-cover${imageSize ? " h-full w-full" : ""}`}
-          />
-          {imageCaption && <figcaption className="absolute bottom-3 right-3 rounded bg-navy/90 px-3 py-1 text-sm text-white">{imageCaption}</figcaption>}
-        </figure>}
       </Container>
+      {showCredentials && <Container className="page-photo-hero-credentials pb-5">
+        <CredentialBar {...site} reviewsHref={reviewsHref} />
+      </Container>}
     </section>
   );
 }

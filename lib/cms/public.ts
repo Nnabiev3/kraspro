@@ -1,10 +1,11 @@
 import "server-only";
 import { cache } from "react";
 import { site } from "@/data/site";
+import { heroPhotoForSharing } from "@/data/hero-photos";
 import { services, type Service } from "@/data/services";
 import { servicePhotos, projects, type Project } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
-import { homeDefaults, pageDocumentId, serviceDefaults } from "./pages";
+import { applyEditorialDefaults, homeDefaults, pageDocumentId, reviewsDefaults, serviceDefaults } from "./pages";
 import { footerDefaults, generalDefaults, headerDefaults, publicQuoteLabel } from "./settings";
 import { loadContent } from "./storage";
 
@@ -27,16 +28,18 @@ export async function readSite() {
   return { ...site, ...await readGeneral() };
 }
 
-export function readPage<T extends object>(path: string, defaults: T) {
-  return loadContent(pageDocumentId(path), defaults);
+export async function readPage<T extends object>(path: string, defaults: T) {
+  const content = await loadContent(pageDocumentId(path), defaults);
+  return applyEditorialDefaults(path, content, defaults);
 }
 
 export const readHome = cache(() => readPage("/", homeDefaults));
+export const readReviews = cache(() => readPage("/reviews", reviewsDefaults));
 
 export async function editedMetadata(path: string, defaults: { metaTitle: string; metaDescription: string }) {
   const [content, general] = await Promise.all([readPage(path, defaults), readGeneral()]);
   const share = (content as typeof content & { shareImage?: { src: string; alt: string } }).shareImage;
-  return pageMetadata(content.metaTitle, content.metaDescription, path, general.name, share);
+  return pageMetadata(content.metaTitle, content.metaDescription, path, general.name, share?.src ? share : heroPhotoForSharing(path));
 }
 
 export function preservePhotoDetails(photos: Project[], originals: readonly Project[] = projects) {

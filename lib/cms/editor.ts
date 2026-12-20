@@ -87,6 +87,6 @@ export function validateDocument(id: string, value: unknown) {
   const parsed = fieldSchema("", definition.defaults).safeParse(value);
   if (parsed.success) return { value: parsed.data as Fields } as const;
   const issue = parsed.error.issues[0];
-  const path = issue.path.map((key, index) => typeof key === "number" ? String(key + 1) : labelFor(key, String(issue.path[index - 2] ?? ""))).join(" / ");
-  return { error: path ? path + ". " + issue.message : ru.validation.review, field: issue.path.join(".") } as const;
+  const path = issue.path.map((key, index) => typeof key === "number" ? String(key + 1) : labelFor(String(key), String(issue.path[index - 2] ?? ""))).join(" / ");
+  return { error: path ? path + ". " + issue.message : ru.validation.review, field: issue.path.map(String).join(".") } as const;
 }

@@ -11,7 +11,7 @@ export const pikesville: CityResearch = {
   lead: { text: "A Pikesville remodel might start with an older facade in Sudbrook Park or with an interior layout in a building with several homes. The local housing profile gives you a starting point for the questions to ask about your own property.", sourceUrl: housing },
   zips: [{ text: "21208", sourceUrl: "https://bcpl.info/locations/pikesville" }],
   neighborhoods: [
-    { name: "Sudbrook Park", oneLineNote: "Maryland Historical Trust documents Shingle Style houses and recurring gambrel roofs in the historic district.", sourceUrl: sudbrook },
+    { name: "Sudbrook Park", oneLineNote: "Most houses documented in the historic district date from the mid-1890s to the mid-1910s. Gambrel roofs often extend over porches.", sourceUrl: sudbrook },
     { name: "Ralston", oneLineNote: "This subdivision was laid out in the late nineteenth century and includes the county-listed Hefter-Hamburger Bungalow.", sourceUrl: "https://www.baltimorecountymd.gov/files/Documents/Planning/historic/landmarkbooklet.pdf" },
     { name: "Colonial Village", oneLineNote: "The Pikesville-Greenspring Community Coalition traces the neighborhood to the 1930s and 1940s.", sourceUrl: "https://www.pikesvillegreenspring.org/member-organizations" },
   ],

@@ -7,7 +7,6 @@ import { locationPath } from "@/data/locations";
 import { getGeoRoutes } from "@/data/service-locations";
 import { cityDefaults, cityHubDefaults, geoServiceDefaults } from "@/lib/cms/pages";
 import { editedMetadata, readPage, readService } from "@/lib/cms/public";
-import { siteBaseUrl } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -19,35 +18,27 @@ function resolve(slug: string) {
   return getGeoRoutes().find(item => item.path === `/${slug}`);
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const city = findCityHub(`/${params.slug}`);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const city = findCityHub(`/${slug}`);
   if (city) {
-    const index = isHubIndexable(city);
-    if (!index && process.env.SITE_ENV === "production") notFound();
-    return {
-      ...await editedMetadata(locationPath(city), cityHubDefaults(city)),
-      robots: {
-        index: index && !siteBaseUrl()?.hostname.endsWith(".workers.dev"),
-        follow: index,
-      },
-    };
+    const metadata = await editedMetadata(locationPath(city), cityHubDefaults(city));
+    return isHubIndexable(city) ? metadata : { ...metadata, robots: { index: false, follow: true } };
   }
-  const route = resolve(params.slug);
+  const route = resolve(slug);
   if (!route) return {};
   const metadata = await editedMetadata(route.path, route.kind === "location" ? cityDefaults(route.location) : geoServiceDefaults(route.entry, route.location, route.service));
-  if (route.kind === "service" && route.entry.localGuide?.indexable === false) {
+  if (route.status !== "published" || (route.kind === "service" && route.entry.localGuide?.indexable === false)) {
     return { ...metadata, robots: { index: false, follow: true } };
   }
   return metadata;
 }
 
-export default async function GeoPage({ params }: { params: { slug: string } }) {
-  const city = findCityHub(`/${params.slug}`);
-  if (city) {
-    if (!isHubIndexable(city) && process.env.SITE_ENV === "production") notFound();
-    return <CityHubLayout city={city} />;
-  }
-  const route = resolve(params.slug);
+export default async function GeoPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const city = findCityHub(`/${slug}`);
+  if (city) return <CityHubLayout city={city} />;
+  const route = resolve(slug);
   if (!route) notFound();
   if (route.kind === "location") {
     const content = await readPage(route.path, cityDefaults(route.location));

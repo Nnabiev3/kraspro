@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPhoneDisplay, phoneHref } from "@/lib/phone";
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { otherService, quoteSchema } from "@/lib/validators";
@@ -128,7 +129,7 @@ export default function QuoteFormFields({ options, phone, sourcePage, defaultSer
   }
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate className="space-y-4 quote-visit-form" data-mobile-quote-step={step}>
+    <form method="post" action="/api/quote" encType="multipart/form-data" ref={formRef} onSubmit={submit} noValidate className="space-y-4 quote-visit-form" data-mobile-quote-step={step}>
       <div hidden className="quote-step-only">
         <p role="status" className="text-sm font-normal text-muted">Step {step} of 2</p>
         <div aria-hidden="true" className="mt-2 grid grid-cols-2 gap-2">
@@ -180,7 +181,7 @@ export default function QuoteFormFields({ options, phone, sourcePage, defaultSer
       {step === 2 && <button type="button" hidden disabled={pending} onClick={() => changeStep(1)} className="quote-step-only quote-visit-back font-semibold">
         <ChevronLeft aria-hidden="true" className="size-4" /> Back
       </button>}
-      {phone && <p data-quote-fields="contact">Prefer to talk? Call <a className="underline underline-offset-4" href={"tel:" + phone.replace(/[^+\d]/g, "")}>{phone}</a></p>}
+      {phone && <p data-quote-fields="contact">Prefer to talk? Call <a className="underline underline-offset-4" href={phoneHref(phone)}>{formatPhoneDisplay(phone)}</a></p>}
       <p role="status" aria-live="polite" hidden={!status}>{status}</p>
     </form>
   );

@@ -1,4 +1,4 @@
-export type Review = { name: string; date: string; service: string; rating: number; text: string };
+export type Review = { name: string; date: string; service: string; rating: number; text: string; photoUrl?: string };
 
 export const reviews: Review[] = [
   {

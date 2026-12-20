@@ -1,9 +1,9 @@
-import { hubBusiness } from "./business";
+import { isConfirmed, site } from "./site";
 import { catonsville } from "./cities/catonsville";
 import { pikesville } from "./cities/pikesville";
 import { towson } from "./cities/towson";
 import type { CityResearch } from "./cities/types";
-import { locationPath } from "./locations";
+import { locations, locationPath } from "./locations";
 
 export const ACTIVE_WAVE = 1;
 
@@ -28,7 +28,7 @@ export function hubDraftReasons(city: CityHub) {
     (!city.housingProfile.text.trim() || !city.housingProfile.sourceUrls.length) && "sourced housing profile",
     city.localIssues.filter(issue => !issue.needsTradeReview).length < 3 && "three contractor-approved local issues",
     city.faq.filter(question => !question.needsTradeReview).length < 3 && "three contractor-approved local questions",
-    !hubBusiness.phone?.trim() && "confirmed business phone",
+    (!isConfirmed(site.phone) || !site.phone.trim()) && "confirmed business phone",
     (city.wave === null || city.wave > ACTIVE_WAVE) && "active publication wave",
   ].filter(reason => typeof reason === "string");
 }
@@ -39,5 +39,6 @@ export function isHubIndexable(city: CityHub) {
 
 export function publicCityHubHref(href: string) {
   const city = findCityHub(href.split(/[?#]/, 1)[0].replace(/\/$/, ""));
-  return city && !isHubIndexable(city) ? `/service-areas#${city.slug}` : href;
+  return city && !locations.some(location => location.slug === city.slug && location.status !== "draft")
+    ? `/service-areas#${city.slug}` : href;
 }

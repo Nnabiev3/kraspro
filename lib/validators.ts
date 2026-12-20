@@ -9,7 +9,7 @@ export const quoteSchema = z.object({
     "Enter a valid phone number.",
   ),
   email: z.string().trim().email("Enter a valid email address.").max(254),
-  service: z.string({ required_error: "Select a service." }).trim().min(1, "Select a service.").max(120),
+  service: z.string({ error: issue => issue.input === undefined ? "Select a service." : undefined }).trim().min(1, "Select a service.").max(120),
   description: z.string().trim().min(1, "Enter your project details.").max(5000),
   sourcePage: z.string().trim().max(300).refine(
     value => value === "" || /^\/(?!\/)[a-zA-Z0-9/_-]*$/.test(value),

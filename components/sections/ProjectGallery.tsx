@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { projects, type Project } from "@/data/projects";
+import { projects, visibleProjectPhotos, type Project } from "@/data/projects";
 
 type ProjectGalleryProps = {
   photos?: readonly Project[];
@@ -21,7 +21,7 @@ const mobileProjectLimit = 4;
 
 /** Shows published projects and opens a larger view of each photo. */
 export default function ProjectGallery({ photos = projects, title = "Exterior Projects", id, home = false, pageHeading = false, variant }: ProjectGalleryProps) {
-  const publishedProjects = photos.filter(project => !project.isPlaceholder);
+  const publishedProjects = visibleProjectPhotos(photos);
   const serviceGallery = variant === "service";
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogTitleId = useId();

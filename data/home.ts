@@ -11,7 +11,7 @@ export const homeFeaturedServices = [
 });
 
 export const homeFinancing = {
-  title: "0% Financing Available",
+  title: "Ask About Project Financing",
   steps: ["Ask us about financing", "Apply with the lender", "Schedule the work"],
   disclosure: "Subject to credit approval. Terms apply.",
   linkLabel: "Explore Financing",
@@ -19,13 +19,14 @@ export const homeFinancing = {
 
 const financingQuestion = "Do you offer financing?";
 const priorFinancingAnswer = "Contact us to discuss financing availability. Financing is subject to credit approval.";
-const financingAnswer = `Yes, 0% financing is available. Ask us about financing, apply with the lender, and schedule the work. ${homeFinancing.disclosure}`;
+const legacyPromotionalAnswer = "Yes, 0% financing is available. Ask us about financing, apply with the lender, and schedule the work. Subject to credit approval. Terms apply.";
+const financingAnswer = "Ask us which financing options may be available for your project. The project request is not a credit application; any application is separate and goes through the lender. Availability and terms are subject to credit approval.";
 
 /** Refreshes the previous default while preserving edits made by the owner. */
 export function updateHomeFinancingFaq<T>(faqs: T[]): T[] {
   return faqs.map(faq =>
     faq && typeof faq === "object" && "question" in faq && "answer" in faq &&
-    faq.question === financingQuestion && faq.answer === priorFinancingAnswer
+    faq.question === financingQuestion && (faq.answer === priorFinancingAnswer || faq.answer === legacyPromotionalAnswer)
       ? { ...faq, answer: financingAnswer }
       : faq,
   );

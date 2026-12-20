@@ -1,3 +1,4 @@
+import { isIP } from "node:net";
 import { createPool, type Pool } from "mysql2/promise";
 import schema from "./mysql-schema.sql";
 
@@ -50,14 +51,25 @@ async function connect() {
   if (!/^\d+$/.test(configuredPort) || !Number.isInteger(port) || port < 1 || port > 65535) {
     throw Object.assign(new Error("Invalid DB_PORT."), { code: "MYSQL_CONFIG_PORT" });
   }
+  const ca = process.env.DB_TLS_CA?.trim().replace(/\\n/g, "\n");
+  const mode = process.env.DB_TLS_STRICT?.trim();
+  if (mode && mode !== "1" && mode !== "0") {
+    throw Object.assign(new Error("Invalid DB_TLS_STRICT."), { code: "MYSQL_CONFIG_TLS" });
+  }
+  const strict = Boolean(ca) || mode === "1";
+  const host = required("DB_HOST");
+  // mysql2 omits the hostname identity check for IP literals.
+  if (strict && isIP(host)) {
+    throw Object.assign(new Error("Strict TLS requires a DNS hostname."), { code: "MYSQL_CONFIG_TLS_HOST" });
+  }
   const options = {
-    host: required("DB_HOST"),
+    host,
     port,
     database: required("DB_NAME"),
     user: required("DB_USER"),
     password: required("DB_PASSWORD"),
-    // GoDaddy Node.js Hosting guide: use this TLS setting only for the MySQL pool.
-    ssl: { rejectUnauthorized: false },
+    // GoDaddy compatibility is limited to this pool. A configured CA always enforces verification.
+    ssl: { rejectUnauthorized: strict, verifyIdentity: strict, ...(ca ? { ca } : {}) },
     charset: "utf8mb4",
     connectionLimit: 5,
     connectTimeout: 10000,

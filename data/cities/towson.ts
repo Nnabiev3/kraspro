@@ -2,6 +2,7 @@ import { baltimoreCountyPermits, type CityResearch } from "./types";
 
 const housing = "https://planning.maryland.gov/MSDC/Documents/American_Community_Survey/2020-2024/PLACE_2478425_ACS_2020-2024.PDF";
 const anneslie = "https://apps.mht.maryland.gov/nr/NRDetail.aspx?NRID=1610";
+const rodgersForge = "https://apps.mht.maryland.gov/nr/NRDetail.aspx?NRID=1567";
 const stoneleigh = "https://apps.mht.maryland.gov/NR/NRDetail.aspx?COUNTY=Baltimore+County&FROM=NRHDCountyList.aspx&NRID=1429&mapLocation=nrb1429.jpg&propertyName=Stoneleigh+Historic+District";
 const postal = "https://www.uspsoig.gov/es/node/9897";
 const stateMap = "https://planning.maryland.gov/Redistricting/Documents/2020Maps/Leg/2022-Legislative-District43.pdf";
@@ -15,7 +16,7 @@ export const towson: CityResearch = {
   zips: [{ text: "21204", sourceUrl: postal }, { text: "21286", sourceUrl: postal }],
   neighborhoods: [
     { name: "Anneslie", oneLineNote: "Detached homes east of York Road include bungalows and Cape Cods.", sourceUrl: anneslie },
-    { name: "Rodgers Forge", oneLineNote: "This early twentieth-century neighborhood was developed with groups of brick rowhouses.", sourceUrl: anneslie },
+    { name: "Rodgers Forge", oneLineNote: "The historic district is largely made up of rowhouses built between 1931 and 1957.", sourceUrl: rodgersForge },
     { name: "Stoneleigh", oneLineNote: "The original subdivision included tree-lined, curving streets near York Road.", sourceUrl: stoneleigh },
   ],
   housingProfile: {

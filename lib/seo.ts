@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import { isConfirmed, site } from "@/data/site";
+import { site } from "@/data/site";
+import { configuredOrigin, isPreview, requireReleaseOrigin } from "./site-origin.cjs";
 
 export function siteBaseUrl(): URL | undefined {
-  for (const candidate of [process.env.NEXT_PUBLIC_SITE_URL, site.siteUrl]) {
-    if (!candidate || !isConfirmed(candidate)) continue;
-    try {
-      const url = new URL(candidate);
-      if (["https:", "http:"].includes(url.protocol) && !url.username && !url.password) {
-        return new URL(url.origin);
-      }
-    } catch {
-      // Ignore invalid owner configuration without publishing a guessed URL.
-    }
+  const configured = configuredOrigin(process.env.NEXT_PUBLIC_SITE_URL);
+  if (process.env.NODE_ENV === "production" && !siteIsPreview()) {
+    requireReleaseOrigin(process.env.NEXT_PUBLIC_SITE_URL);
   }
+  return configured ?? new URL("http://localhost:3485");
+}
+
+export function siteIsPreview() {
+  return isPreview(process.env);
 }
 
 export function absoluteUrl(path: string): string | undefined {

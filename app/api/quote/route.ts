@@ -2,23 +2,20 @@ import { NextResponse } from "next/server";
 import { otherService, quoteSchema } from "@/lib/validators";
 import { readServices } from "@/lib/cms/public";
 import { sendEmail } from "@/lib/godaddy-mail";
+import { acceptsQuoteOrigin } from "@/lib/requestPolicy";
+import { claimQuote } from "@/lib/storage/quoteLimit";
 
 export const runtime = "nodejs";
-const attempts = new Map<string, { count: number; expires: number }>();
-const windowMs = 10 * 60 * 1000;
-const maximumBody = 2 * 1024 * 1024;
+const maximumBody = 64 * 1024;
 const deliveryError = "We could not submit your request. Please try again.";
 const validationError = "Please check your contact and project details.";
 
-/** Accepts quote requests; rate limits are local to each server instance. */
 export async function POST(request: Request) {
-  const now = Date.now();
-  for (const [key, value] of attempts) if (value.expires <= now) attempts.delete(key);
-  const address = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const previous = attempts.get(address);
-  if (previous && previous.count >= 5) return NextResponse.json({ message: "Too many requests. Please try again later." }, { status: 429 });
-  attempts.set(address, { count: (previous?.count || 0) + 1, expires: previous?.expires || now + windowMs });
-
+  if (!acceptsQuoteOrigin(request.headers)) return NextResponse.json({ message: validationError }, { status: 403 });
+  const type = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (type !== "multipart/form-data" && type !== "application/x-www-form-urlencoded") {
+    return NextResponse.json({ message: validationError }, { status: 415 });
+  }
   const size = Number(request.headers.get("content-length"));
   if (size > maximumBody) return NextResponse.json({ message: "Request is too large." }, { status: 413 });
   try {
@@ -39,12 +36,27 @@ export async function POST(request: Request) {
     const body = Buffer.concat(chunks.map(chunk => Buffer.from(chunk)));
     const data = await new Request(request.url, { method: "POST", headers: request.headers, body }).formData();
     if (data.get("company_website")) return NextResponse.json({ message: deliveryError }, { status: 400 });
+    const keys = new Set<string>();
+    for (const [key, value] of data) {
+      if (typeof value !== "string" || keys.has(key) || (key !== "company_website" && !Object.hasOwn(quoteSchema.shape, key))) {
+        return NextResponse.json({ message: validationError }, { status: 400 });
+      }
+      keys.add(key);
+    }
     const parsed = quoteSchema.safeParse(Object.fromEntries(data));
     if (!parsed.success) {
       return NextResponse.json({ message: validationError, fieldErrors: parsed.error.flatten().fieldErrors }, { status: 400 });
     }
 
     const { name, phone, email, service, description, sourcePage } = parsed.data;
+    try {
+      if (!await claimQuote(request.headers)) {
+        return NextResponse.json({ message: "Too many requests. Please try again later." }, { status: 429 });
+      }
+    } catch {
+      console.error("Quote quota unavailable");
+      return NextResponse.json({ message: deliveryError }, { status: 503 });
+    }
     const serviceLabel = service === otherService ? "Other" : (await readServices()).find(item => item.slug === service)?.navLabel;
     if (!serviceLabel) {
       return NextResponse.json({ message: validationError, fieldErrors: { service: ["Select a service."] } }, { status: 400 });
@@ -74,8 +86,8 @@ export async function POST(request: Request) {
         text,
         replyTo: email,
       });
-    } catch (error) {
-      console.error("Quote email failed", error);
+    } catch {
+      console.error("Quote email failed");
       return NextResponse.json({ message: deliveryError }, { status: 502 });
     }
 

@@ -1,3 +1,4 @@
+import { formatPhoneDisplay, phoneHref } from "@/lib/phone";
 import { ArrowUpRight, ClipboardList, Mail, Phone } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -7,7 +8,7 @@ type ContactProps = { title: string; callLabel: string; formLabel: string; email
 
 export default function HomeContact({ title, callLabel, formLabel, emailLabel, phone, email }: ContactProps) {
   const actions = [
-    ...(isConfirmed(phone) ? [{ href: `tel:${phone.replace(/[^+\d]/g, "")}`, label: callLabel, detail: phone, Icon: Phone }] : []),
+    ...(isConfirmed(phone) ? [{ href: phoneHref(phone), label: callLabel, detail: formatPhoneDisplay(phone), Icon: Phone }] : []),
     { href: "#quote", label: formLabel, detail: "", Icon: ClipboardList },
     ...(isConfirmed(email) ? [{ href: `mailto:${email}`, label: emailLabel, detail: email, Icon: Mail }] : []),
   ];

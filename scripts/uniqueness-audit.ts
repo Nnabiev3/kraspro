@@ -67,7 +67,10 @@ async function main() {
   };
   if (source) {
     // Load the same route and component tree without a server or a webpack build.
-    // This mode uses repository defaults and does not connect to production D1.
+    // Source mode verifies release output with repository defaults and no database or network.
+    process.env.NEXT_PUBLIC_SITE_URL = requireFromProject("./lib/site-origin.cjs").releaseOrigin;
+    delete process.env.KRASPRO_PREVIEW;
+    delete process.env.SITE_ENV;
     const ts = requireFromProject("typescript") as typeof import("typescript");
     const Module = requireFromProject("node:module");
     const fs = requireFromProject("node:fs") as typeof import("node:fs");
@@ -92,6 +95,7 @@ async function main() {
     const { getGeoRoutes } = requireFromProject("./data/service-locations.ts") as typeof import("../data/service-locations");
     const { default: GeoPage, generateMetadata } = requireFromProject("./app/(public)/[slug]/page.tsx") as typeof import("../app/(public)/[slug]/page");
     const { default: sitemap } = requireFromProject("./app/sitemap.ts") as typeof import("../app/sitemap");
+    const { default: LocalBusinessJsonLd } = requireFromProject("./components/seo/LocalBusinessJsonLd.tsx") as typeof import("../components/seo/LocalBusinessJsonLd");
     const inSitemap = new Set(sitemap().map(item => new URL(item.url).pathname));
     routes = getGeoRoutes().flatMap(route => route.kind === "service" ? [{ path: route.path, service: route.service.slug }] : []);
 
@@ -106,9 +110,9 @@ async function main() {
       return React.cloneElement(node, undefined, await resolveServerComponents(node.props.children));
     }
     load = async path => {
-      const params = { slug: path.slice(1) };
+      const params = Promise.resolve({ slug: path.slice(1) });
       const [tree, metadata] = await Promise.all([GeoPage({ params }), generateMetadata({ params })]);
-      const content = await resolveServerComponents(tree);
+      const [content, company] = await Promise.all([resolveServerComponents(tree), LocalBusinessJsonLd()]);
       const title = typeof metadata.title === "string" ? metadata.title : "";
       const robots = typeof metadata.robots === "object" && metadata.robots?.index === false ? "noindex" : "";
       return renderToStaticMarkup(React.createElement(React.Fragment, null,
@@ -119,6 +123,7 @@ async function main() {
         React.createElement("meta", { property: "og:description", content: metadata.openGraph?.description ?? "" }),
         React.createElement("link", { rel: "canonical", href: String(metadata.alternates?.canonical ?? "") }),
         React.createElement("meta", { name: "geo-audit-sitemap", content: String(inSitemap.has(path)) }),
+        company,
         React.createElement("main", null, content),
       ));
     };
@@ -179,19 +184,22 @@ async function main() {
     const socialTitle = html.querySelector('meta[property="og:title"]')?.getAttribute("content");
     const socialDescription = html.querySelector('meta[property="og:description"]')?.getAttribute("content");
     const sitemapMember = html.querySelector('meta[name="geo-audit-sitemap"]')?.getAttribute("content");
-    const structured = main.querySelectorAll('script[type="application/ld+json"]').map(item => JSON.parse(item.innerHTML));
+    const structured = html.querySelectorAll('script[type="application/ld+json"]').map(item => JSON.parse(item.innerHTML));
     const faq = main.querySelectorAll("details").map(item => ({
       question: whitespace(item.querySelector("summary")?.text ?? ""),
       answer: whitespace(item.querySelector("p")?.text ?? ""),
     }));
     const structuredFaq = structured.find(item => item["@type"] === "FAQPage")?.mainEntity ?? [];
     const cityService = structured.find(item => item["@type"] === "Service");
-    const cityBusiness = structured.find(item => item["@type"] === "GeneralContractor" && item.areaServed?.["@type"] === "City");
+    const businesses = structured.filter(item => item["@type"] === "GeneralContractor");
     const breadcrumb = structured.find(item => item["@type"] === "BreadcrumbList");
     const faqMatches = structuredFaq.length === faq.length && faq.every((item, index) =>
       whitespace(structuredFaq[index].name) === item.question
       && whitespace(structuredFaq[index].acceptedAnswer.text) === item.answer);
     for (const element of main.querySelectorAll("script, style, form, [hidden], [aria-hidden=true], .sr-only")) element.remove();
+    // City navigation is identical by design; its actual links are checked separately above.
+    const prose = parse(main.innerHTML);
+    for (const list of prose.querySelectorAll("[data-service-areas] .service-areas-cities")) list.remove();
     const sections = main.querySelectorAll("section").map(section => ({
       name: whitespace(section.querySelector("h1, h2")?.text ?? "Untitled"),
       text: visibleText(section),
@@ -204,12 +212,13 @@ async function main() {
       neighboringLinks: neighboringLinks.length, relatedLinks: relatedLinks.length,
       genericServiceLink: links.has(`/services/${service}`),
       citySchema: cityService?.areaServed?.name === `${city}, Maryland`
-        && cityBusiness?.areaServed?.name === `${city}, Maryland`
+        && businesses.length === 1 && Boolean(businesses[0]["@id"])
+        && cityService?.provider?.["@id"] === businesses[0]["@id"]
         && breadcrumb?.itemListElement?.at(-1)?.item === canonical,
       introWords: words(main.querySelector("h1 + p")?.text ?? "").length,
       proseWords: [...new Set(main.querySelectorAll("section p, section dd").map(item => whitespace(item.text)))]
         .reduce((total, item) => total + words(item).length, 0),
-      tokens: words(visibleText(main)),
+      tokens: words(visibleText(prose)),
     };
   }
 

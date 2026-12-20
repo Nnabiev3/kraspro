@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Admin links intentionally use fresh document loads. */
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ExternalLink, FileText, Images, LayoutPanelTop, LogOut, Menu, Settings2 } from "lucide-react";
@@ -23,8 +24,9 @@ const sections = [
 ] as const;
 
 const pagePanels: Panel[] = [
+  { title: "Блок отзывов на сайте", keys: ["reviewBlockEnabled", "reviewBlockTitle", "reviewBlockLinkLabel", "reviewBlockAutoplay", "reviews"], hint: "Настройки общие для всех публичных страниц. В слайдере до шести свежих записей. Рейтинг и URL профиля Google меняются в общих настройках." },
   { title: ru.hero, keys: ["hero", "homeHeroMobileImage", "homeHeroMobile", "title", "h1", "heroSubhead", "introduction", "heroImage"], hint: ru.heroHint },
-  { title: ru.content, keys: ["introduction", "approach", "story", "contactsTitle", "nextTitle", "nextDescription", "coverageLink", "disclosure", "emptyText", "reviews", "navLabel", "introTitle", "intro", "subServices", "benefitsTitle", "benefits", "related", "featured", "quoteTitle", "quoteDescription", "commitments", "areasTitle", "areasDescription", "listTitle", "listDescription", "communitiesTitle", "coverageNote", "limitsTitle", "limits", "planningTitle", "planningText", "focusTitle", "paragraphs", "checklist", "examples", "sampleReviews", "housingText", "permitText", "historicText", "addressText", "issues", "neighborhoods", "localHomes", "localNotes"] },
+  { title: ru.content, keys: ["introduction", "approach", "story", "contactsTitle", "nextTitle", "nextDescription", "coverageLink", "disclosure", "emptyText", "navLabel", "introTitle", "intro", "subServices", "benefitsTitle", "benefits", "related", "featured", "quoteTitle", "quoteDescription", "commitments", "areasTitle", "areasDescription", "listTitle", "listDescription", "communitiesTitle", "coverageNote", "limitsTitle", "limits", "planningTitle", "planningText", "focusTitle", "paragraphs", "checklist", "examples", "sampleReviews", "housingText", "permitText", "historicText", "addressText", "issues", "neighborhoods", "localHomes", "localNotes"] },
   { title: ru.gallery, keys: ["galleryTitle", "gallery", "image", "caption"] },
   { title: ru.process, keys: ["processTitle", "process"] },
   { title: ru.faq, keys: ["faqTitle", "faqs", "hubFaqs"] },
@@ -43,7 +45,7 @@ function panelsFor(id: string, defaults: object): Panel[] {
     return { ...panel, title: panel.title === ru.content && ("intro" in defaults || "focusTitle" in defaults) ? ru.serviceContent : panel.title, keys: visible };
   });
   const unassigned = keys.filter(key => !used.has(key));
-  if (unassigned.length) panels[1].keys.push(...unassigned);
+  if (unassigned.length) panels.find(panel => panel.title === ru.content || panel.title === ru.serviceContent)?.keys.push(...unassigned);
   return panels.filter(panel => panel.keys.length);
 }
 
@@ -65,8 +67,8 @@ function Navigation({ section, csrf }: { section: string; csrf: string }) {
   </>;
 }
 
-export default async function AdminPage({ searchParams }: { searchParams: { section?: string | string[]; page?: string | string[] } }) {
-  const auth = await editorSession().catch(error => { console.error("Admin session read failed", error); return null; });
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ section?: string | string[]; page?: string | string[] }> }) {
+  const auth = await editorSession().catch(() => { console.error("Admin session read failed"); return null; });
   if (!auth) return <main className="cms cms-login" lang="ru">
     <div className="cms-card cms-stack"><Brand /><h1>{ru.login}</h1>
       {editorPassword() && storageReady() ? <Login /> : <p role="status">{ru.unavailable}</p>}
@@ -74,13 +76,14 @@ export default async function AdminPage({ searchParams }: { searchParams: { sect
     </div>
   </main>;
 
-  const requested = typeof searchParams.section === "string" ? searchParams.section : "";
+  const query = await searchParams;
+  const requested = typeof query.section === "string" ? query.section : "";
   const section = ["general", "header", "footer", "media"].includes(requested) ? requested : "pages";
-  const path = section === "pages" && typeof searchParams.page === "string" ? searchParams.page : undefined;
+  const path = section === "pages" && typeof query.page === "string" ? query.page : undefined;
   const id = section === "pages" ? path && "page:" + path : section;
   const definition = id ? getDefinition(id) : undefined;
-  const initial = definition && id ? await getEditorDocument(id, definition.defaults).catch(error => {
-    console.error("Admin document load failed", error);
+  const initial = definition && id ? await getEditorDocument(id, definition.defaults).catch(() => {
+    console.error("Admin document load failed");
     return undefined;
   }) : undefined;
 

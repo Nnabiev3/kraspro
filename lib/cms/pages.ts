@@ -2,13 +2,15 @@ import { homeFaqs, homeFeaturedServices, homeFinancing, homeHero, homeHeroMobile
 import { locationPath, type Location } from "@/data/locations";
 import { cityHubs, findCityHub, type CityHub } from "@/data/geo";
 import { deckCover, projects, servicePhotos, type Photo } from "@/data/projects";
+import { projectFaqsForCity } from "@/data/city-project-faqs";
+import { editorialSteps } from "@/data/service-city-process";
 import { projectGuides } from "@/data/geo-guide-defaults";
 import { ru } from "./strings.ru";
 import type { HomeCredentialIcon } from "./fields";
 import { reviews } from "@/data/reviews";
 import { getGeoRoutes, type ServiceLocation, type ServiceLocationArea } from "@/data/service-locations";
 import { services, type Service } from "@/data/services";
-import { isConfirmed, site } from "@/data/site";
+import { isConfirmed, site, serviceAreasCopy } from "@/data/site";
 
 const image = ({ src, alt }: Photo) => ({ src, alt });
 const gallery = (slug: string) => (servicePhotos[slug] ?? []).filter(photo => !photo.isPlaceholder).map(({ title, src, alt }) => ({ title, src, alt }));
@@ -25,7 +27,7 @@ export const homeDefaults = {
     sinceIcon: "calendar" as HomeCredentialIcon,
     insurance: "$1,000,000 liability insurance",
     insuranceIcon: "shield-check" as HomeCredentialIcon,
-    financingLabel: "0% financing",
+    financingLabel: "Financing options",
   },
   badgesTitle: "Credentials and Coverage",
   homeBadges: [
@@ -47,9 +49,9 @@ export const homeDefaults = {
   },
   homeFinancing,
   homeAreas: {
-    title: "Where We Work",
-    description: "Based in {location}. Ask us about your project and location.",
-    mapTitle: "Map of Maryland Service Areas",
+    title: serviceAreasCopy.heading,
+    description: serviceAreasCopy.subheading,
+    mapTitle: String(serviceAreasCopy.mapTitle),
   },
   homeWeather: {
     title: "What Maryland Weather Does to Your Home’s Exterior",
@@ -92,48 +94,66 @@ export const homeDefaults = {
 };
 
 export const aboutDefaults = {
-  ...metadata("About KrasPro LLC | Maryland Home Remodeling", "Meet KrasPro LLC, a Maryland home remodeling and restoration contractor. See how we inspect the work, prepare a written quote and serve local homeowners."),
+  ...metadata("About KrasPro LLC | Reisterstown Remodeling Contractor", "Meet KrasPro LLC, a home remodeling and restoration contractor based in Reisterstown, Maryland. See how a site visit becomes a written scope of work."),
   title: "About KrasPro LLC",
   introduction: "KrasPro LLC is a home remodeling and restoration contractor based in {location}. We work on decks, exterior woodwork, windows and doors, as well as kitchens, bathrooms and basements.",
-  approach: "Our first step is to look at what you have, what you want to change and what can stay. We use that conversation to define the work and put the proposed scope in writing.",
+  approach: "A visit starts with the condition of your home and what you want it to do. We look at the work area, talk through what you can keep and explain the options before preparing a written scope.",
   story: isConfirmed(site.story) ? site.story : "",
   image: { src: "/images/projects/siding.jpg", alt: "Two-story home with olive siding and cream trim" },
   caption: "Siding installation from the KrasPro work gallery.",
   processTitle: "From First Contact to a Quote",
   process: homeProcess.slice(0, 3),
   quoteTitle: "What Is in Your Written Quote?",
-  quoteDescription: "The quote describes the proposed scope so you can see what the work covers and ask about any options or work outside that scope before making a decision.",
+  quoteDescription: "Use the written scope to check the work being priced, the materials discussed and the assumptions that affect the price. If two quotes differ, compare what is included for preparation, removal, repairs and cleanup.",
   commitments: valueProps.filter(item => item.key === "noCommissionSales" || item.key === "cleanJobSites").map(item => item.description),
   areasTitle: "Where We Work",
   areasDescription: "{company} serves homeowners in Maryland. Share your ZIP code so we can confirm whether we cover your address.",
+  faqTitle: "Working with KrasPro",
+  faqs: [
+    { question: "Where is KrasPro based?", answer: "KrasPro is based in Reisterstown, Maryland, and serves homeowners in the Maryland communities listed on our Service Areas page. Share your address to confirm coverage." },
+    { question: "Can I ask about repairing part of a deck or window?", answer: "Yes. Share an overview and close-up photos of the area. A visit can help determine which components may be kept and which repairs or replacements to price." },
+    { question: "What happens if the work uncovers another issue?", answer: "Ask at the visit how changes will be handled. If additional work becomes necessary, confirm the revised scope and pricing in writing before agreeing to it." },
+  ],
   cta: cta("Tell Us About Your Home", "Share what needs attention and what you would like to change."),
 };
 
 export const contactDefaults = {
-  ...metadata("Contact KrasPro LLC | Request a Free Quote", "Contact KrasPro LLC about your home project in Maryland and request a free quote."),
-  title: "Request a Free Quote",
-  contactsTitle: "Contact Us",
-  nextTitle: "What Happens Next",
-  nextDescription: "We review your project details and contact you to discuss the next step.",
+  ...metadata("Contact KrasPro LLC | Schedule a Maryland Project Visit", "Call KrasPro LLC or send your Maryland home remodeling project details. Find out what to include and what to expect after you request a visit."),
+  title: "Contact KrasPro LLC",
+  introduction: "Tell us what you want to repair, restore or remodel. Send your project details to start a conversation about a visit and the scope of work.",
+  contactsTitle: "Phone and service area",
+  nextTitle: "What happens after you reach out?",
+  nextDescription: "We review the work you describe and get in touch to confirm the location, ask about the existing conditions and discuss a visit. If there are several priorities, tell us which one matters most.",
+  preparationTitle: "What to include in your message",
+  preparation: ["Your town or ZIP code and the service you need.", "What you want to change and what you want to keep.", "Any scheduling needs, site access limits or visible issues."],
   coverageLink: { label: "See the Maryland communities we serve", href: "/service-areas" },
+  faqTitle: "Questions before you get in touch",
+  faqs: [
+    { question: "Can I call to discuss my project?", answer: "Yes. Use the phone number on this page or send your details using the form." },
+    { question: "Can I send an inquiry if I am still deciding on materials?", answer: "Yes. Describe the existing area and how you want it to work. Materials and options can be discussed once the scope is clearer." },
+    { question: "Can I ask about multiple projects in one request?", answer: "Yes. List each area and put your highest priority first. Choose the closest service in the form." },
+  ],
 };
 
 export const financingDefaults = {
-  ...metadata("Financing Information | KrasPro LLC", "Learn what to ask about financing for a home remodeling project in Maryland."),
-  title: "Financing Your Exterior Project",
-  introduction: "Financing may let you pay for a larger project over time. Ask about availability and review all terms before deciding.",
-  disclosure: "Financing availability is subject to credit approval.",
-  processTitle: "What to Expect",
+  ...metadata("Home Improvement Financing in Maryland | KrasPro LLC", "Ask about financing for a KrasPro home project. Learn when to discuss available options and what to compare in a lender’s written offer."),
+  title: "Financing Your Home Improvement Project",
+  introduction: "Start with a clear project scope and a written quote. If you want to spread out the cost, ask what financing may be available for your project before you agree to start.",
+  disclosure: "Availability and terms depend on the lender and are subject to credit approval. Review the lender’s written offer before you commit.",
+  comparisonTitle: "Review the full cost before you decide",
+  comparison: ["Check the amount financed against the written project quote.", "Compare the annual percentage rate (APR), fees, payment schedule and total of payments.", "If a promotion applies, check when it ends and what rate or charges may apply afterward.", "Ask how project changes would affect the amount you need and how payments are handled."],
+  processTitle: "How to discuss financing",
   process: [
-    { title: "Discuss your project", description: "Tell us what work you are considering." },
-    { title: "Ask about options", description: "Review availability and any application requirements." },
-    { title: "Review the details", description: "Read the terms and disclosures before deciding." },
+    { title: "Plan the work", description: "Describe the project and schedule a visit. Review the written scope so you know what you are pricing." },
+    { title: "Ask what is available", description: "Ask which options apply to the scope and what information the lender will request." },
+    { title: "Compare and decide", description: "Read the lender’s written terms and ask about fees, deadlines and the total cost before accepting an offer." },
   ],
   faqTitle: "Financing Questions",
   faqs: [
-    { question: "Is financing available for my project?", answer: "Contact us to discuss availability for your project. Financing availability is subject to credit approval." },
-    { question: "What should I review before applying?", answer: "Review the full written terms, payment obligations and disclosures before making a decision." },
-    { question: "Do I have to use financing?", answer: "You can discuss payment options and choose the approach that suits your circumstances." },
+    { question: "Can I ask about financing before the visit?", answer: "Yes. Mention financing when you request a visit. We can discuss availability once we know the service and the scope you have in mind." },
+    { question: "Does requesting a visit start a credit application?", answer: "The project contact form requests a visit. Any credit application is a separate step through the lender." },
+    { question: "What should I review in a promotional offer?", answer: "Confirm the promotional period, any fees and payments due during it, and the interest or other charges that can apply when it ends." },
+    { question: "Can I get a quote and decide how to pay later?", answer: "Yes. Review the proposed work and written quote first, then discuss payment options before approving the project." },
   ],
   cta: cta("Talk About Your Project", "Contact us to discuss your project and financing availability."),
 };
@@ -141,16 +161,61 @@ export const financingDefaults = {
 export const reviewsDefaults = {
   ...metadata("Homeowner Reviews | KrasPro LLC", "Read homeowner feedback about KrasPro LLC home remodeling and restoration services."),
   title: "Homeowner Reviews",
+  reviewBlockEnabled: true,
+  reviewBlockTitle: "Homeowner Reviews",
+  reviewBlockLinkLabel: "See all reviews on Google",
+  reviewBlockAutoplay: true,
   emptyText: "Reviews coming soon. Have we worked on your home? Share your experience.",
   reviews,
 };
 
+export const legacyPrivacyParagraphs = [
+  "This policy is being prepared and requires owner review before launch.",
+  "When you contact us, you provide information about yourself and your project. Contact us with questions about how your information is handled.",
+];
+
 export const privacyDefaults = {
-  ...metadata("Privacy Policy | KrasPro LLC", "Read the KrasPro LLC privacy policy."),
+  ...metadata("Privacy Policy | KrasPro LLC", "Learn what KrasPro LLC collects when you use our website or request a visit, how inquiries are handled, and how to contact us about privacy."),
   title: "Privacy Policy",
-  paragraphs: [
-    "This policy is being prepared and requires owner review before launch.",
-    "When you contact us, you provide information about yourself and your project. Contact us with questions about how your information is handled.",
+  policyUpdated: "December 20, 2026",
+  paragraphs: ["KrasPro LLC provides home remodeling and restoration services in Maryland. This policy explains how we handle information when you browse our website, request a visit, or contact us about a project."],
+  policySections: [
+    {
+      "title": "Information you provide",
+      "description": "When you request a visit or ask about a project through this site, we ask for your name, phone number, email address, the service you’re interested in, and a description of the project. The request can also include the page where the form was opened. If you contact us directly, we receive what you choose to share in the conversation. Please don’t include Social Security numbers, payment card details, passwords, or other sensitive information in a website message."
+    },
+    {
+      "title": "How we use it",
+      "description": "We use inquiry information to respond to you, understand the work you’re asking about, arrange a visit, and follow up on your inquiry or estimate. Sending an inquiry is not a request to sign up for marketing messages."
+    },
+    {
+      "title": "Website operation and security",
+      "description": "When your browser requests a page or file, the services that deliver it receive technical information such as the IP address needed to respond. Technical request information may be used to keep the site running, diagnose problems, or prevent abuse. For example, the inquiry form may use a value derived from an IP address to limit repeated submissions. The administrative sign-in uses a session cookie; visitors do not need an account to read the site or send an inquiry."
+    },
+    {
+      "title": "Maps and other websites",
+      "description": "When the service-area map loads, your browser requests map tiles from OpenStreetMap and supporting files from UNPKG. Those services receive technical request information, such as your IP address. Opening a link to Google Maps, Google reviews, or another external website takes you to a service with its own privacy practices."
+    },
+    {
+      "title": "Who helps us handle information",
+      "description": "Website hosting and email delivery providers help deliver pages and route project inquiries to KrasPro. An inquiry is delivered to our team by email. We may also disclose information when required by law or when reasonably necessary to investigate abuse, protect rights, or resolve a dispute."
+    },
+    {
+      "title": "Financing and payments",
+      "description": "The website inquiry form does not take payments or collect credit applications. If you choose to apply for financing, review the lender’s own privacy notice and submit credit or financial information through the lender’s application process, not through the KrasPro inquiry form."
+    },
+    {
+      "title": "Retention and safeguards",
+      "description": "How long information is kept depends on whether the inquiry is active, whether it becomes a project, and any recordkeeping or dispute-related obligations. Website request records and email records may have different retention periods. No website or email system can guarantee complete security."
+    },
+    {
+      "title": "Privacy questions and requests",
+      "description": "You can contact KrasPro to ask about the personal information you’ve provided and request access, a correction, or deletion where applicable. In your message, say it is a privacy request and give us a way to reply. We may need to verify that the request relates to your information before responding. We’ll handle requests in line with applicable law."
+    },
+    {
+      "title": "Changes to this policy",
+      "description": "If our website or data practices change, we may update this page. The last-updated date shows when the notice was revised."
+    }
   ],
 };
 
@@ -198,6 +263,15 @@ export function serviceDefaults(service: Service) {
   };
 }
 
+// Recognize only the retired stock text. Keep owner-written answers and process steps.
+function originalCityFaqs(name: string) {
+  return [
+    { question: `How do I start a project in ${name}?`, answer: "Choose the service closest to your project, then tell us your town, timing and what you want to change." },
+    { question: "Can I ask about more than one service?", answer: "Yes. Describe the changes you have in mind together so the scope can account for related work and priorities." },
+    { question: "Are these photos all from this town?", answer: "The photographs show examples of KrasPro work. They are not assigned to a town unless the project location has been confirmed." },
+  ];
+}
+
 export function cityDefaults(location: Location) {
   const title = `Home Remodeling in ${location.name}, MD`;
   return {
@@ -210,11 +284,7 @@ export function cityDefaults(location: Location) {
     listTitle: `What can we help you change in ${location.name}?`,
     listDescription: "Explore a service for a closer look at the options, the work involved and what to include in your inquiry.",
     faqTitle: `${location.name} project questions`,
-    faqs: [
-      { question: `How do I start a project in ${location.name}?`, answer: "Choose the service closest to your project, then tell us your town, timing and what you want to change." },
-      { question: "Can I ask about more than one service?", answer: "Yes. Describe the changes you have in mind together so the scope can account for related work and priorities." },
-      { question: "Are these photos all from this town?", answer: "The photographs show examples of KrasPro work. They are not assigned to a town unless the project location has been confirmed." },
-    ],
+    faqs: projectFaqsForCity(location.slug) ?? originalCityFaqs(location.name),
     cta: cta(`Tell us about your ${location.name} home`, "Share your priorities and a few details. We will use them to discuss the next step."),
   };
 }
@@ -255,15 +325,12 @@ export function geoServiceDefaults(entry: ServiceLocation, location: ServiceLoca
     heroImage,
     gallery: local ? [] : isBathroom ? photos.map(photo => ({ ...photo, alt: `${photo.alt}. Bathroom Remodeling reference for ${location.name}, MD.` })) : photos,
     faqTitle: `${service.navLabel} questions in ${location.name}`,
-    faqs: entry.guide ? entry.faqs : [...entry.faqs, {
-      question: `How do I ask about ${service.navLabel.toLowerCase()} in ${location.name}?`,
-      answer: "Choose a service in the form below and tell us about your project, timing and town.",
-    }],
+    faqs: entry.faqs,
     cta: entry.cta ?? cta(`Plan your ${service.navLabel.toLowerCase()} project`, `Tell us what you want to change at your ${location.name} property. Start with your ZIP code and the existing conditions.`),
     ...(local && { localHomes: local.homes, localNotes: local.notes.map(note => ({ ...note, sourceUrl: note.sourceUrl ?? "" })) }),
     ...(entry.guide && {
       examples: entry.guide.examples,
-      ...(guide && { processTitle: guide.processTitle, process: guide.steps.map(step => ({ ...step })) }),
+      ...(guide && { processTitle: guide.processTitle, process: editorialSteps(service.slug, location.slug) ?? guide.steps.map(step => ({ ...step })) }),
     }),
   };
 }
@@ -284,6 +351,45 @@ export const servicePages = services.map(service => ({
 }));
 
 const geo = getGeoRoutes();
+const geoByPath = new Map(geo.map(route => [route.path, route] as const));
+
+/** Migrate only unchanged stock copy in stored snapshots; never write editorial changes to the database. */
+export function applyEditorialDefaults<T extends object>(path: string, content: T, defaults: T): T {
+  const route = geoByPath.get(path);
+  if (!route) return content;
+  type Copy = { faqs?: { question: string; answer: string }[]; process?: { title: string; description: string }[] };
+  const existing: Copy = content;
+  const fresh: Copy = defaults;
+  if (route.kind === "location") {
+    const old = originalCityFaqs(route.location.name);
+    if (fresh.faqs && existing.faqs?.length === old.length &&
+      existing.faqs.every((item, i) => item?.question === old[i].question && item.answer === old[i].answer)) {
+      return { ...content, faqs: fresh.faqs };
+    }
+    return content;
+  }
+  let result = content;
+  if (!route.entry.guide && Array.isArray(existing.faqs)) {
+    const retired = `How do I ask about ${route.service.navLabel.toLowerCase()} in ${route.location.name}?`;
+    const filtered = existing.faqs.filter(item => item?.question !== retired ||
+      item.answer !== "Choose a service in the form below and tell us about your project, timing and town.");
+    if (filtered.length !== existing.faqs.length) result = { ...result, faqs: filtered };
+  }
+  const old = projectGuides[route.service.slug]?.steps;
+  if (old && fresh.process && existing.process && ["power-washing", "christmas-light-installation"].includes(route.service.slug)) {
+    let changed = false;
+    const steps = existing.process.map(step => {
+      const index = old.findIndex(item => item.title === step?.title && item.description === step.description);
+      const replacement = fresh.process?.[index];
+      if (!replacement) return step;
+      changed = true;
+      return replacement;
+    });
+    if (changed) result = { ...result, process: steps };
+  }
+  return result;
+}
+
 
 export function cityHubDefaults(city: CityHub) {
   const title = `Home Remodeling in ${city.name}, MD`;

@@ -1,3 +1,4 @@
+import { phoneDialNumber } from "@/lib/phone";
 import { site, isConfirmed } from "@/data/site";
 import type { Faq, Service } from "@/data/services";
 import { absoluteUrl } from "./seo";
@@ -29,7 +30,7 @@ export function localBusinessSchema(site: typeof import("@/data/site").site, log
     name: site.name,
     url,
     logo: logoPath.startsWith("/") ? absoluteUrl(logoPath) ?? logoPath : logoPath,
-    telephone: isConfirmed(site.phone) ? site.phone : undefined,
+    telephone: isConfirmed(site.phone) ? phoneDialNumber(site.phone) : undefined,
     email: isConfirmed(site.email) ? site.email : undefined,
     address: {
       "@type": "PostalAddress",

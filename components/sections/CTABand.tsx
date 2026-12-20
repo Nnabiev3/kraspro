@@ -1,3 +1,4 @@
+import { formatPhoneDisplay, phoneHref } from "@/lib/phone";
 import type { ReactNode } from "react";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
@@ -16,7 +17,7 @@ export default async function CTABand({ title, description, children, servicePre
         <p className="mt-4 max-w-lg text-lg">{description}</p>
         {(isConfirmed(phone) || isConfirmed(email)) && (
           <address className="mt-5 flex flex-wrap gap-x-6 gap-y-2 not-italic">
-            {isConfirmed(phone) && <a className="whitespace-nowrap underline underline-offset-4" href={`tel:${phone}`}>{phone}</a>}
+            {isConfirmed(phone) && <a className="whitespace-nowrap underline underline-offset-4" href={phoneHref(phone)}>{formatPhoneDisplay(phone)}</a>}
             {isConfirmed(email) && <a className="break-all underline underline-offset-4" href={`mailto:${email}`}>{email}</a>}
           </address>
         )}

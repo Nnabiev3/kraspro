@@ -30,3 +30,10 @@ CREATE TABLE IF NOT EXISTS kraspro_cms_media (
 CREATE TABLE IF NOT EXISTS kraspro_cms_write_lock (
   id TINYINT PRIMARY KEY
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS kraspro_quote_limits (
+  bucket CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  window_id BIGINT UNSIGNED NOT NULL,
+  attempts SMALLINT UNSIGNED NOT NULL,
+  INDEX quote_expiry (window_id)
+) ENGINE=InnoDB;

@@ -1,3 +1,4 @@
+import HomeownerReviews from "@/components/sections/HomeownerReviews";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, MapPin } from "lucide-react";
@@ -10,18 +11,24 @@ import QuoteForm from "@/components/forms/QuoteForm";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { locationPath, type Location } from "@/data/locations";
+import { pageHeroPhoto } from "@/data/hero-photos";
+import { deckCover } from "@/data/projects";
 import { getActiveServiceLocations, serviceLocationPath } from "@/data/service-locations";
 import type { cityDefaults } from "@/lib/cms/pages";
 import { readServices } from "@/lib/cms/public";
-import LocationLinks from "./LocationLinks";
+import ServiceAreas from "@/components/sections/ServiceAreas";
+import { serviceAreasCopy } from "@/data/site";
 
 export default async function LocationPageLayout({ location, content }: { location: Location; content: ReturnType<typeof cityDefaults> }) {
   const entries = getActiveServiceLocations().filter(entry => entry.locationSlug === location.slug);
   const services = await readServices();
+  const image = pageHeroPhoto(content.heroImage, `city-${location.slug}`, deckCover.src);
   return <>
-    <Breadcrumbs parents={[{ label: "Service Areas", href: "/service-areas" }]} current={{ label: location.name, href: locationPath(location) }} />
     <FaqJsonLd faqs={content.faqs} />
-    <Hero eyebrow={`${location.county}, Maryland`} title={content.title} description={content.introduction} image={content.heroImage} workHref="#local-services" quoteHref="#request-quote" />
+    <Hero fullViewport eyebrow={`${location.county}, Maryland`} title={content.title} description={content.introduction} image={image}
+
+      breadcrumb={<Breadcrumbs parents={[{ label: "Service Areas", href: "/service-areas" }]} current={{ label: location.name, href: locationPath(location) }} inline />}
+      workHref="#local-services" workLabel="Explore Local Services" quoteHref="#request-quote" />
     <section id="local-services" className="scroll-mt-24 bg-canvas py-10 md:py-16">
       <Container>
         <SectionHeading title={content.listTitle} description={content.listDescription} />
@@ -43,8 +50,9 @@ export default async function LocationPageLayout({ location, content }: { locati
       <div><SectionHeading title={content.planningTitle} /><p className="max-w-2xl text-lg leading-relaxed text-copy">{content.planningText}</p></div>
       <aside className="rounded-2xl border border-line bg-panel p-7"><MapPin aria-hidden="true" className="mb-4 size-6 text-accent" /><h2 className="text-2xl font-semibold text-ink">Your project address matters</h2><p className="mt-3 leading-relaxed text-copy">{location.name} is in {location.county}. Share the property address so availability and the requirements relevant to your proposed work can be checked.</p><a href={location.source.url} target="_blank" rel="noreferrer" className="mt-5 inline-block font-semibold text-accent underline underline-offset-4">County community planning information</a></aside>
     </Container></section>
+    <HomeownerReviews />
     <FAQAccordion title={content.faqTitle} faqs={content.faqs} />
-    <LocationLinks excludeLocation={location.slug} />
+    <ServiceAreas currentCity={location.name} heading={serviceAreasCopy.nearby} subheading={serviceAreasCopy.chooseCommunity} />
     <div id="request-quote" className="scroll-mt-24"><CTABand {...content.cta}><QuoteForm sourcePage={locationPath(location)} /></CTABand></div>
   </>;
 }

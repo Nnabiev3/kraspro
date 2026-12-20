@@ -31,7 +31,7 @@ export function itemTemplate(key: string): FieldValue {
     case "featured": return { slug: "", description: "" };
     case "faqs": return { question: "", answer: "" };
     case "hubFaqs": return { question: "", answer: "", reviewId: "" };
-    case "process": case "examples": case "benefits": case "subServices": case "cards": return { title: "", description: "" };
+    case "process": case "examples": case "benefits": case "subServices": case "cards": case "policySections": return { title: "", description: "" };
     case "homeBadges": return { src: "", alt: "", mobileEpaBadge: false };
     case "weatherCards": return { title: "", description: "", link: { label: "", href: "/" } };
     case "localNotes": return { title: "", description: "", sourceUrl: "" };

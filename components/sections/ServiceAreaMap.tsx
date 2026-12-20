@@ -1,133 +1,153 @@
 "use client";
 
-import { ChevronDown, MapPin } from "lucide-react";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
-import type { Coordinates } from "@/data/service-area-coordinates";
+import type { Coordinates } from "@/data/site";
 
-type CityMarker = { name: string; coordinates: Coordinates; href?: string };
+export type ServiceAreaMapProps = {
+  title: string;
+  currentCity?: string;
+  markers: { name: string; coordinates: Coordinates; href: string }[];
+};
 
 type LeafletMap = {
-  fitBounds(coordinates: Coordinates[], options: { padding: Coordinates; maxZoom: number }): void;
+  fitBounds(coordinates: Coordinates[], options: { padding: Coordinates; maxZoom: number; animate: boolean }): void;
+  invalidateSize(options: { pan: boolean }): void;
+  getZoom(): number;
+  mouseEventToContainerPoint(event: MouseEvent): object;
+  setZoomAround(point: object, zoom: number, options: { animate: boolean }): void;
   remove(): void;
 };
-
 type MapLayer = { addTo(map: LeafletMap): void };
-
-type LeafletMarker = MapLayer & {
+type LeafletMarker = {
+  addTo(map: LeafletMap): LeafletMarker;
   bindTooltip(content: HTMLElement): LeafletMarker;
   bindPopup(content: HTMLElement): LeafletMarker;
+  getElement(): HTMLElement | undefined;
+  openTooltip(): void;
+  closeTooltip(): void;
 };
-
 type Leaflet = {
-  Browser: { mobile: boolean };
-  map(element: HTMLElement, options: { scrollWheelZoom: boolean; dragging?: boolean; tap?: boolean; tapHold?: boolean; touchZoom?: boolean }): LeafletMap;
+  map(element: HTMLElement, options: { scrollWheelZoom: boolean; dragging?: boolean; tapHold?: boolean }): LeafletMap;
   tileLayer(url: string, options: { attribution: string; maxZoom: number }): MapLayer;
-  divIcon(options: { html: string; className: string; iconSize: Coordinates; iconAnchor: Coordinates }): object;
-  marker(coordinates: Coordinates, options: { icon: object; title: string }): LeafletMarker;
+  divIcon(options: { html: string; className: string; iconSize: Coordinates; iconAnchor: Coordinates; popupAnchor: Coordinates }): object;
+  marker(coordinates: Coordinates, options: { icon: object; title: string; zIndexOffset: number; autoPanOnFocus: boolean }): LeafletMarker;
 };
-
 const leafletAssets = "https://unpkg.com/leaflet@1.9.4/dist";
 
-export default function ServiceAreaMap({ title, markers }: { title: string; markers: CityMarker[] }) {
+export default function ServiceAreaMap({ title, markers, currentCity }: ServiceAreaMapProps) {
   const container = useRef<HTMLDivElement>(null);
   const [scriptReady, setScriptReady] = useState(false);
   const [styleReady, setStyleReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [desktop, setDesktop] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const visible = desktop || expanded;
 
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px)");
-    const update = () => setDesktop(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    if (!visible) return;
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
-    stylesheet.href = `${leafletAssets}/leaflet.css`;
+    stylesheet.href = leafletAssets + "/leaflet.css";
     stylesheet.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
     stylesheet.crossOrigin = "anonymous";
     stylesheet.onload = () => setStyleReady(true);
     stylesheet.onerror = () => setFailed(true);
     document.head.append(stylesheet);
-    return () => {
-      stylesheet.remove();
-      setStyleReady(false);
-    };
-  }, [visible]);
+    return () => stylesheet.remove();
+  }, []);
 
   useEffect(() => {
-    if (!visible || !scriptReady || !styleReady || failed || !container.current) return;
+    const node = container.current;
     const leaflet = (window as Window & { L?: Leaflet }).L;
-    if (!leaflet) {
-      setFailed(true);
-      return;
-    }
-
-    const map = leaflet.map(container.current, {
+    if (!node || !leaflet || !styleReady || !scriptReady || failed) return;
+    const section = node.closest<HTMLElement>("[data-service-areas]");
+    const links = Array.from(section?.querySelectorAll<HTMLAnchorElement>("[data-area-city]") ?? []);
+    const map = leaflet.map(node, {
       scrollWheelZoom: false,
-      ...(!desktop && { dragging: !leaflet.Browser.mobile, tap: false, tapHold: false, touchZoom: !leaflet.Browser.mobile }),
+      dragging: !matchMedia("(pointer: coarse)").matches,
+      tapHold: false,
     });
+    const bounds = markers.map(marker => marker.coordinates);
+    const fit = () => map.fitBounds(bounds, { padding: [24, 24], maxZoom: 13, animate: false });
+    fit();
     leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }).addTo(map);
-
-    const size = desktop ? 16 : 44;
-    const icon = leaflet.divIcon({
-      html: '<span class="block size-4 rounded-full border-2 border-white bg-[#5570B4] shadow"></span>',
-      className: desktop ? "" : "home-service-map-marker",
-      iconSize: [size, size],
-      iconAnchor: [size / 2, size / 2],
-    });
+    const clear: (() => void)[] = [];
+    const size = matchMedia("(pointer: coarse)").matches ? 32 : 22;
     for (const { name, coordinates, href } of markers) {
+      const current = name === currentCity;
+      const icon = leaflet.divIcon({
+        html: '<span aria-hidden="true"></span>',
+        className: current ? "service-area-marker is-current" : "service-area-marker",
+        iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2],
+      });
       const tooltip = document.createElement("span");
       tooltip.textContent = name;
-
-      const popup = document.createElement("span");
-      if (href) {
-        const link = document.createElement("a");
-        link.href = href;
-        link.textContent = name;
-        popup.append(link);
-      } else {
-        popup.textContent = name;
+      const popup = document.createElement("a");
+      popup.href = href;
+      popup.textContent = name;
+      const marker = leaflet.marker(coordinates, {
+        icon, title: name, zIndexOffset: current ? 1000 : 0, autoPanOnFocus: false,
+      }).bindTooltip(tooltip).bindPopup(popup).addTo(map);
+      const element = marker.getElement();
+      element?.setAttribute("aria-label", name);
+      const link = links.find(item => item.dataset.areaCity === name);
+      if (!element || !link) continue;
+      function sync(target: HTMLElement, on: () => void, off: () => void) {
+        let hovered = target.matches(":hover"), focused = document.activeElement === target;
+        const update = () => (hovered || focused ? on : off)();
+        const over = () => { hovered = true; update(); };
+        const out = () => { hovered = false; update(); };
+        const focus = () => { focused = true; update(); };
+        const blur = () => { focused = false; update(); };
+        target.addEventListener("pointerenter", over);
+        target.addEventListener("pointerleave", out);
+        target.addEventListener("focus", focus);
+        target.addEventListener("blur", blur);
+        if (hovered || focused) update();
+        clear.push(() => {
+          target.removeEventListener("pointerenter", over);
+          target.removeEventListener("pointerleave", out);
+          target.removeEventListener("focus", focus);
+          target.removeEventListener("blur", blur);
+          off();
+        });
       }
-
-      leaflet.marker(coordinates, { icon, title: name }).bindTooltip(tooltip).bindPopup(popup).addTo(map);
+      sync(link, () => { element.classList.add("is-highlighted"); marker.openTooltip(); },
+        () => { element.classList.remove("is-highlighted"); marker.closeTooltip(); });
+      sync(element, () => link.classList.add("is-highlighted"), () => link.classList.remove("is-highlighted"));
     }
+    let lastWheel = 0;
+    const wheel = (event: WheelEvent) => {
+      if (!event.ctrlKey || !event.deltaY) return;
+      event.preventDefault();
+      const now = performance.now();
+      if (now - lastWheel < 140) return;
+      lastWheel = now;
+      map.setZoomAround(map.mouseEventToContainerPoint(event), map.getZoom() + (event.deltaY < 0 ? 1 : -1), { animate: false });
+    };
+    node.addEventListener("wheel", wheel, { passive: false });
+    let width = node.clientWidth, height = node.clientHeight;
+    const observer = new ResizeObserver(() => {
+      if (!node.clientWidth || !node.clientHeight || (node.clientWidth === width && node.clientHeight === height)) return;
+      width = node.clientWidth; height = node.clientHeight;
+      map.invalidateSize({ pan: false });
+      fit();
+    });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      node.removeEventListener("wheel", wheel);
+      clear.forEach(cleanup => cleanup());
+      map.remove();
+    };
+  }, [currentCity, failed, markers, scriptReady, styleReady]);
 
-    map.fitBounds(markers.map(marker => marker.coordinates), { padding: [24, 24], maxZoom: 13 });
-    return () => map.remove();
-  }, [desktop, failed, markers, scriptReady, styleReady, visible]);
-
-  return (
-    <div className="mt-5 md:mt-8">
-      <button type="button" aria-expanded={expanded} aria-controls="home-service-map" onClick={() => setExpanded(value => !value)} className="flex min-h-12 w-full items-center gap-2 rounded-xl border border-control bg-panel px-4 text-left font-semibold text-ink md:hidden">
-        <MapPin aria-hidden="true" className="size-5 text-accent" />
-        {expanded ? "Hide Service Area Map" : "Show Service Area Map"}
-        <ChevronDown aria-hidden="true" className={`${expanded ? "rotate-180" : ""} ml-auto size-5 shrink-0 text-accent`} />
-      </button>
-      <div id="home-service-map" className={`${!visible ? "hidden md:block " : ""}relative isolate mt-3 h-[280px] overflow-hidden rounded-2xl border border-line bg-tint md:mt-0 md:h-[480px]`}>
-      {visible && <Script
-        src={`${leafletAssets}/leaflet.js`}
-        strategy="afterInteractive"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-        crossOrigin="anonymous"
-        onReady={() => setScriptReady(true)}
-        onError={() => setFailed(true)}
-      />}
-      <div ref={container} role="region" aria-label={title} className="h-full w-full" />
-      {visible && !failed && (!scriptReady || !styleReady) && <p role="status" className="pointer-events-none absolute inset-0 grid place-items-center p-4 text-sm text-copy">Loading map…</p>}
-      {failed && <p className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-copy">The map is unavailable. Use the service area links above.</p>}
-      <noscript><p className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-copy">Enable JavaScript to view the map.</p></noscript>
-      </div>
-    </div>
-  );
+  return <>
+    <Script src={leafletAssets + "/leaflet.js"} strategy="afterInteractive"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossOrigin="anonymous"
+      onReady={() => setScriptReady(true)} onError={() => setFailed(true)} />
+    <div ref={container} role="region" aria-label={title} className="absolute inset-0" />
+    {!failed && (!scriptReady || !styleReady) && <p role="status" className="pointer-events-none absolute inset-0 grid place-items-center p-4 text-sm text-copy">Loading map…</p>}
+    {failed && <p className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-copy">The map is unavailable. Use the city links.</p>}
+  </>;
 }

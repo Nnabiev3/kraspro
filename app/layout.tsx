@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Wix_Madefor_Text } from "next/font/google";
 import { site } from "@/data/site";
-import { siteBaseUrl } from "@/lib/seo";
+import { siteBaseUrl, siteIsPreview } from "@/lib/seo";
 import "./globals.css";
 
 const wixMadeforText = Wix_Madefor_Text({
@@ -15,6 +15,7 @@ const wixMadeforText = Wix_Madefor_Text({
 
 export const metadata: Metadata = {
   metadataBase: siteBaseUrl(),
+  robots: siteIsPreview() ? { index: false, follow: false } : undefined,
   title: site.name,
   description: "Home remodeling and restoration in Maryland.",
 };

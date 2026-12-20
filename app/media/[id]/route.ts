@@ -2,9 +2,10 @@ import { mediaId, readMedia } from "@/lib/cms/media";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
-  if (!mediaId.test(params.id)) return new Response(null, { status: 404 });
-  const image = await readMedia(params.id);
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!mediaId.test(id)) return new Response(null, { status: 404 });
+  const image = await readMedia(id);
   if (!image) return new Response(null, { status: 404 });
   const headers = {
     "Cache-Control": "public, max-age=86400",

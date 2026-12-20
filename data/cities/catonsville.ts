@@ -25,7 +25,7 @@ export const catonsville: CityResearch = {
   zips: [{ text: "21228", sourceUrl: "https://www.bcpl.info/locations/catonsville" }],
   neighborhoods: [
     { name: "Old Catonsville", oneLineNote: "This mostly residential area lies north of Frederick Road. Some of its earliest houses stand on larger lots.", sourceUrl: oldCatonsville },
-    { name: "Summit Park", oneLineNote: "The subdivision is predominantly detached housing, including bungalows and American Foursquares.", sourceUrl: summitPark },
+    { name: "Summit Park", oneLineNote: "Bungalows and American Foursquares are common here. Smaller lots on Mellor and Sanford avenues also include duplexes.", sourceUrl: summitPark },
     { name: "Academy Heights", oneLineNote: "The civic association describes brick Neo-Colonial rowhouses with slate roofs.", sourceUrl: "https://www.academyheightsmd.org/" },
   ],
   housingProfile: {

@@ -1,6 +1,17 @@
 export type Photo = { src: string; alt: string; isPlaceholder?: boolean; tone?: "daylight" | "interior" };
 export type Project = Photo & { title: string; portrait?: boolean; position?: string };
 
+/** Excludes placeholders, invalid empty entries, and any photo already used as the cover. */
+export function visibleProjectPhotos<T extends Photo>(photos: readonly T[], coverSrc?: string): T[] {
+  const seen = new Set(coverSrc ? [coverSrc.trim()] : []);
+  return photos.filter(photo => {
+    const src = photo.src?.trim();
+    if (photo.isPlaceholder || !src || seen.has(src)) return false;
+    seen.add(src);
+    return true;
+  });
+}
+
 export const deckCover: Project = {
   title: "Raised deck with black railings",
   src: "/images/projects/kraspro/deck-railings.jpg",
@@ -64,6 +75,46 @@ export const servicePhotos: Partial<Record<string, readonly Project[]>> = {
     },
   ],
 };
+
+export const archivePortfolio = {
+  deckFinish: {
+    title: "Brown deck with white railings",
+    src: "/images/projects/kraspro/deck-white-railings.webp",
+    alt: "Wide brown deck boards and white railings beside a wooded yard",
+    portrait: true, tone: "daylight",
+  },
+  deckFraming: {
+    title: "Deck framing in progress",
+    src: "/images/projects/kraspro/deck-framing.webp",
+    alt: "Wood deck posts and beams during framing, with ladders beside the house",
+    tone: "daylight",
+  },
+  stoneFacade: {
+    title: "White window in a stone gable",
+    src: "/images/projects/kraspro/stone-gable-window.webp",
+    alt: "White-trimmed window in a stone gable, photographed from below",
+    portrait: true, tone: "daylight",
+  },
+} satisfies Record<string, Project>;
+
+/** Match only the old seeded list, including its captions; editor changes are left alone. */
+export function isSharedServicePortfolio(photos: readonly Project[], service: string, city?: string) {
+  const originals = servicePhotos[service];
+  if (!originals?.length || photos.length !== originals.length) return false;
+  return photos.every(({ src, title, alt }, index) => {
+    const original = originals[index];
+    const oldCityAlt = city && service === "bathroom-remodeling"
+      ? `${original.alt}. Bathroom Remodeling reference for ${city}, MD.` : undefined;
+    return src === original.src && title === original.title && (alt === original.alt || alt === oldCityAlt);
+  });
+}
+
+export function curatedServicePortfolio(photos: readonly Project[], service: string): readonly Project[] {
+  if (!isSharedServicePortfolio(photos, service)) return photos;
+  if (service === "deck-building") return [archivePortfolio.deckFinish, ...photos, archivePortfolio.deckFraming];
+  if (service === "window-door-renewal") return [archivePortfolio.stoneFacade, ...photos.slice(1)];
+  return photos;
+}
 
 export const projects: Project[] = [
   deckCover,

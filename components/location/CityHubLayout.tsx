@@ -1,15 +1,19 @@
+import HomeownerReviews from "@/components/sections/HomeownerReviews";
+import ServiceAreas from "@/components/sections/ServiceAreas";
+import { serviceAreasCopy } from "@/data/site";
+import { formatPhoneDisplay, phoneHref } from "@/lib/phone";
 import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import QuoteForm from "@/components/forms/QuoteForm";
 import FAQAccordion from "@/components/sections/FAQAccordion";
-import BusinessCredentials from "@/components/sections/BusinessCredentials";
+import Hero from "@/components/sections/Hero";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Badge from "@/components/ui/Badge";
-import { hubBusiness } from "@/data/business";
 import type { SourcedText } from "@/data/cities/types";
-import { cityHubs, hubDraftReasons, isHubIndexable } from "@/data/geo";
+import { cityHubs } from "@/data/geo";
+import { generatedHeroPhoto } from "@/data/hero-photos";
+import { deckCover } from "@/data/projects";
 import { locationPath } from "@/data/locations";
 import { getActiveServiceLocations, serviceLocationPath } from "@/data/service-locations";
 import { cityHubDefaults } from "@/lib/cms/pages";
@@ -31,49 +35,25 @@ function LocalNote({ title, note }: { title: string; note: SourcedText | null })
 export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[number] }) {
   const path = locationPath(city);
   const localServices = new Map(getActiveServiceLocations()
-    .filter(entry => entry.locationSlug === city.slug
-      && (entry.localGuide || (city.slug === "pikesville" && entry.status === "published")))
-    .map(entry => [entry.serviceSlug, serviceLocationPath(entry)]));
+    .filter(entry => entry.locationSlug === city.slug)
+    .map(entry => [entry.serviceSlug, entry]));
   const [services, content, general] = await Promise.all([readServices(), readPage(path, cityHubDefaults(city)), readGeneral()]);
   const { cta } = content;
-  const missing = hubDraftReasons(city);
-  const draft = missing.length > 0;
-  const issues = content.hubIssues.filter(({ reviewId }) => draft || reviewId === "" || city.localIssues[Number(reviewId)]?.needsTradeReview === false);
-  const faqs = content.hubFaqs.filter(({ reviewId }) => draft || reviewId === "" || city.faq[Number(reviewId)]?.needsTradeReview === false);
-  const nearby = city.nearbyCities.flatMap(slug => {
-    const match = cityHubs.find(candidate => candidate.slug === slug);
-    return match && isHubIndexable(match) ? [match] : [];
-  });
+  const issues = content.hubIssues.filter(({ reviewId }) => reviewId === "" || city.localIssues[Number(reviewId)]?.needsTradeReview === false);
+  const faqs = content.hubFaqs.filter(({ reviewId }) => reviewId === "" || city.faq[Number(reviewId)]?.needsTradeReview === false);
+  const background = generatedHeroPhoto(`city-${city.slug}`);
+
 
   return <>
-    <Breadcrumbs parents={[{ label: "Service Areas", href: "/service-areas" }]} current={{ label: city.name, href: path }} />
-    {draft && <aside className="border-b border-amber-300 bg-amber-50 py-3 text-amber-950">
-      <Container><strong>DRAFT - missing:</strong> {missing.join(", ")}.</Container>
-    </aside>}
-    <section className="bg-canvas py-10 md:py-16">
-      <Container className="grid items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
-        <div>
-          <h1 className="font-heading text-4xl font-semibold leading-tight text-ink md:text-5xl">
-            {content.title}
-          </h1>
-          <p className="mb-2 mt-5 max-w-xl text-lg leading-relaxed text-copy">{content.introduction}</p>
-          <Source url={city.lead.sourceUrl} />
-          <div className="mt-6 flex flex-wrap items-center gap-2" aria-label="Service area and credentials">
-            <Badge>{city.county.text}</Badge>
-            <Source url={city.county.sourceUrl} label="County source" />
-            {hubBusiness.insured && <Badge>Insured</Badge>}
-          </div>
-          <BusinessCredentials {...general} className="mt-4 text-copy" />
-        </div>
-        <div id="request-quote" className="scroll-mt-24">
-          <QuoteForm sourcePage={path} title="Request a quote" />
-        </div>
-      </Container>
-    </section>
+    <Hero fullViewport eyebrow={`${city.county.text}, Maryland`} title={content.title} description={content.introduction}
+      image={background ?? deckCover}
+      breadcrumb={<Breadcrumbs parents={[{ label: "Service Areas", href: "/service-areas" }]} current={{ label: city.name, href: path }} inline />}
+      workHref="#local-services" workLabel="Explore Local Services" quoteHref="#request-quote" />
 
     <section className=" py-10 md:py-16">
       <Container>
         <SectionHeading title={`Why local matters in ${city.name}`} />
+        <p className="mb-6"><Source url={city.lead.sourceUrl} label={`Local background for ${city.name}`} /></p>
         <div className="grid gap-8 md:grid-cols-2">
           <div>
             <h3 className="text-xl font-semibold text-ink">Housing profile</h3>
@@ -122,38 +102,35 @@ export default async function CityHubLayout({ city }: { city: (typeof cityHubs)[
       </Container>
     </section>}
 
-    <section className="bg-canvas py-10 md:py-16">
+    <section id="local-services" className="scroll-mt-24 bg-canvas py-10 md:py-16">
       <Container>
         <SectionHeading title={`Services in ${city.name}`} />
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {services.map(service => <li key={service.slug} className="rounded-2xl border border-line bg-panel p-6">
-            <h3 className="text-xl font-semibold text-ink">
-              <Link href={localServices.get(service.slug) ?? `/services/${service.slug}`} className="underline-offset-4 hover:text-accent hover:underline">{service.navLabel}</Link>
-            </h3>
-            <p className="mt-2 leading-relaxed text-copy">{service.heroSubhead}</p>
-          </li>)}
+          {services.map(service => {
+            const entry = localServices.get(service.slug);
+            return <li key={service.slug} className="rounded-2xl border border-line bg-panel p-6">
+              <h3 className="text-xl font-semibold text-ink">
+                <Link href={entry ? serviceLocationPath(entry) : `/services/${service.slug}`} className="underline-offset-4 hover:text-accent hover:underline">{service.navLabel}</Link>
+              </h3>
+              <p className="mt-2 leading-relaxed text-copy">{entry?.introduction ?? service.heroSubhead}</p>
+            </li>;
+          })}
         </ul>
       </Container>
     </section>
 
+    <HomeownerReviews />
     {!!faqs.length && <>
-      {!draft && <FaqJsonLd faqs={faqs} />}
+      <FaqJsonLd faqs={faqs} />
       <FAQAccordion title={content.faqTitle} faqs={faqs} />
     </>}
-    {nearby.length >= 3 && <section className="bg-canvas py-10 md:py-16">
-      <Container>
-        <SectionHeading title="Nearby towns" />
-        <ul className="flex flex-wrap gap-x-6 gap-y-3">{nearby.slice(0, 6).map(candidate => (
-          <li key={candidate.slug}><Link className="font-semibold text-accent underline underline-offset-4" href={locationPath(candidate)}>{candidate.name}</Link></li>
-        ))}</ul>
-      </Container>
-    </section>}
+    <ServiceAreas currentCity={city.name} heading={serviceAreasCopy.nearbyTowns} subheading={serviceAreasCopy.chooseCommunity} />
     <Container className="pb-10 md:pb-16">
-      <section className="contrast-block grid items-start gap-8 rounded-3xl bg-navy px-6 py-10 md:grid-cols-2 md:px-12 md:py-16">
+      <section id="request-quote" className="contrast-block grid scroll-mt-24 items-start gap-8 rounded-3xl bg-navy px-6 py-10 md:grid-cols-2 md:px-12 md:py-16">
         <div>
           <h2 className="font-heading text-3xl font-semibold">{cta.title}</h2>
           <p className="mt-4 max-w-md text-lg">{cta.description}</p>
-          {general.phone && <a className="mt-4 inline-block underline underline-offset-4" href={`tel:${general.phone}`}>{general.phone}</a>}
+          {general.phone && <a className="mt-4 inline-block underline underline-offset-4" href={phoneHref(general.phone)}>{formatPhoneDisplay(general.phone)}</a>}
         </div>
         <QuoteForm sourcePage={path} />
       </section>

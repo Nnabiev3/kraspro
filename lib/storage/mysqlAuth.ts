@@ -21,6 +21,7 @@ export async function claimMysqlLoginAttempt(client: string) {
       );
       if (result.affectedRows !== 1) throw loginLimitReached;
     }
+    await db.execute("DELETE FROM kraspro_cms_login_attempts WHERE window_id < UNIX_TIMESTAMP() DIV 900 - 1 LIMIT 100");
     return true;
   }).catch(error => {
     if (error === loginLimitReached) return false;

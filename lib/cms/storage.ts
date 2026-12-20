@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { updateHomeFinancingFaq } from "@/data/home";
+import { homeFinancing, updateHomeFinancingFaq } from "@/data/home";
 import { usesMysql } from "../storage/storageDriver";
 
 type Row = { content: string; previous_content: string | null; revision: number };
@@ -23,7 +23,9 @@ export function documentContent<T extends object>(row: Pick<Row, "content"> | nu
     if (Object.hasOwn(saved, key)) content[key] = saved[key] as T[keyof T];
   }
   if ("homeCredentials" in defaults && "homeCredentials" in saved && "homeCredentials" in content) {
-    content.homeCredentials = Object.assign({}, defaults.homeCredentials, saved.homeCredentials);
+    const credentials = Object.assign({}, defaults.homeCredentials, saved.homeCredentials) as { financingLabel?: string };
+    if (credentials.financingLabel === "0% financing") credentials.financingLabel = "Financing options";
+    content.homeCredentials = credentials;
   }
   if ("homeBadges" in defaults && Array.isArray(defaults.homeBadges) && "homeBadges" in content && Array.isArray(content.homeBadges)) {
     const epa = defaults.homeBadges.find(badge => badge.mobileEpaBadge);
@@ -32,8 +34,26 @@ export function documentContent<T extends object>(row: Pick<Row, "content"> | nu
       mobileEpaBadge: badge.mobileEpaBadge ?? Boolean(epa && (badge.src === epa.src || badge.alt === epa.alt)),
     }));
   }
-  if ("homeFinancing" in defaults && "faqs" in content && Array.isArray(content.faqs)) {
-    return { ...content, faqs: updateHomeFinancingFaq(content.faqs) };
+  if ("neighborhoods" in defaults && "neighborhoods" in content
+      && Array.isArray(defaults.neighborhoods) && Array.isArray(content.neighborhoods)) {
+    const currentNeighborhoods = defaults.neighborhoods;
+    content.neighborhoods = content.neighborhoods.map(note => {
+      if (!note || typeof note !== "object") return note;
+      const previousDefaults: Record<string, [string, string]> = {
+        "Rodgers Forge": ["This early twentieth-century neighborhood was developed with groups of brick rowhouses.", "https://apps.mht.maryland.gov/nr/NRDetail.aspx?NRID=1610"],
+        "Summit Park": ["The subdivision is predominantly detached housing, including bungalows and American Foursquares.", "https://apps.mht.maryland.gov/NR/NRDetail.aspx?COUNTY=Baltimore+County&FROM=NRHDCountyList.aspx&NRID=1510&mapLocation=nrb1510.jpg&propertyName=Central+Catonsville+and+Summit+Park+Historic+District"],
+        "Sudbrook Park": ["Maryland Historical Trust documents Shingle Style houses and recurring gambrel roofs in the historic district.", "https://apps.mht.maryland.gov/nr/NRDetail.aspx?NRID=183"],
+      };
+      const previous = Object.hasOwn(previousDefaults, note.name) ? previousDefaults[note.name] : undefined;
+      if (!previous || note.oneLineNote !== previous[0] || note.sourceUrl !== previous[1]) return note;
+      return currentNeighborhoods.find(item => item.name === note.name) ?? note;
+    });
+  }
+  if ("homeFinancing" in content && "faqs" in content && Array.isArray(content.faqs)) {
+    const financing = content.homeFinancing;
+    const updatedFinancing = financing && typeof financing === "object" && "title" in financing && financing.title === "0% Financing Available"
+      ? { ...financing, title: homeFinancing.title } : financing;
+    return { ...content, homeFinancing: updatedFinancing, faqs: updateHomeFinancingFaq(content.faqs) };
   }
   return content;
 }

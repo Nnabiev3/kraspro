@@ -9,17 +9,17 @@ import HomeInfoSection from "@/components/sections/HomeInfoSection";
 import HomeQuoteSection from "@/components/sections/HomeQuoteSection";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import ProjectGallery from "@/components/sections/ProjectGallery";
-import ReviewsStrip from "@/components/sections/ReviewsStrip";
+import HomeownerReviews from "@/components/sections/HomeownerReviews";
 import ServiceAreas from "@/components/sections/ServiceAreas";
-import { contactDefaults, homeDefaults, reviewsDefaults } from "@/lib/cms/pages";
-import { editedMetadata, preservePhotoDetails, readGeneral, readHeader, readHome, readPage, readServices } from "@/lib/cms/public";
+import { contactDefaults, homeDefaults } from "@/lib/cms/pages";
+import { editedMetadata, preservePhotoDetails, readGeneral, readHeader, readHome, readPage, readReviews, readServices } from "@/lib/cms/public";
 import { headerDefaults } from "@/lib/cms/settings";
 
 export const generateMetadata = () => editedMetadata("/", homeDefaults);
 
 export default async function HomePage() {
   const [content, reviews, catalog, general, contact, header] = await Promise.all([
-    readHome(), readPage("/reviews", reviewsDefaults), readServices(), readGeneral(), readPage("/contact", contactDefaults), readHeader(),
+    readHome(), readReviews(), readServices(), readGeneral(), readPage("/contact", contactDefaults), readHeader(),
   ]);
   const featured = content.featured.flatMap(item => {
     const service = catalog.find(entry => entry.slug === item.slug);
@@ -43,7 +43,7 @@ export default async function HomePage() {
       mobileDescription={content.homeHeroMobile.mobileDescription}
       mobileQuoteLabel={mobileQuoteLabel}
       mobileWorkLabel={content.gallery.length ? content.homeHeroMobile.mobileWorkLabel : content.homeHeroMobile.mobileServicesLabel}
-      reviewsHref={reviews.reviews.length ? "#homeowner-reviews" : "/reviews"}
+      reviewsHref={reviews.reviewBlockEnabled && reviews.reviews.length ? "#homeowner-reviews" : "/reviews"}
     />
     <HomeQuoteSection id="quote" title={contact.title} mobileTitle={mobileQuoteLabel} nextTitle={contact.nextTitle}
       mobileCredentials={<MobileHomeCredentials {...content.homeCredentials} badgesTitle={content.badgesTitle} badges={content.homeBadges} />} />
@@ -55,8 +55,10 @@ export default async function HomePage() {
     <FinancingBand {...content.homeFinancing} />
     <ProjectGallery id="project-photos" title={content.galleryTitle} photos={preservePhotoDetails(content.gallery)} home />
     <ProcessSteps title={content.processTitle} steps={content.process} home />
-    <ReviewsStrip reviews={reviews.reviews} googleProfileUrl={general.googleProfileUrl} googleRating={general.googleRating} />
-    <ServiceAreas {...content.homeAreas} location={general.location} />
+    <HomeownerReviews />
+    <ServiceAreas heading={content.homeAreas.title}
+      subheading={content.homeAreas.description.replaceAll("{location}", () => general.location)}
+      mapTitle={content.homeAreas.mapTitle === "Map of Reisterstown, Maryland" ? undefined : content.homeAreas.mapTitle} />
     <HomeInfoSection title={content.homeWeather.title} cards={content.homeWeather.weatherCards} variant="weather" />
     <HomeContact {...content.homeContact} phone={general.phone} email={general.email} />
     <FAQAccordion title={content.faqTitle} faqs={content.faqs} home />
